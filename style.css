@@ -490,6 +490,21 @@ code, pre {
     color: #FEF08A;
 }
 
+.sec-tab-btn.graded {
+    border-color: rgba(34, 197, 94, 0.72);
+    background: rgba(22, 163, 74, 0.14);
+}
+
+.sec-tab-btn.graded.active {
+    border-color: var(--exam-gold);
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.25), rgba(250, 204, 21, 0.2));
+}
+
+.sec-tab-score {
+    color: #86EFAC !important;
+    font-weight: 900;
+}
+
 /* ===== 見開き2カラム ===== */
 .exam-split-grid {
     display: grid;
@@ -676,10 +691,85 @@ code, pre {
 /* ===== 右カラム：解答カード ===== */
 .pane-head-row {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
     margin-bottom: 10px;
+}
+
+.pane-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.btn-grade-sec {
+    background: linear-gradient(135deg, #38BDF8, #0284C7);
+    color: #070C1D;
+    border: 1.5px solid #BAE6FD;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn-grade-sec:hover {
+    filter: brightness(1.08);
+}
+
+.sec-grade-banner {
+    background: linear-gradient(135deg, rgba(22, 163, 74, 0.18), rgba(56, 189, 248, 0.14));
+    border: 1.5px solid #22C55E;
+    border-radius: 12px;
+    padding: 11px 13px;
+    margin-bottom: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sec-grade-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.sec-grade-score {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #FEF08A;
+}
+
+.sec-grade-msg {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #E2E8F0;
+    line-height: 1.45;
+}
+
+.sec-grade-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.inline-review-link {
+    display: inline-block;
+    margin-top: 6px;
+    color: #7DD3FC;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-decoration: underline;
+}
+
+.choice-btn.locked {
+    cursor: default;
 }
 
 .pane-head-row h3 {

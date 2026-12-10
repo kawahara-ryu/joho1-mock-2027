@@ -36,6 +36,7 @@
         shuffledMap: {},           // qId -> { opts: [...], ans: idx }
         answers: {},               // qId -> chosenIdx
         flags: {},                 // qId -> boolean
+        gradedSections: {},        // secId -> { score, max, correctCnt, totalCnt }
         onlyFlagged: false,
         drillQIds: null,           // 再特訓モード時の対象 qId Set
         timeLeftSec: 3600,
@@ -173,6 +174,7 @@
         state.currentSecId = sectionIds[0];
         state.answers = {};
         state.flags = {};
+        state.gradedSections = {};
         state.onlyFlagged = false;
         state.drillQIds = drillQIds ? new Set(drillQIds) : null;
         prepareShuffledChoices();
@@ -219,13 +221,19 @@
             if (secQs.length === 0) return;
             const doneCnt = secQs.filter((q) => state.answers[q.id] !== undefined).length;
             const flagCnt = secQs.filter((q) => state.flags[q.id]).length;
+            const gInfo = state.gradedSections[sec.id];
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'sec-tab-btn' + (sec.id === state.currentSecId ? ' active' : '');
+            btn.className = 'sec-tab-btn'
+                + (sec.id === state.currentSecId ? ' active' : '')
+                + (gInfo ? ' graded' : '');
             btn.dataset.secId = sec.id;
+            const subHtml = gInfo
+                ? `<small class="sec-tab-score">✅ 採点済 ${gInfo.score}/${gInfo.max}点 (${gInfo.correctCnt}/${gInfo.totalCnt}問)</small>`
+                : `<small>解答 ${doneCnt}/${secQs.length}${flagCnt ? ` ・ 🚩${flagCnt}` : ''}</small>`;
             btn.innerHTML = `
                 ${sec.shortTitle}（${sec.scoreTotal}点）
-                <small>解答 ${doneCnt}/${secQs.length}${flagCnt ? ` ・ 🚩${flagCnt}` : ''}</small>
+                ${subHtml}
             `;
             btn.addEventListener('click', () => {
                 sound.playClick();
@@ -263,12 +271,59 @@
         renderQuestionCards(sec);
     }
 
+    // ===== 大問単位インライン採点・採点解除 =====
+    function gradeSection(sec) {
+        if (!sec) return;
+        const secQs = sec.questions.filter((q) => !state.drillQIds || state.drillQIds.has(q.id));
+        let score = 0;
+        let max = 0;
+        let correctCnt = 0;
+        secQs.forEach((q) => {
+            const sh = state.shuffledMap[q.id];
+            const chosen = state.answers[q.id];
+            max += q.points;
+            if (chosen === sh.ans) {
+                score += q.points;
+                correctCnt += 1;
+            }
+        });
+        state.gradedSections[sec.id] = { score, max, correctCnt, totalCnt: secQs.length };
+        const rate = max > 0 ? Math.round((score / max) * 100) : 0;
+        if (rate >= 80) sound.playFanfare();
+        else if (rate >= 57) sound.playSuccess();
+        else sound.playHarisen();
+
+        renderSectionTabs();
+        renderQuestionCards(sec);
+        const paneQues = $('pane-questions');
+        if (paneQues) paneQues.scrollTop = 0;
+    }
+
+    function ungradeSection(sec, clearAnswers = true) {
+        if (!sec) return;
+        sound.playClick();
+        delete state.gradedSections[sec.id];
+        if (clearAnswers) {
+            sec.questions.forEach((q) => {
+                if (!state.drillQIds || state.drillQIds.has(q.id)) {
+                    delete state.answers[q.id];
+                }
+            });
+        }
+        renderSectionTabs();
+        updateProgressUI();
+        renderQuestionCards(sec);
+    }
+
     function renderQuestionCards(sec) {
         const listEl = $('questions-list');
         const titleEl = $('questions-pane-title');
         const subEl = $('questions-pane-sub');
         const navEl = $('pane-bottom-nav');
         if (!listEl) return;
+
+        const gInfo = state.gradedSections[sec.id] || null;
+        const isGraded = Boolean(gInfo);
 
         const targetQs = sec.questions.filter((q) => {
             if (state.drillQIds && !state.drillQIds.has(q.id)) return false;
@@ -278,19 +333,52 @@
 
         if (titleEl) titleEl.textContent = `📝 ${sec.shortTitle} マークシート解答欄`;
         if (subEl) {
-            subEl.textContent = state.mode === 'drill'
-                ? '選んだ瞬間に正誤＆解説を表示！'
-                : 'タップでマーク（何度でも変更可）';
+            if (state.mode === 'drill') {
+                subEl.innerHTML = '選んだ瞬間に正誤＆解説を表示！';
+            } else if (isGraded) {
+                subEl.innerHTML = `<span style="color:#86EFAC;font-weight:900;">✅ 採点済 ${gInfo.score}/${gInfo.max}点</span>`;
+            } else {
+                subEl.innerHTML = `<button type="button" id="btn-grade-sec-top" class="btn-grade-sec">✅ ${sec.shortTitle}だけ採点</button>`;
+                const topGradeBtn = $('btn-grade-sec-top');
+                if (topGradeBtn) topGradeBtn.addEventListener('click', () => gradeSection(sec));
+            }
         }
 
         listEl.innerHTML = '';
+
+        // 採点済みなら大問スコアバナーを先頭に表示
+        if (isGraded && state.mode !== 'drill') {
+            const pct = gInfo.max > 0 ? Math.round((gInfo.score / gInfo.max) * 100) : 0;
+            const msg = pct === 100
+                ? '✨ パーフェクト満点！このまま次の大問もぶち抜こう！'
+                : (pct >= 80 ? '🔥 8割超えの高得点！落とした設問の解説だけ押さえれば盤石だペン！'
+                    : (pct >= 57 ? '👍 2026全国平均ペース突破！下の解説と復習リンクで弱点を補強しよう。'
+                        : '🩺 伸びしろ大！下の赤ペン解説と復習アプリを確認してから解き直すと一気に伸びるワン！'));
+            const banner = document.createElement('div');
+            banner.className = 'sec-grade-banner';
+            banner.id = 'sec-grade-banner';
+            banner.innerHTML = `
+                <div class="sec-grade-top">
+                    <span class="sec-grade-score">🎯 ${sec.shortTitle} 採点結果：${gInfo.score} / ${gInfo.max}点（${gInfo.correctCnt}/${gInfo.totalCnt}問 ・ 正答率 ${pct}%）</span>
+                </div>
+                <p class="sec-grade-msg">${msg}</p>
+                <div class="sec-grade-btns">
+                    <button type="button" id="btn-ungrade-sec" class="mini-ctrl-btn gold">🔄 ${sec.shortTitle}を解き直す</button>
+                </div>
+            `;
+            listEl.appendChild(banner);
+            const unBtn = banner.querySelector('#btn-ungrade-sec');
+            if (unBtn) unBtn.addEventListener('click', () => ungradeSection(sec, true));
+        }
+
         if (targetQs.length === 0) {
-            listEl.innerHTML = '<div class="q-card"><p class="q-prompt">この大問に見直しフラグ付きの設問はありません。「🚩 見直しのみ」を解除すると全問表示されます。</p></div>';
+            listEl.innerHTML += '<div class="q-card"><p class="q-prompt">この大問に見直しフラグ付きの設問はありません。「🚩 見直しのみ」を解除すると全問表示されます。</p></div>';
         } else {
             targetQs.forEach((q) => {
                 const sh = state.shuffledMap[q.id];
                 const chosen = state.answers[q.id];
                 const isFlag = Boolean(state.flags[q.id]);
+                const revealJudge = isGraded || (state.mode === 'drill' && chosen !== undefined);
 
                 const card = document.createElement('div');
                 card.className = 'q-card'
@@ -330,9 +418,9 @@
                 sh.opts.forEach((optText, idx) => {
                     const cBtn = document.createElement('button');
                     cBtn.type = 'button';
-                    cBtn.className = 'choice-btn';
+                    cBtn.className = 'choice-btn' + (isGraded ? ' locked' : '');
                     if (chosen === idx) cBtn.classList.add('selected');
-                    if (state.mode === 'drill' && chosen !== undefined) {
+                    if (revealJudge) {
                         if (idx === sh.ans) cBtn.classList.add('correct-now');
                         else if (idx === chosen) cBtn.classList.add('wrong-now');
                     }
@@ -341,6 +429,7 @@
                     if (textSpan) textSpan.textContent = optText;
 
                     cBtn.addEventListener('click', () => {
+                        if (isGraded) return;
                         state.answers[q.id] = idx;
                         if (state.mode === 'drill') {
                             if (idx === sh.ans) sound.playSuccess();
@@ -356,11 +445,19 @@
                 });
                 card.appendChild(choicesDiv);
 
-                if (state.mode === 'drill' && chosen !== undefined) {
+                if (revealJudge) {
                     const exp = document.createElement('div');
                     exp.className = 'instant-explain';
                     const isOk = chosen === sh.ans;
-                    exp.innerHTML = `<strong>${isOk ? '⭕ 正解！' : `❌ 不正解（正解は ${CIRCLED[sh.ans]}）`}</strong><br>${q.explain}`;
+                    const headTxt = isOk
+                        ? `⭕ 正解！（+${q.points}点）`
+                        : (chosen === undefined
+                            ? `⚠️ 未解答（正解は ${CIRCLED[sh.ans]}）`
+                            : `❌ 不正解（正解は ${CIRCLED[sh.ans]}）`);
+                    const revHtml = (!isOk && q.reviewApp)
+                        ? `<br><a class="inline-review-link" href="${q.reviewApp.url}" target="_blank" rel="noopener noreferrer">🚀 復習アプリ：${escapeHtml(q.reviewApp.title)} ↗</a>`
+                        : '';
+                    exp.innerHTML = `<strong>${headTxt}</strong><br>${escapeHtml(q.explain)}${revHtml}`;
                     card.appendChild(exp);
                 }
 
@@ -368,7 +465,7 @@
             });
         }
 
-        // 下部ナビ（次の大問へ / 採点へ）
+        // 下部ナビ（前の大問 / この大問だけ採点 / 次の大問 / 全体採点）
         if (navEl) {
             navEl.innerHTML = '';
             const visibleSecs = state.activeSectionIds.filter((sid) => {
@@ -389,6 +486,15 @@
                 });
                 navEl.appendChild(prevBtn);
             }
+            if (!isGraded && state.mode !== 'drill') {
+                const gradeSecBottomBtn = document.createElement('button');
+                gradeSecBottomBtn.type = 'button';
+                gradeSecBottomBtn.id = 'btn-grade-sec-bottom';
+                gradeSecBottomBtn.className = 'btn-grade-sec';
+                gradeSecBottomBtn.textContent = `✅ ${sec.shortTitle}だけ採点する`;
+                gradeSecBottomBtn.addEventListener('click', () => gradeSection(sec));
+                navEl.appendChild(gradeSecBottomBtn);
+            }
             if (curIdx >= 0 && curIdx < visibleSecs.length - 1) {
                 const nextSec = DATA.sections.find((x) => x.id === visibleSecs[curIdx + 1]);
                 const nextBtn = document.createElement('button');
@@ -405,7 +511,7 @@
                 const finBtn = document.createElement('button');
                 finBtn.type = 'button';
                 finBtn.className = 'btn-submit-exam';
-                finBtn.textContent = '✅ 全解答を採点して診断する';
+                finBtn.textContent = '✅ 全解答を総合採点して診断する';
                 finBtn.addEventListener('click', () => submitExam(false));
                 navEl.appendChild(finBtn);
             }
