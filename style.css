@@ -520,6 +520,13 @@ code, pre {
     padding: 14px 16px;
     max-height: calc(100vh - 188px);
     overflow-y: auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.pane-inner {
+    min-width: 0;
+    max-width: 100%;
 }
 
 .exam-lead-box {
@@ -738,6 +745,7 @@ code, pre {
     border-radius: 10px;
     overflow: hidden;
     margin: 10px 0;
+    max-width: 100%;
 }
 
 .dncl-head {

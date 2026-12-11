@@ -942,8 +942,8 @@ window.MOCK_EXAM_2027 = {
                         <div class="dlg-line"><span class="dlg-sp alt">たこ焼きさん：</span><span>ちょっと待って、前へ1つ詰めるループで <code>L[i] = L[i + 1]</code> を実行するとき、変数 <code>i</code> はどこまで回せばいいのかな？配列の要素数 <code>n</code> は 5 だから、<code>0</code> から <code>n - 1</code>（つまり 4）まで回すとどうなる？</span></div>
                         <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>鋭い確認だね。もし <code>i = 4</code> のときに <code>L[4] = L[5]</code> を実行しようとすると、添字 <code>5</code> は配列の範囲外なのでエラーになってしまう。要素数 <code>n = 5</code> なら <code>L[0]←L[1]</code>, <code>L[1]←L[2]</code>, <code>L[2]←L[3]</code>, <code>L[3]←L[4]</code> の4回シフトすれば十分だから、上限は <span class="exam-uline"><span class="uline-tag">空欄【イ】</span></span> で止めなければならないよ。実際に初期配列 <code>[101, 102, 103, 0, 0]</code> へ <code>toridashi(Lane)</code> を1回実行すると、戻り値 <code>s = 101</code> が返され、配列 <code>Lane</code> の中身は <code>[102, 103, 0, 0, 0]</code> へ更新されるね。</span></div>
                         <div class="dlg-line"><span class="dlg-sp">ペンギンさん：</span><span>次は補充用の関数 <code>hoju(L, code)</code> です。仕様として、配列 <code>L</code> を先頭 <code>i = 0</code> から順に調べ、<strong>最初に見つかった空き枠（値が <code>0</code> の要素）1箇所だけ</strong>に新しい商品番号 <code>code</code> を入れて変数 <code>ireta</code> を <code>1</code> とし、空き枠が1つも見つからなければ <code>0</code> を返すようにしたいです（<strong>プログラム1</strong>）。</span></div>
-                        <div class="dlg-line"><span class="dlg-sp alt">たこ焼きさん：</span><span>あ、さっき試運転で <code>Lane = [102, 103, 0, 0, 0]</code> の状態に対して、新商品 <code>205</code> を1本だけ補充しようと <code>hoju(Lane, 205)</code> を呼んだとき、誤って16行目の <span class="exam-uline"><span class="uline-tag">空欄【オ】</span></span> を書き忘れて実行してしまいました！そうしたら、1本しか入れていないはずなのに配列の中身が予想外の状態に変わってしまったんです…。</span></div>
-                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>なるほど！16行目の処理を書き忘れると、最初の空き枠 <code>L[2]</code> に <code>205</code> を入れた後も繰り返しが止まらず、次の <code>i = 3</code> や <code>i = 4</code> でも <code>L[i] == 0</code> の条件判定が続いてしまうね。そのとき配列 <code>Lane</code> がどう変化するか、実際にトレースして確かめておこう。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp alt">たこ焼きさん：</span><span>あ、さっき試運転で <code>Lane = [102, 103, 0, 0, 0]</code> の状態に対して、新商品 <code>205</code> を1本だけ補充しようと <code>hoju(Lane, 205)</code> を呼んだとき、誤って18行目の <span class="exam-uline"><span class="uline-tag">空欄【オ】</span></span> を書き忘れて実行してしまいました！そうしたら、1本しか入れていないはずなのに配列の中身が予想外の状態に変わってしまったんです…。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>なるほど！18行目の処理を書き忘れると、最初の空き枠 <code>L[2]</code> に <code>205</code> を入れた後も繰り返しが止まらず、次の <code>i = 3</code> や <code>i = 4</code> でも <code>L[i] == 0</code> の条件判定が続いてしまうね。そのとき配列 <code>Lane</code> がどう変化するか、28〜45行目の1日運用ログ処理とあわせて実際にトレースして確かめておこう。</span></div>
                     </div>
 
                     <div class="svg-frame">
@@ -971,24 +971,52 @@ window.MOCK_EXAM_2027 = {
                     </div>
 
                     <div class="dncl-block">
-                        <div class="dncl-head">プログラム1：先頭取り出し関数 <code>toridashi</code> と 1本補充関数 <code>hoju</code>（DNCL）</div>
+                        <div class="dncl-head">プログラム1：レーン操作関数群（<code>toridashi</code>・<code>hoju</code>・<code>count_stock</code>）＆ 1日運用ログシミュレータ（DNCL・全45行）</div>
 <pre class="dncl-code"><span class="ln">01</span> 関数 toridashi(L) を定義する：
 <span class="ln">02</span>   n = 要素数(L)
-<span class="ln">03</span>   s = L[0]
-<span class="ln">04</span>   i を 0 から <span class="blank-chip">【 イ 】</span> まで 1 ずつ増やしながら繰り返す：
-<span class="ln">05</span>     L[i] = <span class="blank-chip">【 ウ 】</span>
-<span class="ln">06</span>   L[n - 1] = 0
-<span class="ln">07</span>   s を返す
-<span class="ln">08</span>
-<span class="ln">09</span> 関数 hoju(L, code) を定義する：
-<span class="ln">10</span>   n = 要素数(L)
-<span class="ln">11</span>   ireta = 0
-<span class="ln">12</span>   i を 0 から n - 1 まで 1 ずつ増やしながら繰り返す：
-<span class="ln">13</span>     もし <span class="blank-chip">【 エ 】</span> ならば：
-<span class="ln">14</span>       L[i] = code
-<span class="ln">15</span>       ireta = 1
-<span class="ln">16</span>       <span class="blank-chip">【 オ 】</span>
-<span class="ln">17</span>   ireta を返す</pre>
+<span class="ln">03</span>   もし L[0] == 0 ならば：                # 先頭が空きなら売り切れ
+<span class="ln">04</span>     0 を返す
+<span class="ln">05</span>   s = L[0]
+<span class="ln">06</span>   i を 0 から <span class="blank-chip">【 イ 】</span> まで 1 ずつ増やしながら繰り返す：
+<span class="ln">07</span>     L[i] = <span class="blank-chip">【 ウ 】</span>
+<span class="ln">08</span>   L[n - 1] = 0
+<span class="ln">09</span>   s を返す
+<span class="ln">10</span>
+<span class="ln">11</span> 関数 hoju(L, code) を定義する：
+<span class="ln">12</span>   n = 要素数(L)
+<span class="ln">13</span>   ireta = 0
+<span class="ln">14</span>   i を 0 から n - 1 まで 1 ずつ増やしながら繰り返す：
+<span class="ln">15</span>     もし <span class="blank-chip">【 エ 】</span> ならば：
+<span class="ln">16</span>       L[i] = code
+<span class="ln">17</span>       ireta = 1
+<span class="ln">18</span>       <span class="blank-chip">【 オ 】</span>
+<span class="ln">19</span>   ireta を返す
+<span class="ln">20</span>
+<span class="ln">21</span> 関数 count_stock(L) を定義する：
+<span class="ln">22</span>   cnt = 0
+<span class="ln">23</span>   i を 0 から 要素数(L) - 1 まで 1 ずつ増やしながら繰り返す：
+<span class="ln">24</span>     もし L[i] != 0 ならば：
+<span class="ln">25</span>       cnt = cnt + 1
+<span class="ln">26</span>   cnt を返す
+<span class="ln">27</span>
+<span class="ln">28</span> Lane = [101, 102, 103, 0, 0]             # 初期レーン（3本入り・2枠空き）
+<span class="ln">29</span> Action  = ["BUY", "BUY", "ADD", "BUY", "ADD", "BUY"]
+<span class="ln">30</span> AddCode = [0, 0, 205, 0, 208, 0]         # ADD時に補充する商品番号
+<span class="ln">31</span> sold = 0                                 # 販売成功本数
+<span class="ln">32</span> miss = 0                                 # 売り切れ回数
+<span class="ln">33</span> refilled = 0                             # 補充成功回数
+<span class="ln">34</span> t を 0 から 要素数(Action) - 1 まで 1 ずつ増やしながら繰り返す：
+<span class="ln">35</span>   もし Action[t] == "BUY" ならば：
+<span class="ln">36</span>     item = toridashi(Lane)
+<span class="ln">37</span>     もし item != 0 ならば：
+<span class="ln">38</span>       sold = sold + 1
+<span class="ln">39</span>     そうでなければ：
+<span class="ln">40</span>       miss = miss + 1
+<span class="ln">41</span>   そうでなければ：
+<span class="ln">42</span>     ok = hoju(Lane, AddCode[t])
+<span class="ln">43</span>     refilled = refilled + ok
+<span class="ln">44</span> zan = count_stock(Lane)
+<span class="ln">45</span> 表示する("販売:", sold, "本 / 売切:", miss, "回 / 補充:", refilled, "回 / 残:", zan, "本")</pre>
                     </div>
                     <p class="exam-q-ref">→ 右側の空欄 <strong>【ア】【イ】【ウ】【エ】【オ】【カ】</strong> に解答せよ。</p>
                 </div>
@@ -1006,8 +1034,8 @@ window.MOCK_EXAM_2027 = {
 
                     <div class="exam-dialog">
                         <div class="dlg-line"><span class="dlg-sp">ペンギンさん：</span><span>端の画素を除外するには、行の繰り返し変数 <code>i</code> も列の繰り返し変数 <code>j</code> も、0 や末尾まで回さずに内側の範囲だけに絞ればいいんだね。列が <code>1 から yoko - 2</code> なら、行の <code>i</code> も対称に <span class="exam-uline"><span class="uline-tag">空欄【ク】</span></span> まで回せば、配列外参照を起こさずに内側9画素だけ走査できるよ。</span></div>
-                        <div class="dlg-line"><span class="dlg-sp alt">たこ焼きさん：</span><span>内側の各画素 <code>(i, j)</code> に対して、縦のずれ <code>dy</code> を <code>-1〜1</code>、横のずれ <code>dx</code> を <code>-1〜1</code> の二重ループで回せば3×3の9画素を全部足せるね！ところで先生、<strong>プログラム2</strong>の 01 行目でわざわざ元配列 <code>G</code> と同じ内容の別配列 <code>Copy</code> を用意して、計算結果を <code>Copy[i][j]</code> へ書き込んでいるのはなぜですか？直接 <code>G[i][j] = wa ÷ 9</code> と書いた方がメモリ節約になる気がするのですが…。</span></div>
-                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>試しに<strong>図3-2</strong>の配列で直接上書きした場合を想像してごらん。最初に処理する <code>(1, 1)</code> の周囲9画素は <code>0,0,0 / 0,18,9 / 0,9,36</code> で合計72だから、<code>G[1][1]</code> が元の <code>18</code> から <code>8</code> へ書き換わってしまうよね。すると次の <code>(1, 2)</code> や中心の <code>(2, 2)</code> を計算するとき、まだ使うはずだった元の <code>18</code> ではなく、すでにぼかした後の <code>8</code> を参照してしまい、正しい平均値からズレてしまうんだ！だからこそ、参照は常に元配列 <code>G</code>、書き込み先は複製配列 <code>Copy</code> へ分離し、最後に <code>G = Copy</code> と戻すのが画像処理の鉄則なんだよ。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp alt">たこ焼きさん：</span><span>内側の各画素 <code>(i, j)</code> に対して、縦のずれ <code>dy</code> を <code>-1〜1</code>、横のずれ <code>dx</code> を <code>-1〜1</code> の二重ループで回せば3×3の9画素を全部足せるね！ところで先生、<strong>プログラム2</strong>の 02 行目でわざわざ元配列 <code>G</code> と同じ内容の別配列 <code>Copy</code> を用意して、計算結果を <code>Copy[i][j]</code> へ書き込んでいるのはなぜですか？直接 <code>G[i][j] = wa ÷ 9</code> と書いた方がメモリ節約になる気がするのですが…。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>試しに<strong>図3-2</strong>の配列で直接上書きした場合を想像してごらん。最初に処理する <code>(1, 1)</code> の周囲9画素は <code>0,0,0 / 0,18,9 / 0,9,36</code> で合計72だから、<code>G[1][1]</code> が元の <code>18</code> から <code>8</code> へ書き換わってしまうよね。すると次の <code>(1, 2)</code> や中心の <code>(2, 2)</code> を計算するとき、まだ使うはずだった元の <code>18</code> ではなく、すでにぼかした後の <code>8</code> を参照してしまい、正しい平均値からズレてしまうんだ！だからこそ、参照は常に元配列 <code>G</code>、書き込み先は複製配列 <code>Copy</code> へ分離して戻り値 <code>NewG</code> として返し、メイン処理（20〜36行目）で処理前後の輝度分布を比較するのが画像処理の鉄則なんだよ。</span></div>
                     </div>
 
                     <div class="svg-frame">
@@ -1068,16 +1096,43 @@ window.MOCK_EXAM_2027 = {
                     </div>
 
                     <div class="dncl-block">
-                        <div class="dncl-head">プログラム2：2次元配列 3×3 ぼかしフィルタ（DNCL）</div>
-<pre class="dncl-code"><span class="ln">01</span> Copy = G をそのまま複製した2次元配列
-<span class="ln">02</span> i を <span class="blank-chip">【 ク 】</span> まで 1 ずつ増やしながら繰り返す：
-<span class="ln">03</span>   j を 1 から yoko - 2 まで 1 ずつ増やしながら繰り返す：
-<span class="ln">04</span>     wa = 0
-<span class="ln">05</span>     dy を -1 から 1 まで 1 ずつ増やしながら繰り返す：
-<span class="ln">06</span>       dx を -1 から 1 まで 1 ずつ増やしながら繰り返す：
-<span class="ln">07</span>         wa = wa + <span class="blank-chip">【 ケ 】</span>
-<span class="ln">08</span>     Copy[i][j] = wa ÷ 9   # 整数商（切り捨て）
-<span class="ln">09</span> G = Copy</pre>
+                        <div class="dncl-head">プログラム2：2次元配列 3×3 ぼかしフィルタ関数 <code>blur3x3</code> ＆ 輝度分布診断メイン（DNCL・全36行）</div>
+<pre class="dncl-code"><span class="ln">01</span> 関数 blur3x3(G, tate, yoko) を定義する：
+<span class="ln">02</span>   Copy = G をそのまま複製した2次元配列
+<span class="ln">03</span>   i を <span class="blank-chip">【 ク 】</span> まで 1 ずつ増やしながら繰り返す：
+<span class="ln">04</span>     j を 1 から yoko - 2 まで 1 ずつ増やしながら繰り返す：
+<span class="ln">05</span>       wa = 0
+<span class="ln">06</span>       dy を -1 から 1 まで 1 ずつ増やしながら繰り返す：
+<span class="ln">07</span>         dx を -1 から 1 まで 1 ずつ増やしながら繰り返す：
+<span class="ln">08</span>           wa = wa + <span class="blank-chip">【 ケ 】</span>
+<span class="ln">09</span>       Copy[i][j] = wa ÷ 9   # 整数商（切り捨て）
+<span class="ln">10</span>   Copy を返す
+<span class="ln">11</span>
+<span class="ln">12</span> 関数 count_bright(Img, tate, yoko, shikii) を定義する：
+<span class="ln">13</span>   cnt = 0
+<span class="ln">14</span>   i を 0 から tate - 1 まで 1 ずつ増やしながら繰り返す：
+<span class="ln">15</span>     j を 0 から yoko - 1 まで 1 ずつ増やしながら繰り返す：
+<span class="ln">16</span>       もし Img[i][j] &gt;= shikii ならば：
+<span class="ln">17</span>         cnt = cnt + 1
+<span class="ln">18</span>   cnt を返す
+<span class="ln">19</span>
+<span class="ln">20</span> tate = 5
+<span class="ln">21</span> yoko = 5
+<span class="ln">22</span> shikii = 10                              # 明るい画素とみなすしきい値
+<span class="ln">23</span> cnt_before = count_bright(G, tate, yoko, shikii)
+<span class="ln">24</span> NewG = blur3x3(G, tate, yoko)
+<span class="ln">25</span> cnt_after = count_bright(NewG, tate, yoko, shikii)
+<span class="ln">26</span> max_v = -1
+<span class="ln">27</span> min_v = 999
+<span class="ln">28</span> i を 1 から tate - 2 まで 1 ずつ増やしながら繰り返す：
+<span class="ln">29</span>   j を 1 から yoko - 2 まで 1 ずつ増やしながら繰り返す：
+<span class="ln">30</span>     もし NewG[i][j] &gt; max_v ならば：
+<span class="ln">31</span>       max_v = NewG[i][j]
+<span class="ln">32</span>     もし NewG[i][j] &lt; min_v ならば：
+<span class="ln">33</span>       min_v = NewG[i][j]
+<span class="ln">34</span> 表示する("中心(2,2):", G[2][2], "→", NewG[2][2])
+<span class="ln">35</span> 表示する("しきい値10以上:", cnt_before, "個 →", cnt_after, "個")
+<span class="ln">36</span> 表示する("内側最大:", max_v, "/ 内側最小:", min_v)</pre>
                     </div>
                     <p class="exam-q-ref">→ 右側の空欄 <strong>【キ】【ク】【ケ】【コ】【サ】</strong> に解答せよ。</p>
                 </div>
@@ -1104,7 +1159,7 @@ window.MOCK_EXAM_2027 = {
                     label: 'イ',
                     points: 2,
                     unit: '第4章：配列前詰めシフト境界条件',
-                    prompt: 'プログラム1の 04 行目【イ】に入る繰り返しの上限式として正しいものを選べ。',
+                    prompt: 'プログラム1の 06 行目【イ】に入る繰り返しの上限式として正しいものを選べ。',
                     opts: [
                         'n - 2',
                         'n - 1',
@@ -1120,7 +1175,7 @@ window.MOCK_EXAM_2027 = {
                     label: 'ウ',
                     points: 2,
                     unit: '第4章：1次元配列の添字操作',
-                    prompt: 'プログラム1の 05 行目【ウ】に入る右辺の式として正しいものを選べ。',
+                    prompt: 'プログラム1の 07 行目【ウ】に入る右辺の式として正しいものを選べ。',
                     opts: [
                         'L[i + 1]',
                         'L[i - 1]',
@@ -1136,7 +1191,7 @@ window.MOCK_EXAM_2027 = {
                     label: 'エ',
                     points: 2,
                     unit: '第4章：配列の線形探索条件',
-                    prompt: 'プログラム1の 13 行目【エ】に入る「空き枠を判定する条件式」として正しいものを選べ。',
+                    prompt: 'プログラム1の 15 行目【エ】に入る「空き枠を判定する条件式」として正しいものを選べ。',
                     opts: [
                         'L[i] == 0',
                         'L[i] != 0',
@@ -1152,7 +1207,7 @@ window.MOCK_EXAM_2027 = {
                     label: 'オ',
                     points: 2,
                     unit: '第4章：繰り返し制御（break）',
-                    prompt: 'プログラム1の 16 行目【オ】に入る処理として正しいものを選べ。',
+                    prompt: 'プログラム1の 18 行目【オ】に入る処理として正しいものを選べ。',
                     opts: [
                         '繰り返しを抜ける',
                         'i = i - 1',
@@ -1168,7 +1223,7 @@ window.MOCK_EXAM_2027 = {
                     label: 'カ',
                     points: 3,
                     unit: '第4章：break抜けバグの挙動トレース',
-                    prompt: 'もし 16 行目【オ】を書き忘れたまま、Lane = [102, 103, 0, 0, 0] に対して hoju(Lane, 205) を1回実行した場合、実行直後の Lane の内容として正しいものを選べ。',
+                    prompt: 'もし 18 行目【オ】を書き忘れたまま、Lane = [102, 103, 0, 0, 0] に対して hoju(Lane, 205) を1回実行した場合、実行直後の Lane の内容として正しいものを選べ。',
                     opts: [
                         '[102, 103, 205, 205, 205]',
                         '[102, 103, 205, 0, 0]',
@@ -1200,7 +1255,7 @@ window.MOCK_EXAM_2027 = {
                     label: 'ク',
                     points: 2,
                     unit: '第4章：2次元配列の境界除外ループ',
-                    prompt: 'プログラム2の 02 行目【ク】に入る「端の行を除外する繰り返し範囲」として正しいものを選べ。',
+                    prompt: 'プログラム2の 03 行目【ク】に入る「端の行を除外する繰り返し範囲」として正しいものを選べ。',
                     opts: [
                         '1 から tate - 2',
                         '0 から tate - 1',
@@ -1216,7 +1271,7 @@ window.MOCK_EXAM_2027 = {
                     label: 'ケ',
                     points: 3,
                     unit: '第4章：2次元配列の近傍参照（4重ループ）',
-                    prompt: 'プログラム2の 07 行目【ケ】に入る加算対象の要素として正しいものを選べ。',
+                    prompt: 'プログラム2の 08 行目【ケ】に入る加算対象の要素として正しいものを選べ。',
                     opts: [
                         'G[i + dy][j + dx]',
                         'Copy[i + dy][j + dx]',
@@ -1248,15 +1303,15 @@ window.MOCK_EXAM_2027 = {
                     label: 'サ',
                     points: 3,
                     unit: '第4章：複製配列の必要性 ＆ 3×3平均検算',
-                    prompt: '図3-2のデータにプログラム2を正しく実行したときの Copy[2][2] の値と、複製配列 Copy を使う理由の組合せとして正しいものを選べ。',
+                    prompt: '図3-2のデータにプログラム2を正しく実行したときの NewG[2][2]（Copy[2][2]）の値と、複製配列 Copy を使う理由の組合せとして正しいものを選べ。',
                     opts: [
-                        'Copy[2][2] = 12 ／ 元配列Gを直接更新すると、後続画素の計算に更新後の値が混入するのを防ぐため',
-                        'Copy[2][2] = 18 ／ 元配列Gは読み取り専用であり、DNCLでは2次元配列の要素を直接変更できないため',
-                        'Copy[2][2] = 12 ／ 端の16画素もすべて0に強制初期化して画像サイズを3×3へ縮小させるため',
-                        'Copy[2][2] = 15 ／ 合計値waを9で割る際に小数点以下を四捨五入ではなく切り上げ処理するため'
+                        'NewG[2][2] = 12 ／ 元配列Gを直接更新すると、後続画素の計算に更新後の値が混入するのを防ぐため',
+                        'NewG[2][2] = 18 ／ 元配列Gは読み取り専用であり、DNCLでは2次元配列の要素を直接変更できないため',
+                        'NewG[2][2] = 12 ／ 端の16画素もすべて0に強制初期化して画像サイズを3×3へ縮小させるため',
+                        'NewG[2][2] = 15 ／ 合計値waを9で割る際に小数点以下を四捨五入ではなく切り上げ処理するため'
                     ],
                     ans: 0,
-                    explain: '(2,2)の周囲3×3は [18,9,0 / 9,36,9 / 0,9,18] → 合計 27+54+27 = 108 → 108 ÷ 9 = 12！もし Copy を使わず G[i][j] を直接書き換えると、(1,1)や(1,2)の更新後の値が(2,2)の計算に混ざり結果がズレてしまう。',
+                    explain: '(2,2)の周囲3×3は [18,9,0 / 9,36,9 / 0,9,18] → 合計 27+54+27 = 108 → 108 ÷ 9 = 12（34行目で 36→12、35行目のしきい値10以上も 3個→1個 と出力される）！もし Copy を使わず G[i][j] を直接書き換えると、先行画素の更新値が後続計算に混ざり結果がズレてしまう。',
                     reviewApp: { title: '二重ループ回転寿司（2次元配列と二重ループ）', url: `${GH_BASE}/joho1-ch4-sushi-2d/` }
                 }
             ],
@@ -1269,19 +1324,19 @@ window.MOCK_EXAM_2027 = {
                     desc: '初期 Lane = [101, 102, 103, 0, 0] から先頭を取り出し、i = 0〜3 まで左シフトする全ステップ。',
                     cols: ['ステップ', '実行行', 'i', 's', '配列 Lane の状態', 'ポイント'],
                     rows: [
-                        ['Step 0', '開始', '-', '-', '[101, 102, 103, 0, 0]', 'n = 5。先頭[0]が次に出る商品'],
-                        ['Step 1', '03行目', '-', '101', '[101, 102, 103, 0, 0]', 's = L[0] で101を退避'],
-                        ['Step 2', '05行目', '0', '101', '[102, 102, 103, 0, 0]', 'L[0] = L[1]（102を前へ）'],
-                        ['Step 3', '05行目', '1', '101', '[102, 103, 103, 0, 0]', 'L[1] = L[2]（103を前へ）'],
-                        ['Step 4', '05行目', '2', '101', '[102, 103, 0, 0, 0]', 'L[2] = L[3]（0を前へ）'],
-                        ['Step 5', '05行目', '3 (n-2)', '101', '[102, 103, 0, 0, 0]', 'L[3] = L[4]。ここでループ終了！'],
-                        ['Step 6', '06-07行目', '-', '101', '[102, 103, 0, 0, 0]', 'L[4]=0 を確定し、s=101 を返す']
+                        ['Step 0', '開始', '-', '-', '[101, 102, 103, 0, 0]', 'n = 5。L[0]!=0 を確認して取り出しへ'],
+                        ['Step 1', '05行目', '-', '101', '[101, 102, 103, 0, 0]', 's = L[0] で101を退避'],
+                        ['Step 2', '07行目', '0', '101', '[102, 102, 103, 0, 0]', 'L[0] = L[1]（102を前へ）'],
+                        ['Step 3', '07行目', '1', '101', '[102, 103, 103, 0, 0]', 'L[1] = L[2]（103を前へ）'],
+                        ['Step 4', '07行目', '2', '101', '[102, 103, 0, 0, 0]', 'L[2] = L[3]（0を前へ）'],
+                        ['Step 5', '07行目', '3 (n-2)', '101', '[102, 103, 0, 0, 0]', 'L[3] = L[4]。ここでループ終了！'],
+                        ['Step 6', '08-09行目', '-', '101', '[102, 103, 0, 0, 0]', 'L[4]=0 を確定し、s=101 を返す']
                     ]
                 },
                 {
                     id: 'tr_bug',
                     title: '② hoju(Lane, 205) break抜けバグ比較',
-                    desc: 'Lane = [102, 103, 0, 0, 0] に対し、16行目の「繰り返しを抜ける」を書き忘れた場合の暴走トレース！',
+                    desc: 'Lane = [102, 103, 0, 0, 0] に対し、18行目の「繰り返しを抜ける」を書き忘れた場合の暴走トレース！',
                     cols: ['ステップ', 'i', 'L[i]==0?', '正常版 Lane', 'break抜けバグ版 Lane', '何が起きた？'],
                     rows: [
                         ['Step 0', '-', '-', '[102, 103, 0, 0, 0]', '[102, 103, 0, 0, 0]', '補充開始（code = 205）'],
@@ -1295,13 +1350,14 @@ window.MOCK_EXAM_2027 = {
                 {
                     id: 'tr_2d',
                     title: '③ 3×3ぼかしフィルタ（Copy vs 直接上書き）',
-                    desc: '図3-2の5×5データで、(1,1)→(1,2)→(2,1)→(2,2) を走査したとき、Copy分離と直接上書きで値がズレる瞬間！',
+                    desc: '図3-2の5×5データで、(1,1)→(1,2)→(1,3)→(2,1)→(2,2) を走査したとき、Copy分離と直接上書きで値がズレる瞬間！',
                     cols: ['処理画素(i,j)', '正常版 wa（G参照）', '正常版 Copy[i][j]', '直接上書き版 wa', '直接上書き版 G[i][j]', '差分の理由'],
                     rows: [
                         ['(1, 1)', '0+0+0+0+18+9+0+9+36 = 72', '72 ÷ 9 = 8', '72', '8', '最初なのでまだ一致'],
                         ['(1, 2)', '0+0+0+18+9+0+9+36+9 = 81', '81 ÷ 9 = 9', '71（18→8に変化済）', '71 ÷ 9 = 7（ズレ!）', '左隣(1,1)の上書き影響が混入'],
+                        ['(1, 3)', '0+0+0+9+0+0+36+9+0 = 54', '54 ÷ 9 = 6', '52（9→7に変化済）', '52 ÷ 9 = 5（ズレ!）', '左隣(1,2)の7が混入し6→5へ'],
                         ['(2, 1)', '0+18+9+0+9+36+0+0+9 = 81', '81 ÷ 9 = 9', '69（18→8, 9→7）', '69 ÷ 9 = 7（ズレ!）', '上の2画素の更新値が混入'],
-                        ['(2, 2)', '18+9+0+9+36+9+0+9+18 = 108', '108 ÷ 9 = 12', '94（8,7,7が混入）', '94 ÷ 9 = 10（ズレ!）', '本来の12から2も誤差発生！']
+                        ['(2, 2)', '18+9+0+9+36+9+0+9+18 = 108', '108 ÷ 9 = 12', '99（8,7,5,7が混入）', '99 ÷ 9 = 11（ズレ!）', '先行4画素の更新値が連鎖混入！']
                     ]
                 }
             ]
@@ -1333,8 +1389,8 @@ window.MOCK_EXAM_2027 = {
 
                     <div class="exam-dialog">
                         <div class="dlg-line"><span class="dlg-sp">柴犬さん：</span><span>配列 <code>[12, 25, 18, 34, 49]</code> を手で追ってみたら、最初のパス1（<code>i = 0</code>）で <code>25</code> と <code>18</code> を交換した時点で、もう <code>[12, 18, 25, 34, 49]</code> と完全に昇順になっているのに、標準のバブルソートだと残りのパス2・3・4も最後まで全部比較し続けてしまうんですね。</span></div>
-                        <div class="dlg-line"><span class="dlg-sp">おにぎりさん：</span><span>そこで思いついたんだ！各パスの開始時（03行目）に交換有無を記録するフラグ変数 <code>changed = 0</code> を用意しておき、隣接交換が起きたら <code>changed</code> を <span class="exam-uline"><span class="uline-tag">空欄【イ】</span></span> に書き換える。そして1パスが終わった直後（10行目）に「そのパスで1回も交換が起きなかった」ことが確認できたら、すでに全体が整列済みだと確定するから、外側ループを即座に打ち切れば無駄な比較を省けるよ！（<strong>プログラム1・図3B-1</strong>）</span></div>
-                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>素晴らしい着眼だね！注意点として、04行目の内側ループ <code>j</code> の上限は、右端にすでに確定している <code>i</code> 個を除外し、かつ <code>Code[j + 1]</code> が配列範囲外に出ないように設定しよう。また、<strong>図3B-1</strong>をよく見てごらん。パス1では <code>25</code> と <code>18</code> の交換が起きたため <code>changed</code> が更新されてパス2へ進み、パス2で交換ゼロを確認して初めて早期終了するから、パス1だけで止まるわけではない点に気をつけて比較回数を数えてみよう。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp">おにぎりさん：</span><span>そこで思いついたんだ！景品ID配列 <code>Code</code> と景品名配列 <code>Name</code> を同時に並べ替える関数 <code>bubble_opt(Code, Name)</code> を作り、各パスの開始時（06行目）に交換有無を記録するフラグ変数 <code>changed = 0</code> を用意しておき、隣接交換が起きたら <code>changed</code> を <span class="exam-uline"><span class="uline-tag">空欄【イ】</span></span> に書き換える。そして1パスが終わった直後（18行目）に「そのパスで1回も交換が起きなかった」ことが確認できたら、すでに全体が整列済みだと確定するから、外側ループを即座に打ち切れば無駄な比較を省けるよ！（<strong>プログラム1・図3B-1</strong>）</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>素晴らしい着眼だね！注意点として、07行目の内側ループ <code>j</code> の上限は、右端にすでに確定している <code>i</code> 個を除外し、かつ <code>Code[j + 1]</code> が配列範囲外に出ないように設定しよう。また、<strong>図3B-1</strong>と22〜36行目のベンチマーク処理をよく見てごらん。パス1では <code>25</code> と <code>18</code> の交換が起きたため <code>changed</code> が更新されてパス2へ進み、パス2で交換ゼロを確認して初めて早期終了するから、パス1だけで止まるわけではない点に気をつけて比較回数を数えてみよう。</span></div>
                     </div>
 
                     <div class="svg-frame">
@@ -1372,18 +1428,43 @@ window.MOCK_EXAM_2027 = {
                     </div>
 
                     <div class="dncl-block">
-                        <div class="dncl-head">プログラム1：早期終了フラグ付きバブルソート（DNCL）</div>
-<pre class="dncl-code"><span class="ln">01</span> n = 要素数(Code)
-<span class="ln">02</span> i を 0 から n - 2 まで 1 ずつ増やしながら繰り返す：
-<span class="ln">03</span>   changed = 0
-<span class="ln">04</span>   j を 0 から <span class="blank-chip">【 ア 】</span> まで 1 ずつ増やしながら繰り返す：
-<span class="ln">05</span>     もし Code[j] &gt; Code[j + 1] ならば：
-<span class="ln">06</span>       tmp = Code[j]
-<span class="ln">07</span>       Code[j] = Code[j + 1]
-<span class="ln">08</span>       Code[j + 1] = tmp
-<span class="ln">09</span>       changed = <span class="blank-chip">【 イ 】</span>
-<span class="ln">10</span>   もし <span class="blank-chip">【 ウ 】</span> ならば：
-<span class="ln">11</span>     繰り返しを抜ける</pre>
+                        <div class="dncl-head">プログラム1：早期終了フラグ付きバブルソート関数 <code>bubble_opt</code> ＆ 削減効果計測メイン（DNCL・全36行）</div>
+<pre class="dncl-code"><span class="ln">01</span> 関数 bubble_opt(Code, Name) を定義する：
+<span class="ln">02</span>   n = 要素数(Code)
+<span class="ln">03</span>   hikaku = 0
+<span class="ln">04</span>   kokan = 0
+<span class="ln">05</span>   i を 0 から n - 2 まで 1 ずつ増やしながら繰り返す：
+<span class="ln">06</span>     changed = 0
+<span class="ln">07</span>     j を 0 から <span class="blank-chip">【 ア 】</span> まで 1 ずつ増やしながら繰り返す：
+<span class="ln">08</span>       hikaku = hikaku + 1
+<span class="ln">09</span>       もし Code[j] &gt; Code[j + 1] ならば：
+<span class="ln">10</span>         tmp_c = Code[j]
+<span class="ln">11</span>         Code[j] = Code[j + 1]
+<span class="ln">12</span>         Code[j + 1] = tmp_c
+<span class="ln">13</span>         tmp_n = Name[j]
+<span class="ln">14</span>         Name[j] = Name[j + 1]
+<span class="ln">15</span>         Name[j + 1] = tmp_n
+<span class="ln">16</span>         kokan = kokan + 1
+<span class="ln">17</span>         changed = <span class="blank-chip">【 イ 】</span>
+<span class="ln">18</span>     もし <span class="blank-chip">【 ウ 】</span> ならば：
+<span class="ln">19</span>       繰り返しを抜ける
+<span class="ln">20</span>   [hikaku, kokan] を返す
+<span class="ln">21</span>
+<span class="ln">22</span> Code = [12, 25, 18, 34, 49]
+<span class="ln">23</span> Name = ["ペン", "マグ", "缶バッジ", "タオル", "パーカー"]
+<span class="ln">24</span> n = 要素数(Code)
+<span class="ln">25</span> std_cmp = n * (n - 1) ÷ 2               # 改良前の固定比較回数
+<span class="ln">26</span> res = bubble_opt(Code, Name)
+<span class="ln">27</span> saved = std_cmp - res[0]
+<span class="ln">28</span> 表示する("比較回数:", res[0], "回 / 交換回数:", res[1], "回")
+<span class="ln">29</span> 表示する("改良前から削減:", saved, "回")
+<span class="ln">30</span> 表示する("整列後先頭3件:", Code[0], Name[0], Code[1], Name[1], Code[2], Name[2])
+<span class="ln">31</span>
+<span class="ln">32</span> Asc  = [12, 18, 25, 34, 49]
+<span class="ln">33</span> Desc = [49, 34, 25, 18, 12]
+<span class="ln">34</span> r_asc  = bubble_opt(Asc,  ["a", "b", "c", "d", "e"])
+<span class="ln">35</span> r_desc = bubble_opt(Desc, ["a", "b", "c", "d", "e"])
+<span class="ln">36</span> 表示する("完全昇順:", r_asc[0], "回 / 完全降順:", r_desc[0], "回")</pre>
                     </div>
                     <p class="exam-q-ref">→ 右側の空欄 <strong>【ア】【イ】【ウ】【エ】【オ】</strong> に解答せよ。</p>
                 </div>
@@ -1395,8 +1476,8 @@ window.MOCK_EXAM_2027 = {
                     <div class="exam-dialog">
                         <div class="dlg-line"><span class="dlg-sp">おにぎりさん：</span><span>探索範囲の左端 <code>hidari = 0</code>、右端 <code>migi = 7</code> から始めて、毎回中央の添字 <code>mannaka = (hidari + migi) ÷ 2</code>（小数切り捨て）を <code>key</code> と比べるんだ。一致すれば発見！もし <code>A[mannaka] &lt; key</code> なら、配列は昇順だから <code>mannaka</code> より左には答えがない。すでに不一致と分かった <code>mannaka</code> 自身も捨てて、新しい左端 <code>hidari</code> を <span class="exam-uline"><span class="uline-tag">空欄【キ】</span></span> へ進めるよ。逆に <code>A[mannaka] &gt; key</code> なら右端 <code>migi</code> を <span class="exam-uline"><span class="uline-tag">空欄【ク】</span></span> へ縮めるんだね。</span></div>
                         <div class="dlg-line"><span class="dlg-sp">柴犬さん：</span><span>なるほど！<strong>図3B-2</strong>で <code>key = 72</code> を探すと、1回目は <code>(0 + 7) ÷ 2 = 3</code> で <code>A[3] = 34 &lt; 72</code> だから右半分へ絞られていくね。先頭から順に調べる線形探索だと <code>A[0]</code> から <code>A[6]</code> まで7回比較が必要だけど、二分探索ならずっと少なくて済むはずだ！</span></div>
-                        <div class="dlg-line"><span class="dlg-sp">柴犬さん：</span><span>あ、先生！さっきテスト中に誤って10行目を <code>hidari = mannaka</code>（<code>+ 1</code> を書き忘れた状態）にしてしまい、しかも配列に登録されていない <code>key = 99</code> を入力したら、画面がフリーズして処理がまったく終わらなくなりました！なぜこんなことが起きたのですか？</span></div>
-                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>とても重要なバグの体験だね！<code>hidari</code> と <code>migi</code> が隣り合った <code>hidari = 6, migi = 7</code> の場面を考えてごらん。<code>(6 + 7) ÷ 2</code> の整数商（切り捨て）はいくつになる？そう、<code>6</code> だよね！<code>A[6] = 72 &lt; 99</code> だから10行目が実行されるけれど、<code>+ 1</code> がないと <code>hidari</code> に再び <code>6</code> が代入されて範囲が1ミリも縮まらなくなるんだ。さらに将来、景品数が <code>1,000</code> 件に増えたときの最大比較回数も <code>2¹⁰ = 1,024</code> を手がかりに見積もっておこう。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp">柴犬さん：</span><span>あ、先生！さっきテスト中に誤って13行目を <code>hidari = mannaka</code>（<code>+ 1</code> を書き忘れた状態）にしてしまい、27行目のリクエスト配列に含まれる未登録キー <code>key = 99</code> を処理したら、画面がフリーズして処理がまったく終わらなくなりました！なぜこんなことが起きたのですか？</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>とても重要なバグの体験だね！<code>hidari</code> と <code>migi</code> が隣り合った <code>hidari = 6, migi = 7</code> の場面を考えてごらん。<code>(6 + 7) ÷ 2</code> の整数商（切り捨て）はいくつになる？そう、<code>6</code> だよね！<code>A[6] = 72 &lt; 99</code> だから13行目が実行されるけれど、<code>+ 1</code> がないと <code>hidari</code> に再び <code>6</code> が代入されて範囲が1ミリも縮まらなくなるんだ。さらに将来、景品数が <code>1,000</code> 件に増えたときの最大比較回数も <code>2¹⁰ = 1,024</code> を手がかりに見積もっておこう。</span></div>
                     </div>
 
                     <div class="svg-frame">
@@ -1425,19 +1506,48 @@ window.MOCK_EXAM_2027 = {
                     </div>
 
                     <div class="dncl-block">
-                        <div class="dncl-head">プログラム2：昇順配列に対する二分探索（DNCL）</div>
-<pre class="dncl-code"><span class="ln">01</span> hidari = 0
-<span class="ln">02</span> migi = 要素数(A) - 1
-<span class="ln">03</span> mitsukatta = -1
-<span class="ln">04</span> hidari &lt;= migi の間繰り返す：
-<span class="ln">05</span>   mannaka = (hidari + migi) ÷ 2   # 整数商（切り捨て）
-<span class="ln">06</span>   もし A[mannaka] == key ならば：
-<span class="ln">07</span>     mitsukatta = mannaka
-<span class="ln">08</span>     繰り返しを抜ける
-<span class="ln">09</span>   そうでなくもし A[mannaka] &lt; key ならば：
-<span class="ln">10</span>     hidari = <span class="blank-chip">【 キ 】</span>
-<span class="ln">11</span>   そうでなければ：
-<span class="ln">12</span>     migi = <span class="blank-chip">【 ク 】</span></pre>
+                        <div class="dncl-head">プログラム2：二分探索関数 <code>bsearch</code> ＆ 来場者リクエスト一括照合ベンチマーク（DNCL・全41行）</div>
+<pre class="dncl-code"><span class="ln">01</span> 関数 bsearch(A, key) を定義する：
+<span class="ln">02</span>   hidari = 0
+<span class="ln">03</span>   migi = 要素数(A) - 1
+<span class="ln">04</span>   mitsukatta = -1
+<span class="ln">05</span>   steps = 0
+<span class="ln">06</span>   hidari &lt;= migi の間繰り返す：
+<span class="ln">07</span>     steps = steps + 1
+<span class="ln">08</span>     mannaka = (hidari + migi) ÷ 2   # 整数商（切り捨て）
+<span class="ln">09</span>     もし A[mannaka] == key ならば：
+<span class="ln">10</span>       mitsukatta = mannaka
+<span class="ln">11</span>       繰り返しを抜ける
+<span class="ln">12</span>     そうでなくもし A[mannaka] &lt; key ならば：
+<span class="ln">13</span>       hidari = <span class="blank-chip">【 キ 】</span>
+<span class="ln">14</span>     そうでなければ：
+<span class="ln">15</span>       migi = <span class="blank-chip">【 ク 】</span>
+<span class="ln">16</span>   [mitsukatta, steps] を返す
+<span class="ln">17</span>
+<span class="ln">18</span> 関数 lsearch_steps(A, key) を定義する：
+<span class="ln">19</span>   steps = 0
+<span class="ln">20</span>   i を 0 から 要素数(A) - 1 まで 1 ずつ増やしながら繰り返す：
+<span class="ln">21</span>     steps = steps + 1
+<span class="ln">22</span>     もし A[i] == key ならば：
+<span class="ln">23</span>       steps を返す
+<span class="ln">24</span>   steps を返す
+<span class="ln">25</span>
+<span class="ln">26</span> A = [12, 18, 25, 34, 49, 60, 72, 88]    # 昇順整列済みの景品ID配列
+<span class="ln">27</span> Query = [72, 50, 18, 99]                # 来場者の検索リクエスト4件
+<span class="ln">28</span> hit = 0
+<span class="ln">29</span> not_found = 0
+<span class="ln">30</span> sum_bin = 0
+<span class="ln">31</span> sum_lin = 0
+<span class="ln">32</span> q を 0 から 要素数(Query) - 1 まで 1 ずつ増やしながら繰り返す：
+<span class="ln">33</span>   r = bsearch(A, Query[q])
+<span class="ln">34</span>   sum_bin = sum_bin + r[1]
+<span class="ln">35</span>   sum_lin = sum_lin + lsearch_steps(A, Query[q])
+<span class="ln">36</span>   もし r[0] != -1 ならば：
+<span class="ln">37</span>     hit = hit + 1
+<span class="ln">38</span>   そうでなければ：
+<span class="ln">39</span>     not_found = not_found + 1
+<span class="ln">40</span> 表示する("発見:", hit, "件 / 未登録:", not_found, "件")
+<span class="ln">41</span> 表示する("合計比較回数 二分:", sum_bin, "回 vs 線形:", sum_lin, "回")</pre>
                     </div>
                     <p class="exam-q-ref">→ 右側の空欄 <strong>【カ】【キ】【ク】【ケ】【コ】【サ】</strong> に解答せよ。</p>
                 </div>
@@ -1448,7 +1558,7 @@ window.MOCK_EXAM_2027 = {
                     label: 'ア',
                     points: 2,
                     unit: '第4章：バブルソート内側ループ上限',
-                    prompt: 'プログラム1の 04 行目【ア】に入る、確定済みの右端 i 個を除外する内側ループ j の上限式を選べ。',
+                    prompt: 'プログラム1の 07 行目【ア】に入る、確定済みの右端 i 個を除外する内側ループ j の上限式を選べ。',
                     opts: [
                         'n - 2 - i',
                         'n - 1 - i',
@@ -1464,7 +1574,7 @@ window.MOCK_EXAM_2027 = {
                     label: 'イ',
                     points: 2,
                     unit: '第4章：交換有無フラグの記録',
-                    prompt: 'プログラム1の 09 行目【イ】に入る「このパスで交換が発生したことを示す値」を選べ。',
+                    prompt: 'プログラム1の 17 行目【イ】に入る「このパスで交換が発生したことを示す値」を選べ。',
                     opts: [
                         '1',
                         '0',
@@ -1472,7 +1582,7 @@ window.MOCK_EXAM_2027 = {
                         'n'
                     ],
                     ans: 0,
-                    explain: 'パスの冒頭（03行目）で changed = 0 に初期化しているため、交換が実行されたら changed = 1 を立てて「まだ整列途中だった」と記録する。',
+                    explain: 'パスの冒頭（06行目）で changed = 0 に初期化しているため、交換が実行されたら changed = 1 を立てて「まだ整列途中だった」と記録する。',
                     reviewApp: { title: '二分カラテ師範とバブル相撲部屋', url: `${GH_BASE}/joho1-ch4-karate-sumo/` }
                 },
                 {
@@ -1480,7 +1590,7 @@ window.MOCK_EXAM_2027 = {
                     label: 'ウ',
                     points: 2,
                     unit: '第4章：早期終了条件（計算量削減）',
-                    prompt: 'プログラム1の 10 行目【ウ】に入る「整列完了と判定して外側ループを打ち切る条件式」を選べ。',
+                    prompt: 'プログラム1の 18 行目【ウ】に入る「整列完了と判定して外側ループを打ち切る条件式」を選べ。',
                     opts: [
                         'changed == 0',
                         'changed == 1',
@@ -1528,7 +1638,7 @@ window.MOCK_EXAM_2027 = {
                     label: 'カ',
                     points: 3,
                     unit: '第4章：二分探索のループ継続条件（<= vs <）',
-                    prompt: 'プログラム2の 04 行目で hidari < migi ではなく等号付きの hidari <= migi を使う理由として最も適切なものを選べ。',
+                    prompt: 'プログラム2の 06 行目で hidari < migi ではなく等号付きの hidari <= migi を使う理由として最も適切なものを選べ。',
                     opts: [
                         '探索範囲が最後の1要素（hidari == migi）になったときも比較して見落としを防ぐため。',
                         '配列の要素数が偶数のときに中央の添字 mannaka が小数になるのを自動的に防ぐため。',
@@ -1544,7 +1654,7 @@ window.MOCK_EXAM_2027 = {
                     label: 'キ',
                     points: 2,
                     unit: '第4章：二分探索の左端更新',
-                    prompt: 'プログラム2の 10 行目【キ】に入る、A[mannaka] < key のとき右半分へ探索範囲を絞る更新式を選べ。',
+                    prompt: 'プログラム2の 13 行目【キ】に入る、A[mannaka] < key のとき右半分へ探索範囲を絞る更新式を選べ。',
                     opts: [
                         'mannaka + 1',
                         'mannaka - 1',
@@ -1560,7 +1670,7 @@ window.MOCK_EXAM_2027 = {
                     label: 'ク',
                     points: 2,
                     unit: '第4章：二分探索の右端更新',
-                    prompt: 'プログラム2の 12 行目【ク】に入る、A[mannaka] > key のとき左半分へ探索範囲を絞る更新式を選べ。',
+                    prompt: 'プログラム2の 15 行目【ク】に入る、A[mannaka] > key のとき左半分へ探索範囲を絞る更新式を選べ。',
                     opts: [
                         'mannaka - 1',
                         'mannaka + 1',
@@ -1608,7 +1718,7 @@ window.MOCK_EXAM_2027 = {
                     label: 'サ',
                     points: 3,
                     unit: '第4章：+1忘れ無限ループバグ ＆ 計算量 O(log2 N)',
-                    prompt: '10行目を誤って hidari = mannaka（+1 忘れ）としたまま配列に存在しない key = 99 を探索したときの挙動と、昇順1,000要素での二分探索の最大比較回数（目安）の組合せを選べ。',
+                    prompt: '13 行目を誤って hidari = mannaka（+1 忘れ）としたまま配列に存在しない key = 99 を探索したときの挙動と、昇順1,000要素での二分探索の最大比較回数（目安）の組合せを選べ。',
                     opts: [
                         'hidari = 6, migi = 7 で mannaka = 6 のまま無限ループになる ／ 最大約 10 回',
                         'hidari = 7, migi = 7 で1回余計に比較した後に正常終了する ／ 最大約 500 回',
