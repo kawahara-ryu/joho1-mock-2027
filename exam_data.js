@@ -173,7 +173,7 @@ window.MOCK_EXAM_2027 = {
                         <div class="dlg-line"><span class="dlg-sp alt">ペンギンさん：</span><span>でも表1を見ると、<code>A</code> が45回も出ているのに <code>E</code> は5回しか出ていないよ。出現回数が多い文字に短いビット列、少ない文字に長いビット列を割り当てる<strong>ハフマン符号化</strong>を使えば、元のデータを一切失わない可逆圧縮ができるはずだ。出現回数の小さい2つの節を毎回選び出して合体させると、<strong>図1</strong>のようなハフマン木が完成するね。</span></div>
                         <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>その通り！図1では、まず最も少ない <code>E(5)</code> と <code>D(10)</code> を合体させて合計15の節を作り、次に <code>C(15)</code> と合体させて30、さらに <code>B(25)</code> と合体させて55、最後に <code>A(45)</code> と合体させて根の100になっている。木の左枝を <code>0</code>、右枝を <code>1</code> として根から葉までたどると、表1の右列の符号語が得られるよ。</span></div>
                         <div class="dlg-line"><span class="dlg-sp">バナナさん：</span><span>符号の長さが文字によって1ビットから4ビットまでバラバラなのに、区切り記号なしでつなげて書いても本当に1通りに元へ戻せるのですか？</span></div>
-                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>いい質問だね。ハフマン木ではすべての文字が枝分かれの末端（葉）に配置されるから、どの文字の符号語も「別の文字の符号語の先頭部分」と一致しない（接頭語条件）。例えば <code>1011001110</code> を左から読めば、<code>10</code>(B) → <code>110</code>(C) → <code>0</code>(A) → <code>1110</code>(E) と迷わず一意に復号できるんだ。それでは、全100文字を図1の符号で表したときの総ビット数と、最小の固定長符号（3ビット）からどれだけ削減できたかを計算してみよう。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>いい質問だね。ハフマン木ではすべての文字が枝分かれの末端（葉）に配置されるから、どの文字の符号語も「別の文字の符号語の先頭部分」と一致しない（接頭語条件）。例えば <code>010110</code> を左から読めば、<code>0</code>(A) → <code>10</code>(B) → <code>110</code>(C) と迷わず一意に復号できるんだ。それでは、全100文字を図1の符号で表したときの総ビット数・削減ビット数、さらに別の符号列 <code>1011001110</code> を復号した文字列を求めてみよう。</span></div>
                     </div>
 
                     <div class="dual-visual-grid">
@@ -241,7 +241,7 @@ window.MOCK_EXAM_2027 = {
                             <li>なお、ファイルに付加されるヘッダ情報の容量は無視し、<strong>1 B = 8 bit、1 KB = 1,000 B</strong> としてデータ量を計算するものとする。</li>
                         </ul>
                     </div>
-                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ウ】【エ】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ウ】【エ】【オ】</strong> に解答せよ。</p>
                 </div>
 
                 <div class="sub-block">
@@ -300,7 +300,7 @@ window.MOCK_EXAM_2027 = {
                         </svg>
                     </div>
                     <p>図2の状態でLAN1のPCから <code>192.168.30.5</code> 宛てのパケットを送出すると、R1からR2へ渡されたパケットが再びR1へ送り返され、最終的にIPヘッダの生存時間（TTL）が 0 になって破棄されてしまう。たこ焼きさんは原因箇所を特定し、1台のルータの転送表を修正して通信を復旧させた。</p>
-                    <p class="exam-q-ref">→ 右側の空欄 <strong>【オ】【カ】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【カ】【キ】</strong> に解答せよ。</p>
                 </div>
 
                 <div class="sub-block">
@@ -333,7 +333,7 @@ window.MOCK_EXAM_2027 = {
                             <text x="444" y="80" fill="#FACC15" font-size="16" font-weight="900">Y</text>
                         </svg>
                     </div>
-                    <p class="exam-q-ref">→ 右側の空欄 <strong>【キ】【ク】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ク】【ケ】【コ】</strong> に解答せよ。</p>
                 </div>
             `,
             questions: [
@@ -342,7 +342,7 @@ window.MOCK_EXAM_2027 = {
                     label: 'ア',
                     points: 2,
                     unit: '第1章：著作権・肖像権・生成AI',
-                    prompt: '問1の相談 C-01・C-02 について、著作権・肖像権・生成AIの扱いとして最も適切な記述を選べ。',
+                    prompt: '問1の下線部(a)（相談 C-01・C-02）について、著作権・肖像権・生成AIの扱いとして最も適切な記述を選べ。',
                     opts: [
                         '他人の文章を引用する際は主従関係を明確にし、引用部分を区別して出所を明示する。',
                         '非営利の文化祭サイトであれば、許諾なしに商業写真を無断転載しても著作権侵害にならない。',
@@ -356,9 +356,9 @@ window.MOCK_EXAM_2027 = {
                 {
                     id: 'q1_2',
                     label: 'イ',
-                    points: 3,
+                    points: 2,
                     unit: '第5章：マルウェア初動・ソーシャルエンジニアリング',
-                    prompt: '相談 C-03 の最優先初動対応と、C-04 のように電話等で人の心理を突いて機密情報を聞き出す手口の名称の組合せを選べ。',
+                    prompt: '下線部(b)（相談 C-03 の最優先初動対応）と、C-04 のように電話等で人の心理を突いて機密情報を聞き出す手口の名称の組合せを選べ。',
                     opts: [
                         'LANケーブルを抜くなどネットワークから遮断する ／ ソーシャルエンジニアリング',
                         'まずPCの電源を強制終了して再起動を繰り返す ／ バッファオーバーフロー攻撃',
@@ -372,8 +372,8 @@ window.MOCK_EXAM_2027 = {
                 {
                     id: 'q1_3',
                     label: 'ウ',
-                    points: 3,
-                    unit: '第3章：ハフマン符号化・データ圧縮',
+                    points: 2,
+                    unit: '第3章：ハフマン符号化・ビット削減計算',
                     prompt: '表1と図1のハフマン木で100文字を符号化した総ビット数と、5文字を最小の固定長符号で表した場合からの削減ビット数の組合せを選べ。',
                     opts: [
                         '総ビット数は 200 bit、固定長（3 bit）より 100 bit 削減',
@@ -389,8 +389,24 @@ window.MOCK_EXAM_2027 = {
                     id: 'q1_4',
                     label: 'エ',
                     points: 2,
+                    unit: '第3章：ハフマン符号列の一意復号',
+                    prompt: '表1と図1のハフマン符号を用いて作成されたビット列 1011001110 を左から順に復号した4文字の文字列として正しいものを選べ。',
+                    opts: [
+                        'BCAE',
+                        'BCAD',
+                        'CBAD',
+                        'BACE'
+                    ],
+                    ans: 0,
+                    explain: '接頭語条件により左から一意に区切ると「10(B)」「110(C)」「0(A)」「1110(E)」となり、復号結果は BCAE である！D(1111)とE(1110)の末尾1ビットの見間違いに要注意。',
+                    reviewApp: { title: 'ゲノム文字列圧縮と脱力バイオラボ', url: `${GH_BASE}/joho1-ch3-genome-compress/` }
+                },
+                {
+                    id: 'q1_5',
+                    label: 'オ',
+                    points: 2,
                     unit: '第3章：音のデジタル化（PCM計算）',
-                    prompt: 'チルペンギンが標本化周波数 20,000 Hz、量子化ビット数 16 bit、ステレオ（2チャネル）で 10 秒間録音した非圧縮音声のデータ量（1 KB = 1,000 B）を選べ。',
+                    prompt: 'ペンギンさんが標本化周波数 20,000 Hz、量子化ビット数 16 bit、ステレオ（2チャネル）で 10 秒間録音した非圧縮音声のデータ量（1 KB = 1,000 B）を選べ。',
                     opts: [
                         '800 KB',
                         '400 KB',
@@ -402,9 +418,9 @@ window.MOCK_EXAM_2027 = {
                     reviewApp: { title: '音のデジタル化とPCM脱力DJブース', url: `${GH_BASE}/joho1-ch3-pcm-dj/` }
                 },
                 {
-                    id: 'q1_5',
-                    label: 'オ',
-                    points: 3,
+                    id: 'q1_6',
+                    label: 'カ',
+                    points: 2,
                     unit: '第5章：Webアクセスログ・HTTPステータス',
                     prompt: '表2のWebサーバアクセスログから読み取れる事実として最も適切なものを選べ。',
                     opts: [
@@ -418,8 +434,8 @@ window.MOCK_EXAM_2027 = {
                     reviewApp: { title: 'DNSとIPアドレス案内所', url: `${GH_BASE}/joho1-ch5-dns-ip-lab/` }
                 },
                 {
-                    id: 'q1_6',
-                    label: 'カ',
+                    id: 'q1_7',
+                    label: 'キ',
                     points: 2,
                     unit: '第5章：ルータ転送表・ルーティングループ',
                     prompt: '図2でLAN1から宛先 192.168.30.5 へのパケットが届かない原因と、正しい修正内容の組合せを選べ。',
@@ -434,10 +450,10 @@ window.MOCK_EXAM_2027 = {
                     reviewApp: { title: '回線交換 vs パケット交換（電脳郵便局）', url: `${GH_BASE}/joho1-ch5-circuit-vs-packet/` }
                 },
                 {
-                    id: 'q1_7',
-                    label: 'キ',
-                    points: 3,
-                    unit: '第3章：複合論理回路・真理値表',
+                    id: 'q1_8',
+                    label: 'ク',
+                    points: 2,
+                    unit: '第3章：複合論理回路・論理式',
                     prompt: '図3の自動ドア制御回路において、出力 Y = 1（開）となる入力 (L, A, B) の組合せ総数と、回路を表す論理式の組合せを選べ。',
                     opts: [
                         '3 通り ／ (NOT L) AND (A OR B)',
@@ -450,8 +466,24 @@ window.MOCK_EXAM_2027 = {
                     reviewApp: { title: '論理回路と真理値表・ベン図の電脳キッチン', url: `${GH_BASE}/joho1-ch3-adder-kitchen/` }
                 },
                 {
-                    id: 'q1_8',
-                    label: 'ク',
+                    id: 'q1_9',
+                    label: 'ケ',
+                    points: 2,
+                    unit: '第3章：論理回路の具体的動作検証',
+                    prompt: '図3の回路に対し、入力 ① (L=1, A=1, B=1) および ② (L=0, A=0, B=1) をそれぞれ与えたときの出力 Y の組合せとして正しいものを選べ。',
+                    opts: [
+                        '① Y = 0（閉） ／ ② Y = 1（開）',
+                        '① Y = 1（開） ／ ② Y = 1（開）',
+                        '① Y = 1（開） ／ ② Y = 0（閉）',
+                        '① Y = 0（閉） ／ ② Y = 0（閉）'
+                    ],
+                    ans: 0,
+                    explain: '① L=1 のとき NOT L = 0 なので AND の出力は必ず Y=0（施錠優先の安全設計）。② L=0, A=0, B=1 のとき NOT L = 1 かつ (A OR B) = 1 なので Y=1（開）となる！',
+                    reviewApp: { title: '論理回路と真理値表・ベン図の電脳キッチン', url: `${GH_BASE}/joho1-ch3-adder-kitchen/` }
+                },
+                {
+                    id: 'q1_10',
+                    label: 'コ',
                     points: 2,
                     unit: '第2章：UI/UX・アクセシビリティ(UD)',
                     prompt: '視覚障害のある利用者（スクリーンリーダ利用）にも配慮したWeb予約フォームの改善策として最も適切なものを選べ。',
@@ -469,7 +501,7 @@ window.MOCK_EXAM_2027 = {
         },
 
         // ====================================================================
-        // 第2問（30点＝A 15点 + B 15点・全10空欄）
+        // 第2問（30点＝A 15点 + B 15点・全14空欄）
         // ====================================================================
         {
             id: 'sec2',
@@ -483,7 +515,7 @@ window.MOCK_EXAM_2027 = {
             passageHtml: `
                 <div class="exam-lead-box">
                     <span class="exam-tag">第2問 A（配点 15点）：学食モバイル注文システムのデータベース設計・排他制御・UTF-8復号</span>
-                    <p>次の文章を読み、後の問い（【ケ】〜【ス】）に答えよ。ある高校の食堂「コタツ食堂」では、昼休みの食券販売機の混雑を解消するため、生徒が自分のスマートフォンから事前に注文・決済し、受取口で二次元コードを提示して料理を受け取るモバイル注文システムを刷新している。店長の<strong>ちくわさん</strong>とシステム委員の<strong>バナナさん</strong>は、試作段階で見つかったデータ管理上の課題を先生と整理している。</p>
+                    <p>次の文章を読み、後の問い（【ア】〜【キ】）に答えよ。ある高校の食堂「コタツ食堂」では、昼休みの食券販売機の混雑を解消するため、生徒が自分のスマートフォンから事前に注文・決済し、受取口で二次元コードを提示して料理を受け取るモバイル注文システムを刷新している。店長の<strong>ちくわさん</strong>とシステム委員の<strong>バナナさん</strong>は、試作段階で見つかったデータ管理上の課題を先生と整理している。</p>
                 </div>
 
                 <div class="sub-block">
@@ -565,12 +597,12 @@ window.MOCK_EXAM_2027 = {
                             <tr><td>格納データ（16進）</td><td><code>E6</code></td><td><code>83</code></td><td><code>85</code></td></tr>
                         </tbody>
                     </table>
-                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ケ】【コ】【サ】【シ】【ス】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ア】【イ】【ウ】【エ】【オ】【カ】【キ】</strong> に解答せよ。</p>
                 </div>
 
                 <div class="exam-lead-box" style="margin-top:18px;">
                     <span class="exam-tag">第2問 B（配点 15点）：学園祭キッチンカーの在庫・補充シミュレーションと対照実験</span>
-                    <p>次の文章を読み、後の問い（【セ】〜【ツ】）に答えよ。文化祭で「虚無バナナクレープ号」を出店する<strong>バナナさん</strong>は、昨年の出店で昼頃に材料切れ（品切れ）を起こした一方、夕方には生地を大量に余らせて廃棄してしまった反省から、<strong>ペンギンさん</strong>と一緒に1時間目〜5時間目（計5時間）の在庫推移を予測するコンピュータシミュレーションを作成することにした。</p>
+                    <p>次の文章を読み、後の問い（【ク】〜【セ】）に答えよ。文化祭で「虚無バナナクレープ号」を出店する<strong>バナナさん</strong>は、昨年の出店で昼頃に材料切れ（品切れ）を起こした一方、夕方には生地を大量に余らせて廃棄してしまった反省から、<strong>ペンギンさん</strong>と一緒に1時間目〜5時間目（計5時間）の在庫推移を予測するコンピュータシミュレーションを作成することにした。</p>
                 </div>
 
                 <div class="sub-block">
@@ -586,7 +618,7 @@ window.MOCK_EXAM_2027 = {
 
                     <div class="exam-dialog">
                         <div class="dlg-line"><span class="dlg-sp">バナナさん：</span><span>まず基本案として <code>L = 3, Q = 6</code> に設定し、乱数列 <code>r = [8, 5, 1, 9, 4]</code> で手計算トレース（<strong>表B-1</strong>）をしてルールを確かめてみよう。1時間目は初期在庫10個に対して <code>r = 8</code>（注文6個）だから販売後在庫は4個。これは <code>L = 3</code> より大きいので補充なしだね。</span></div>
-                        <div class="dlg-line"><span class="dlg-sp alt">ペンギンさん：</span><span>続く2時間目は開始在庫4個で <code>r = 5</code>（注文4個）だから、ちょうど売り切って販売後在庫は0個！品切れは起きていないけれど <code>0 &lt;= 3</code> を満たすから、3時間目の前に <code>Q = 6</code> 個補充されて開始在庫は6個になる。3時間目は <code>r = 1</code>（注文2個）で在庫4個（補充なし）だ。じゃあ、4時間目（<code>r = 9</code>）の不足数と、5時間目（<code>r = 4</code>）終了後の最終廃棄数はいくつになるかな？</span></div>
+                        <div class="dlg-line"><span class="dlg-sp alt">ペンギンさん：</span><span>続く2時間目は開始在庫4個で <code>r = 5</code>（注文4個）だから、ちょうど手元の在庫を使い切る場面だね。このとき「品切れ」になるのか、終了時の補充はどう判定されて3時間目が何個から始まるのかを、まず規則に照らして確かめよう（<strong>【ケ】</strong>）。3時間目（<code>r = 1</code>）は注文2個で在庫が4個残る（補充なし）ね。じゃあ、続く4時間目（<code>r = 9</code>）の不足数と、5時間目（<code>r = 4</code>）終了後の最終廃棄数はいくつになるかな（<strong>【コ】</strong>）？</span></div>
                         <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>手計算で確認できたら、今度はプログラムで100回ずつ試行を繰り返して平均をとってみよう（<strong>図B-1</strong>）。ここで大事なのが「<strong>どの条件変更がどの効果を生んだのか</strong>」を正しく切り分けることだよ。もし発注基準 <code>L</code> と補充量 <code>Q</code> の両方を同時に変えた結果だけを見ても、どちらのおかげで品切れが減ったのか判断できないからね。条件①（基準：<code>L=3, Q=6</code>）に対して、<code>L</code> だけを変えた条件②（<code>L=5, Q=6</code>）と、<code>Q</code> だけを変えた条件③（<code>L=3, Q=10</code>）を比べて考察してみよう。</span></div>
                     </div>
 
@@ -597,10 +629,10 @@ window.MOCK_EXAM_2027 = {
                         </thead>
                         <tbody>
                             <tr><td>1時間目</td><td>8</td><td>6</td><td>10</td><td>4</td><td>0</td><td>なし</td></tr>
-                            <tr><td>2時間目</td><td>5</td><td>4</td><td>4</td><td>0</td><td>0</td><td>+6（次開始 6）</td></tr>
-                            <tr><td>3時間目</td><td>1</td><td>2</td><td>6</td><td>4</td><td>0</td><td>なし</td></tr>
-                            <tr><td>4時間目</td><td>9</td><td>6</td><td>4</td><td>0</td><td><strong>[ ? ]</strong></td><td>+6（次開始 6）</td></tr>
-                            <tr><td>5時間目</td><td>4</td><td>4</td><td>6</td><td><strong>[ ? ]</strong></td><td>0</td><td>（最終終了）</td></tr>
+                            <tr><td>2時間目</td><td>5</td><td>4</td><td>4</td><td>0</td><td>0</td><td><strong>[ ? (【ケ】) ]</strong></td></tr>
+                            <tr><td>3時間目</td><td>1</td><td>2</td><td>（【ケ】の結果）</td><td>4</td><td>0</td><td>なし</td></tr>
+                            <tr><td>4時間目</td><td>9</td><td>6</td><td>4</td><td>0</td><td><strong>[ ? (【コ】) ]</strong></td><td>+6（次開始 6）</td></tr>
+                            <tr><td>5時間目</td><td>4</td><td>4</td><td>6</td><td><strong>[ ? (【コ】) ]</strong></td><td>0</td><td>（最終終了）</td></tr>
                         </tbody>
                     </table>
 
@@ -650,14 +682,14 @@ window.MOCK_EXAM_2027 = {
                         </svg>
                     </div>
                     <p>なお、模擬店の運営方針として「1日あたりの平均廃棄数を <strong>4.0個未満</strong> に抑えること」を必須条件とし、その範囲内で平均品切れ回数をできる限り小さくする設定を採用したいと考えている。また、バナナさんたちは試行回数を10回から1,000回へ増やした場合の結果の安定性と、このモデルを現実の文化祭当日に適用する際の限界についても検討した。</p>
-                    <p class="exam-q-ref">→ 右側の空欄 <strong>【セ】【ソ】【タ】【チ】【ツ】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ク】【ケ】【コ】【サ】【シ】【ス】【セ】</strong> に解答せよ。</p>
                 </div>
             `,
             questions: [
                 {
                     id: 'q2_1',
-                    label: 'ケ',
-                    points: 3,
+                    label: 'ア',
+                    points: 2,
                     unit: '第5章：RDB正規化・更新時異常',
                     prompt: '改善前の非正規表（表A-1）のまま運用した場合に生じるデータベース上の問題点として最も適切なものを選べ。',
                     opts: [
@@ -672,9 +704,9 @@ window.MOCK_EXAM_2027 = {
                 },
                 {
                     id: 'q2_2',
-                    label: 'コ',
-                    points: 3,
-                    unit: '第5章：主キー・外部キー・表結合',
+                    label: 'イ',
+                    points: 2,
+                    unit: '第5章：主キー・外部キー設計',
                     prompt: '図A-1の正規化後の設計について、注文表の外部キーと商品表の主キーの組合せとして正しいものを選べ。',
                     opts: [
                         '注文表の外部キーは 生徒ID と 商品ID であり、商品表の主キーは 商品ID である。',
@@ -688,8 +720,24 @@ window.MOCK_EXAM_2027 = {
                 },
                 {
                     id: 'q2_3',
-                    label: 'サ',
-                    points: 3,
+                    label: 'ウ',
+                    points: 2,
+                    unit: '第5章：リレーショナルDBの表結合・集計',
+                    prompt: '図A-1の3テーブルから外部キーを使って表A-1相当の一覧を再構成するデータベース操作の名称と、生徒 S101（バナナ）の注文合計金額の組合せを選べ。',
+                    opts: [
+                        '590 円 ／ 結合（JOIN）',
+                        '470 円 ／ 結合（JOIN）',
+                        '940 円 ／ 射影（PROJECTION）',
+                        '590 円 ／ 選択（SELECTION）'
+                    ],
+                    ans: 0,
+                    explain: '複数の表を共通のキー項目で繋ぎ合わせる操作を「結合（JOIN）」という。表A-1より S101 の注文は O01（350×1=350円）＋ O02（120×2=240円）＝ 590円！数量2の掛け忘れ（470円）に要注意。',
+                    reviewApp: { title: 'データベース食堂の表結合キッチン', url: `${GH_BASE}/joho1-ch5-database-kitchen-lab/` }
+                },
+                {
+                    id: 'q2_4',
+                    label: 'エ',
+                    points: 2,
                     unit: '第5章：トランザクション・排他制御',
                     prompt: '表A-2のように残り在庫1個の商品へ2端末から同時に注文が来た際の二重販売を防ぐ対策として最も適切なものを選べ。',
                     opts: [
@@ -703,10 +751,26 @@ window.MOCK_EXAM_2027 = {
                     reviewApp: { title: 'データベース食堂の表結合キッチン', url: `${GH_BASE}/joho1-ch5-database-kitchen-lab/` }
                 },
                 {
-                    id: 'q2_4',
-                    label: 'シ',
+                    id: 'q2_5',
+                    label: 'オ',
+                    points: 2,
+                    unit: '第3章：UTF-8 可変長バイト数＆有効ビット数',
+                    prompt: 'UTF-8（半角英数1B・日本語漢字3B）でメニュー略称「A1情」（半角英数2字＋漢字1字）を保存した総バイト数と、表A-3の3バイト形式でコードポイント本体に使える有効ビット総数の組合せを選べ。',
+                    opts: [
+                        '合計 5 バイト ／ 有効 16 ビット',
+                        '合計 6 バイト ／ 有効 24 ビット',
+                        '合計 5 バイト ／ 有効 24 ビット',
+                        '合計 3 バイト ／ 有効 16 ビット'
+                    ],
+                    ans: 0,
+                    explain: '「A1情」は 1B×2 ＋ 3B×1 ＝ 5バイト。また3バイト形式 1110xxxx 10xxxxxx 10xxxxxx から制御ビットを除いた有効ビット数は 4＋6＋6 ＝ 16ビットである！',
+                    reviewApp: { title: '文字のデジタル化と脱力文字化け探偵局', url: `${GH_BASE}/joho1-ch3-mojibake/` }
+                },
+                {
+                    id: 'q2_6',
+                    label: 'カ',
                     points: 3,
-                    unit: '第3章：UTF-8 可変長3バイト復号',
+                    unit: '第3章：UTF-8 3バイト復号計算',
                     prompt: '表A-3のUTF-8 3バイト列 E6 83 85（16進）から制御ビットを除いて16ビット連結し、復元されるUnicodeコードポイントを選べ。',
                     opts: [
                         'U+60C5（取り出した16bit：0110 0000 1100 0101）',
@@ -719,9 +783,9 @@ window.MOCK_EXAM_2027 = {
                     reviewApp: { title: '文字のデジタル化と脱力文字化け探偵局', url: `${GH_BASE}/joho1-ch3-mojibake/` }
                 },
                 {
-                    id: 'q2_5',
-                    label: 'ス',
-                    points: 3,
+                    id: 'q2_7',
+                    label: 'キ',
+                    points: 2,
                     unit: '第3章：二次元コードと情報量・誤り訂正',
                     prompt: '受取確認に1次元バーコードではなく二次元コード（QRコード）を採用する情報処理上の利点として最も適切なものを選べ。',
                     opts: [
@@ -735,9 +799,9 @@ window.MOCK_EXAM_2027 = {
                     reviewApp: { title: '7セグメントLED電光修理工房', url: `${GH_BASE}/joho1-ch3-7seg-repair/` }
                 },
                 {
-                    id: 'q2_6',
-                    label: 'セ',
-                    points: 3,
+                    id: 'q2_8',
+                    label: 'ク',
+                    points: 2,
                     unit: '第6章：確率的モデル・期待値',
                     prompt: '第2問Bの注文数 D（確率 0.3で2個、0.4で4個、0.3で6個）の1時間あたり期待値と、モデルの分類の組合せを選べ。',
                     opts: [
@@ -751,9 +815,25 @@ window.MOCK_EXAM_2027 = {
                     reviewApp: { title: 'サイコロ神社の豪運猫', url: `${GH_BASE}/joho1-ch6-dice-shrine/` }
                 },
                 {
-                    id: 'q2_7',
-                    label: 'ソ',
-                    points: 3,
+                    id: 'q2_9',
+                    label: 'ケ',
+                    points: 2,
+                    unit: '第6章：補充条件の境界判定トレース',
+                    prompt: '表B-1（L = 3, Q = 6）の2時間目（開始在庫4・注文4）終了時における補充判定の理由と、3時間目開始在庫の組合せとして正しいものを選べ。',
+                    opts: [
+                        '販売後在庫 0 が L=3 以下のため補充され、3時間目開始在庫は 6 個',
+                        '販売後在庫 0 は品切れとみなされるため補充され、3時間目開始在庫は 10 個',
+                        '販売後在庫 0 が L=3 未満でないため補充されず、3時間目開始在庫は 0 個',
+                        '販売後在庫 4 が L=3 を超えるため補充されず、3時間目開始在庫は 4 個'
+                    ],
+                    ans: 0,
+                    explain: '開始在庫4に対して注文4なのでちょうど売り切れ（不足数0＝品切れではない）。販売後在庫 0 は発注基準 L=3 以下なので Q=6 個が補充され、3時間目開始在庫は 0+6 = 6個となる。',
+                    reviewApp: { title: 'ねこコンビニ・行列パニック', url: `${GH_BASE}/joho1-ch6-queue-panic/` }
+                },
+                {
+                    id: 'q2_10',
+                    label: 'コ',
+                    points: 2,
                     unit: '第6章：シミュレーション手計算トレース',
                     prompt: '表B-1（L = 3, Q = 6、乱数列 r = [8, 5, 1, 9, 4]）の空欄に入る「4時間目の不足数」と「5時間目終了後の最終在庫（廃棄数）」の組合せを選べ。',
                     opts: [
@@ -767,8 +847,24 @@ window.MOCK_EXAM_2027 = {
                     reviewApp: { title: 'ねこコンビニ・行列パニック', url: `${GH_BASE}/joho1-ch6-queue-panic/` }
                 },
                 {
-                    id: 'q2_8',
-                    label: 'タ',
+                    id: 'q2_11',
+                    label: 'サ',
+                    points: 2,
+                    unit: '第6章：条件変更時の手計算シミュレーション比較',
+                    prompt: '表B-1と同じ乱数列 r = [8, 5, 1, 9, 4] を使い、設定だけを条件②（L = 5, Q = 6）へ変えて5時間トレースしたとき、1時間目終了時の補充有無と4時間目の品切れ発生の組合せを選べ。',
+                    opts: [
+                        '1時間目終了時に補充(+6)が発生し、4時間目の品切れは 0 個（回避）になる',
+                        '1時間目終了時は補充が発生せず、4時間目に 2 個の品切れがそのまま発生する',
+                        '1時間目終了時に補充(+6)が発生するが、4時間目にも 2 個の品切れが発生する',
+                        '1時間目終了時は補充が発生せず、4時間目終了時に在庫が 0 個でちょうど売り切れる'
+                    ],
+                    ans: 0,
+                    explain: 'L=5 にすると1時間目の販売後在庫 4 が 4<=5 を満たすため即 +6 補充（次開始10）。2時間目10−4=6(補充なし)、3時間目6−2=4(<=5で+6補充→次開始10)、4時間目10−6=4となり品切れを完全回避できる！',
+                    reviewApp: { title: 'ねこコンビニ・行列パニック', url: `${GH_BASE}/joho1-ch6-queue-panic/` }
+                },
+                {
+                    id: 'q2_12',
+                    label: 'シ',
                     points: 3,
                     unit: '第6章：対照実験（要因切り分け）',
                     prompt: '図B-1の結果から「発注基準 L を 3 から 5 に引き上げたこと単独の効果」を調べるために比較すべき条件の組として正しいものを選べ。',
@@ -783,9 +879,9 @@ window.MOCK_EXAM_2027 = {
                     reviewApp: { title: 'サイコロ神社の豪運猫', url: `${GH_BASE}/joho1-ch6-dice-shrine/` }
                 },
                 {
-                    id: 'q2_9',
-                    label: 'チ',
-                    points: 3,
+                    id: 'q2_13',
+                    label: 'ス',
+                    points: 2,
                     unit: '第6章：シミュレーション結果の意思決定',
                     prompt: '図B-1の100回試行結果に基づき、「平均廃棄数を 4.0 個未満に抑えつつ、平均品切れ回数を最小にする」最適条件の判断を選べ。',
                     opts: [
@@ -799,9 +895,9 @@ window.MOCK_EXAM_2027 = {
                     reviewApp: { title: 'ねこコンビニ・行列パニック', url: `${GH_BASE}/joho1-ch6-queue-panic/` }
                 },
                 {
-                    id: 'q2_10',
-                    label: 'ツ',
-                    points: 3,
+                    id: 'q2_14',
+                    label: 'セ',
+                    points: 2,
                     unit: '第6章：大数の法則とモデルの限界',
                     prompt: '試行回数を10回から1,000回へ増やしたときの統計的性質と、現実の学園祭運用に向けた留意点として最も適切なものを選べ。',
                     opts: [
@@ -818,7 +914,7 @@ window.MOCK_EXAM_2027 = {
         },
 
         // ====================================================================
-        // 第3問（25点・DNCLプログラミング・8空欄・動的トレースモーダル付き！）
+        // 第3問（25点・DNCLプログラミング・11空欄・動的トレースモーダル付き！）
         // ====================================================================
         {
             id: 'sec3',
@@ -834,7 +930,7 @@ window.MOCK_EXAM_2027 = {
             passageHtml: `
                 <div class="exam-lead-box">
                     <span class="exam-tag">第3問A（配点 25点 / 目安17分）：脱力ロボ自販機レーン制御 ＆ 正面ミニ液晶フィルタ</span>
-                    <p>次の文章を読み、後の問い（【テ】〜【ハ】）に答えよ。プログラミング部の<strong>ペンギンさん</strong>と<strong>たこ焼きさん</strong>は、文化祭の展示企画として「脱力ロボ自動販売機」を製作している。この自動販売機は、内部の商品レーンを1次元配列で管理して先に入った商品から順に払い出す（先入れ先出し：FIFO）機能と、正面に取り付けた <code>5×5</code> のモノクロ液晶パネルへノイズを抑えた絵柄を表示する2次元配列画像処理機能を備えている。なお、以下のプログラムにおいて配列の添字はすべて <code>0</code> から始まり、<code>÷</code> は小数点以下を切り捨てた整数商を求める演算子とする。</p>
+                    <p>次の文章を読み、後の問い（【ア】〜【サ】）に答えよ。プログラミング部の<strong>ペンギンさん</strong>と<strong>たこ焼きさん</strong>は、文化祭の展示企画として「脱力ロボ自動販売機」を製作している。この自動販売機は、内部の商品レーンを1次元配列で管理して先に入った商品から順に払い出す（先入れ先出し：FIFO）機能と、正面に取り付けた <code>5×5</code> のモノクロ液晶パネルへノイズを抑えた絵柄を表示する2次元配列画像処理機能を備えている。なお、以下のプログラムにおいて配列の添字はすべて <code>0</code> から始まり、<code>÷</code> は小数点以下を切り捨てた整数商を求める演算子とする。</p>
                 </div>
 
                 <div class="sub-block">
@@ -844,9 +940,9 @@ window.MOCK_EXAM_2027 = {
                     <div class="exam-dialog">
                         <div class="dlg-line"><span class="dlg-sp">ペンギンさん：</span><span>購入ボタンが押されたときの処理を関数 <code>toridashi(L)</code> として独立させておけば、レーンが複数に増えても使い回せるね。手順としては、まず最前列の商品番号 <code>L[0]</code> を変数 <code>s</code> に退避しておき、残りの商品をすべて1つずつ前（先頭側）へ詰めて、最後に一番後ろの枠 <code>L[n - 1]</code> へ空きを表す <code>0</code> を入れればいいはずだ（<strong>図3-1</strong>）。</span></div>
                         <div class="dlg-line"><span class="dlg-sp alt">たこ焼きさん：</span><span>ちょっと待って、前へ1つ詰めるループで <code>L[i] = L[i + 1]</code> を実行するとき、変数 <code>i</code> はどこまで回せばいいのかな？配列の要素数 <code>n</code> は 5 だから、<code>0</code> から <code>n - 1</code>（つまり 4）まで回すとどうなる？</span></div>
-                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>鋭い確認だね。もし <code>i = 4</code> のときに <code>L[4] = L[5]</code> を実行しようとすると、添字 <code>5</code> は配列の範囲外なのでエラーになってしまう。要素数 <code>n = 5</code> なら <code>L[0]←L[1]</code>, <code>L[1]←L[2]</code>, <code>L[2]←L[3]</code>, <code>L[3]←L[4]</code> の4回シフトすれば十分だから、上限は <span class="exam-uline"><span class="uline-tag">空欄【テ】</span></span> で止めなければならないよ。実際に初期配列 <code>[101, 102, 103, 0, 0]</code> へ <code>toridashi(Lane)</code> を1回実行すると、戻り値 <code>s = 101</code> が返され、配列 <code>Lane</code> の中身は <code>[102, 103, 0, 0, 0]</code> へ更新されるね。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>鋭い確認だね。もし <code>i = 4</code> のときに <code>L[4] = L[5]</code> を実行しようとすると、添字 <code>5</code> は配列の範囲外なのでエラーになってしまう。要素数 <code>n = 5</code> なら <code>L[0]←L[1]</code>, <code>L[1]←L[2]</code>, <code>L[2]←L[3]</code>, <code>L[3]←L[4]</code> の4回シフトすれば十分だから、上限は <span class="exam-uline"><span class="uline-tag">空欄【イ】</span></span> で止めなければならないよ。実際に初期配列 <code>[101, 102, 103, 0, 0]</code> へ <code>toridashi(Lane)</code> を1回実行すると、戻り値 <code>s = 101</code> が返され、配列 <code>Lane</code> の中身は <code>[102, 103, 0, 0, 0]</code> へ更新されるね。</span></div>
                         <div class="dlg-line"><span class="dlg-sp">ペンギンさん：</span><span>次は補充用の関数 <code>hoju(L, code)</code> です。仕様として、配列 <code>L</code> を先頭 <code>i = 0</code> から順に調べ、<strong>最初に見つかった空き枠（値が <code>0</code> の要素）1箇所だけ</strong>に新しい商品番号 <code>code</code> を入れて変数 <code>ireta</code> を <code>1</code> とし、空き枠が1つも見つからなければ <code>0</code> を返すようにしたいです（<strong>プログラム1</strong>）。</span></div>
-                        <div class="dlg-line"><span class="dlg-sp alt">たこ焼きさん：</span><span>あ、さっき試運転で <code>Lane = [102, 103, 0, 0, 0]</code> の状態に対して、新商品 <code>205</code> を1本だけ補充しようと <code>hoju(Lane, 205)</code> を呼んだとき、誤って16行目の <span class="exam-uline"><span class="uline-tag">空欄【ニ】</span></span> を書き忘れて実行してしまいました！そうしたら、1本しか入れていないはずなのに配列の中身が予想外の状態に変わってしまったんです…。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp alt">たこ焼きさん：</span><span>あ、さっき試運転で <code>Lane = [102, 103, 0, 0, 0]</code> の状態に対して、新商品 <code>205</code> を1本だけ補充しようと <code>hoju(Lane, 205)</code> を呼んだとき、誤って16行目の <span class="exam-uline"><span class="uline-tag">空欄【オ】</span></span> を書き忘れて実行してしまいました！そうしたら、1本しか入れていないはずなのに配列の中身が予想外の状態に変わってしまったんです…。</span></div>
                         <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>なるほど！16行目の処理を書き忘れると、最初の空き枠 <code>L[2]</code> に <code>205</code> を入れた後も繰り返しが止まらず、次の <code>i = 3</code> や <code>i = 4</code> でも <code>L[i] == 0</code> の条件判定が続いてしまうね。そのとき配列 <code>Lane</code> がどう変化するか、実際にトレースして確かめておこう。</span></div>
                     </div>
 
@@ -879,8 +975,8 @@ window.MOCK_EXAM_2027 = {
 <pre class="dncl-code"><span class="ln">01</span> 関数 toridashi(L) を定義する：
 <span class="ln">02</span>   n = 要素数(L)
 <span class="ln">03</span>   s = L[0]
-<span class="ln">04</span>   i を 0 から <span class="blank-chip">【 テ 】</span> まで 1 ずつ増やしながら繰り返す：
-<span class="ln">05</span>     L[i] = <span class="blank-chip">【 ト 】</span>
+<span class="ln">04</span>   i を 0 から <span class="blank-chip">【 イ 】</span> まで 1 ずつ増やしながら繰り返す：
+<span class="ln">05</span>     L[i] = <span class="blank-chip">【 ウ 】</span>
 <span class="ln">06</span>   L[n - 1] = 0
 <span class="ln">07</span>   s を返す
 <span class="ln">08</span>
@@ -888,13 +984,13 @@ window.MOCK_EXAM_2027 = {
 <span class="ln">10</span>   n = 要素数(L)
 <span class="ln">11</span>   ireta = 0
 <span class="ln">12</span>   i を 0 から n - 1 まで 1 ずつ増やしながら繰り返す：
-<span class="ln">13</span>     もし <span class="blank-chip">【 ナ 】</span> ならば：
+<span class="ln">13</span>     もし <span class="blank-chip">【 エ 】</span> ならば：
 <span class="ln">14</span>       L[i] = code
 <span class="ln">15</span>       ireta = 1
-<span class="ln">16</span>       <span class="blank-chip">【 ニ 】</span>
+<span class="ln">16</span>       <span class="blank-chip">【 オ 】</span>
 <span class="ln">17</span>   ireta を返す</pre>
                     </div>
-                    <p class="exam-q-ref">→ 右側の空欄 <strong>【テ】【ト】【ナ】【ニ】【ヌ】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ア】【イ】【ウ】【エ】【オ】【カ】</strong> に解答せよ。</p>
                 </div>
 
                 <div class="sub-block">
@@ -903,19 +999,19 @@ window.MOCK_EXAM_2027 = {
                     <div class="exam-cond-box">
                         <div class="exam-cond-title">🖼️ 【3×3 ぼかしフィルタの仕様】</div>
                         <ul>
-                            <li>画像の外周（端の行 <code>i = 0</code>, <code>tate - 1</code> および端の列 <code>j = 0</code>, <code>yoko - 1</code> の計16画素）は周囲8方向の隣画素がそろわないため<strong>処理対象から除外し、元の明るさをそのまま残す</strong>。</li>
-                            <li>内側の9画素（<code>i = 1〜3, j = 1〜3</code>）のそれぞれについて、自分自身と上下左右・斜め4方向の<strong>計9画素（3×3領域）の明るさの合計 <code>wa</code></strong> を求め、<code>wa ÷ 9</code>（整数商：切り捨て）を新しい明るさとする。</li>
+                            <li>画像の外周（端の行 <code>i = 0</code>, <code>tate - 1</code> および端の列 <code>j = 0</code>, <code>yoko - 1</code>）は周囲8方向の隣画素がそろわないため<strong>処理対象から除外し、元の明るさをそのまま残す</strong>。</li>
+                            <li>内側の各画素（<code>i = 1〜3, j = 1〜3</code>）のそれぞれについて、自分自身と上下左右・斜め4方向からなる<strong>3×3領域の明るさの合計 <code>wa</code></strong> を求め、<code>wa ÷ 9</code>（整数商：切り捨て）を新しい明るさとする。</li>
                         </ul>
                     </div>
 
                     <div class="exam-dialog">
-                        <div class="dlg-line"><span class="dlg-sp">ペンギンさん：</span><span>端の画素を除外するには、行の繰り返し変数 <code>i</code> も列の繰り返し変数 <code>j</code> も、0 や末尾まで回さずに内側の範囲だけに絞ればいいんだね。列が <code>1 から yoko - 2</code> なら、行の <code>i</code> も対称に <span class="exam-uline"><span class="uline-tag">空欄【ネ】</span></span> まで回せば、配列外参照を起こさずに内側9画素だけ走査できるよ。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp">ペンギンさん：</span><span>端の画素を除外するには、行の繰り返し変数 <code>i</code> も列の繰り返し変数 <code>j</code> も、0 や末尾まで回さずに内側の範囲だけに絞ればいいんだね。列が <code>1 から yoko - 2</code> なら、行の <code>i</code> も対称に <span class="exam-uline"><span class="uline-tag">空欄【ク】</span></span> まで回せば、配列外参照を起こさずに内側9画素だけ走査できるよ。</span></div>
                         <div class="dlg-line"><span class="dlg-sp alt">たこ焼きさん：</span><span>内側の各画素 <code>(i, j)</code> に対して、縦のずれ <code>dy</code> を <code>-1〜1</code>、横のずれ <code>dx</code> を <code>-1〜1</code> の二重ループで回せば3×3の9画素を全部足せるね！ところで先生、<strong>プログラム2</strong>の 01 行目でわざわざ元配列 <code>G</code> と同じ内容の別配列 <code>Copy</code> を用意して、計算結果を <code>Copy[i][j]</code> へ書き込んでいるのはなぜですか？直接 <code>G[i][j] = wa ÷ 9</code> と書いた方がメモリ節約になる気がするのですが…。</span></div>
                         <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>試しに<strong>図3-2</strong>の配列で直接上書きした場合を想像してごらん。最初に処理する <code>(1, 1)</code> の周囲9画素は <code>0,0,0 / 0,18,9 / 0,9,36</code> で合計72だから、<code>G[1][1]</code> が元の <code>18</code> から <code>8</code> へ書き換わってしまうよね。すると次の <code>(1, 2)</code> や中心の <code>(2, 2)</code> を計算するとき、まだ使うはずだった元の <code>18</code> ではなく、すでにぼかした後の <code>8</code> を参照してしまい、正しい平均値からズレてしまうんだ！だからこそ、参照は常に元配列 <code>G</code>、書き込み先は複製配列 <code>Copy</code> へ分離し、最後に <code>G = Copy</code> と戻すのが画像処理の鉄則なんだよ。</span></div>
                     </div>
 
                     <div class="svg-frame">
-                        <div class="fig-cap">図3-2：5×5 液晶データ <code>G</code>（灰色＝端の除外16画素、青枠＝処理対象9画素、金枠＝中心 (2,2) の3×3）</div>
+                        <div class="fig-cap">図3-2：5×5 液晶データ <code>G</code>（灰色＝外周の端画素、青枠＝内側の処理対象領域、金枠＝中心 (2,2)）</div>
                         <svg viewBox="0 0 460 212" class="exam-svg" aria-label="5x5 2次元配列データ図">
                             <rect x="2" y="2" width="456" height="208" rx="10" fill="#0B132B" stroke="#334155" stroke-width="1.5"/>
                             <text x="95" y="24" text-anchor="middle" fill="#94A3B8" font-size="11" font-weight="800">j=0</text>
@@ -974,25 +1070,41 @@ window.MOCK_EXAM_2027 = {
                     <div class="dncl-block">
                         <div class="dncl-head">プログラム2：2次元配列 3×3 ぼかしフィルタ（DNCL）</div>
 <pre class="dncl-code"><span class="ln">01</span> Copy = G をそのまま複製した2次元配列
-<span class="ln">02</span> i を <span class="blank-chip">【 ネ 】</span> まで 1 ずつ増やしながら繰り返す：
+<span class="ln">02</span> i を <span class="blank-chip">【 ク 】</span> まで 1 ずつ増やしながら繰り返す：
 <span class="ln">03</span>   j を 1 から yoko - 2 まで 1 ずつ増やしながら繰り返す：
 <span class="ln">04</span>     wa = 0
 <span class="ln">05</span>     dy を -1 から 1 まで 1 ずつ増やしながら繰り返す：
 <span class="ln">06</span>       dx を -1 から 1 まで 1 ずつ増やしながら繰り返す：
-<span class="ln">07</span>         wa = wa + <span class="blank-chip">【 ノ 】</span>
+<span class="ln">07</span>         wa = wa + <span class="blank-chip">【 ケ 】</span>
 <span class="ln">08</span>     Copy[i][j] = wa ÷ 9   # 整数商（切り捨て）
 <span class="ln">09</span> G = Copy</pre>
                     </div>
-                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ネ】【ノ】【ハ】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【キ】【ク】【ケ】【コ】【サ】</strong> に解答せよ。</p>
                 </div>
             `,
             questions: [
                 {
+                    id: 'q3_0',
+                    label: 'ア',
+                    points: 2,
+                    unit: '第4章：FIFO配列シフトの手計算トレース',
+                    prompt: '初期状態 Lane = [101, 102, 103, 0, 0] に対して、正常な関数 toridashi(Lane) を 2 回連続で実行した直後の配列 Lane と、2回目に返される s の組合せを選べ。',
+                    opts: [
+                        'Lane = [103, 0, 0, 0, 0] ／ 返される s = 102',
+                        'Lane = [102, 103, 0, 0, 0] ／ 返される s = 101',
+                        'Lane = [103, 103, 0, 0, 0] ／ 返される s = 102',
+                        'Lane = [0, 0, 0, 0, 0] ／ 返される s = 103'
+                    ],
+                    ans: 0,
+                    explain: '1回目で s=101 が取り出され [102, 103, 0, 0, 0] に、2回目で s=102 が取り出され [103, 0, 0, 0, 0] になる！末尾の 0 埋めを忘れると 103 が重複する点も要確認。',
+                    reviewApp: { title: 'ねこ宅配・配列パニック（配列演習）', url: `${GH_BASE}/joho1-ch4-array-panic/` }
+                },
+                {
                     id: 'q3_1',
-                    label: 'テ',
-                    points: 3,
+                    label: 'イ',
+                    points: 2,
                     unit: '第4章：配列前詰めシフト境界条件',
-                    prompt: 'プログラム1の 04 行目【テ】に入る繰り返しの上限式として正しいものを選べ。',
+                    prompt: 'プログラム1の 04 行目【イ】に入る繰り返しの上限式として正しいものを選べ。',
                     opts: [
                         'n - 2',
                         'n - 1',
@@ -1005,10 +1117,10 @@ window.MOCK_EXAM_2027 = {
                 },
                 {
                     id: 'q3_2',
-                    label: 'ト',
-                    points: 3,
+                    label: 'ウ',
+                    points: 2,
                     unit: '第4章：1次元配列の添字操作',
-                    prompt: 'プログラム1の 05 行目【ト】に入る右辺の式として正しいものを選べ。',
+                    prompt: 'プログラム1の 05 行目【ウ】に入る右辺の式として正しいものを選べ。',
                     opts: [
                         'L[i + 1]',
                         'L[i - 1]',
@@ -1021,10 +1133,10 @@ window.MOCK_EXAM_2027 = {
                 },
                 {
                     id: 'q3_3',
-                    label: 'ナ',
-                    points: 3,
+                    label: 'エ',
+                    points: 2,
                     unit: '第4章：配列の線形探索条件',
-                    prompt: 'プログラム1の 13 行目【ナ】に入る「空き枠を判定する条件式」として正しいものを選べ。',
+                    prompt: 'プログラム1の 13 行目【エ】に入る「空き枠を判定する条件式」として正しいものを選べ。',
                     opts: [
                         'L[i] == 0',
                         'L[i] != 0',
@@ -1037,10 +1149,10 @@ window.MOCK_EXAM_2027 = {
                 },
                 {
                     id: 'q3_4',
-                    label: 'ニ',
-                    points: 3,
+                    label: 'オ',
+                    points: 2,
                     unit: '第4章：繰り返し制御（break）',
-                    prompt: 'プログラム1の 16 行目【ニ】に入る処理として正しいものを選べ。',
+                    prompt: 'プログラム1の 16 行目【オ】に入る処理として正しいものを選べ。',
                     opts: [
                         '繰り返しを抜ける',
                         'i = i - 1',
@@ -1053,10 +1165,10 @@ window.MOCK_EXAM_2027 = {
                 },
                 {
                     id: 'q3_5',
-                    label: 'ヌ',
+                    label: 'カ',
                     points: 3,
                     unit: '第4章：break抜けバグの挙動トレース',
-                    prompt: 'もし 16 行目【ニ】を書き忘れたまま、Lane = [102, 103, 0, 0, 0] に対して hoju(Lane, 205) を1回実行した場合、実行直後の Lane の内容として正しいものを選べ。',
+                    prompt: 'もし 16 行目【オ】を書き忘れたまま、Lane = [102, 103, 0, 0, 0] に対して hoju(Lane, 205) を1回実行した場合、実行直後の Lane の内容として正しいものを選べ。',
                     opts: [
                         '[102, 103, 205, 205, 205]',
                         '[102, 103, 205, 0, 0]',
@@ -1068,11 +1180,27 @@ window.MOCK_EXAM_2027 = {
                     reviewApp: { title: '関数マトリョーシカの遺言（関数とスコープ）', url: `${GH_BASE}/joho1-ch4-matryoshka/` }
                 },
                 {
+                    id: 'q3_5b',
+                    label: 'キ',
+                    points: 2,
+                    unit: '第4章：2次元配列の端画素数と近傍画素数',
+                    prompt: '図3-2の 5×5 液晶において、処理対象から除外される外周（端）の画素数と、内側1画素あたりに加算される近傍画素数の組合せを選べ。',
+                    opts: [
+                        '除外される端画素は 16 個 ／ 1画素あたり 9 個を加算',
+                        '除外される端画素は 20 個 ／ 1画素あたり 8 個を加算',
+                        '除外される端画素は 16 個 ／ 1画素あたり 5 個を加算',
+                        '除外される端画素は 9 個 ／ 1画素あたり 9 個を加算'
+                    ],
+                    ans: 0,
+                    explain: '全25画素から内側 3×3=9画素を引いた 25−9 = 16画素が外周の除外対象（四隅を重複して20個と数えるミスに注意！）。1画素あたり自分＋周囲8画素の計9個を加算する。',
+                    reviewApp: { title: '二重ループ回転寿司（2次元配列と二重ループ）', url: `${GH_BASE}/joho1-ch4-sushi-2d/` }
+                },
+                {
                     id: 'q3_6',
-                    label: 'ネ',
-                    points: 3,
+                    label: 'ク',
+                    points: 2,
                     unit: '第4章：2次元配列の境界除外ループ',
-                    prompt: 'プログラム2の 02 行目【ネ】に入る「端の行を除外する繰り返し範囲」として正しいものを選べ。',
+                    prompt: 'プログラム2の 02 行目【ク】に入る「端の行を除外する繰り返し範囲」として正しいものを選べ。',
                     opts: [
                         '1 から tate - 2',
                         '0 から tate - 1',
@@ -1085,10 +1213,10 @@ window.MOCK_EXAM_2027 = {
                 },
                 {
                     id: 'q3_7',
-                    label: 'ノ',
-                    points: 4,
+                    label: 'ケ',
+                    points: 3,
                     unit: '第4章：2次元配列の近傍参照（4重ループ）',
-                    prompt: 'プログラム2の 07 行目【ノ】に入る加算対象の要素として正しいものを選べ。',
+                    prompt: 'プログラム2の 07 行目【ケ】に入る加算対象の要素として正しいものを選べ。',
                     opts: [
                         'G[i + dy][j + dx]',
                         'Copy[i + dy][j + dx]',
@@ -1100,8 +1228,24 @@ window.MOCK_EXAM_2027 = {
                     reviewApp: { title: '二重ループ回転寿司（2次元配列と二重ループ）', url: `${GH_BASE}/joho1-ch4-sushi-2d/` }
                 },
                 {
+                    id: 'q3_7b',
+                    label: 'コ',
+                    points: 2,
+                    unit: '第4章：複製配列 vs 直接上書きの数値ズレ検算',
+                    prompt: '図3-2にプログラム2を正しく実行したときの Copy[1][2] の値と、もし Copy を使わず G を直接上書きしたとき（先に G[1][1] が 18 から 8 へ変化済み）の G[1][2] の値の組合せを選べ。',
+                    opts: [
+                        '正常版 Copy[1][2] = 9 ／ 直接上書き版 G[1][2] = 7',
+                        '正常版 Copy[1][2] = 9 ／ 直接上書き版 G[1][2] = 9',
+                        '正常版 Copy[1][2] = 8 ／ 直接上書き版 G[1][2] = 7',
+                        '正常版 Copy[1][2] = 12 ／ 直接上書き版 G[1][2] = 10'
+                    ],
+                    ans: 0,
+                    explain: '正常版は (0+0+0)+(18+9+0)+(9+36+9) = 81 → 81÷9 = 9。直接上書き版は左隣 G[1][1] がすでに 8 へ変化しているため 71÷9 = 7（切り捨て）と値がズレてしまう！',
+                    reviewApp: { title: '二重ループ回転寿司（2次元配列と二重ループ）', url: `${GH_BASE}/joho1-ch4-sushi-2d/` }
+                },
+                {
                     id: 'q3_8',
-                    label: 'ハ',
+                    label: 'サ',
                     points: 3,
                     unit: '第4章：複製配列の必要性 ＆ 3×3平均検算',
                     prompt: '図3-2のデータにプログラム2を正しく実行したときの Copy[2][2] の値と、複製配列 Copy を使う理由の組合せとして正しいものを選べ。',
@@ -1164,7 +1308,7 @@ window.MOCK_EXAM_2027 = {
         },
 
         // ====================================================================
-        // 第3問B（25点・別ルート特訓：バブルソート早期終了改良 × 二分探索・8空欄）
+        // 第3問B（25点・別ルート特訓：バブルソート早期終了改良 × 二分探索・11空欄）
         // ====================================================================
         {
             id: 'sec3b',
@@ -1180,7 +1324,7 @@ window.MOCK_EXAM_2027 = {
             passageHtml: `
                 <div class="exam-lead-box">
                     <span class="exam-tag">第3問B（配点 25点 / 目安17分）：景品コード整列（バブルソート改良）＆ 高速二分探索</span>
-                    <p>次の文章を読み、後の問い（【テ】〜【ハ】）に答えよ。文化祭スタンプラリーの景品引換所を担当する<strong>おにぎりさん</strong>と<strong>柴犬さん</strong>は、来場者が提示する景品IDから該当する景品データを素早く検索するプログラムを作成している。昨年は未整列の配列を先頭から1件ずつ調べる「線形探索」を使っていたが、今年は景品数が大幅に増える見込みのため、あらかじめ配列を<strong>バブルソート（早期終了改良版）</strong>で昇順に整列しておき、引換時には<strong>二分探索</strong>で検索する方式へ刷新することにした。配列の添字は <code>0</code> から始まり、<code>÷</code> は小数点以下を切り捨てた整数商を表す。</p>
+                    <p>次の文章を読み、後の問い（【ア】〜【サ】）に答えよ。文化祭スタンプラリーの景品引換所を担当する<strong>おにぎりさん</strong>と<strong>柴犬さん</strong>は、来場者が提示する景品IDから該当する景品データを素早く検索するプログラムを作成している。昨年は未整列の配列を先頭から1件ずつ調べる「線形探索」を使っていたが、今年は景品数が大幅に増える見込みのため、あらかじめ配列を<strong>バブルソート（早期終了改良版）</strong>で昇順に整列しておき、引換時には<strong>二分探索</strong>で検索する方式へ刷新することにした。配列の添字は <code>0</code> から始まり、<code>÷</code> は小数点以下を切り捨てた整数商を表す。</p>
                 </div>
 
                 <div class="sub-block">
@@ -1189,7 +1333,7 @@ window.MOCK_EXAM_2027 = {
 
                     <div class="exam-dialog">
                         <div class="dlg-line"><span class="dlg-sp">柴犬さん：</span><span>配列 <code>[12, 25, 18, 34, 49]</code> を手で追ってみたら、最初のパス1（<code>i = 0</code>）で <code>25</code> と <code>18</code> を交換した時点で、もう <code>[12, 18, 25, 34, 49]</code> と完全に昇順になっているのに、標準のバブルソートだと残りのパス2・3・4も最後まで全部比較し続けてしまうんですね。</span></div>
-                        <div class="dlg-line"><span class="dlg-sp">おにぎりさん：</span><span>そこで思いついたんだ！各パスの開始時（03行目）に交換有無を記録するフラグ変数 <code>changed = 0</code> を用意しておき、隣接交換が起きたら <code>changed</code> を <span class="exam-uline"><span class="uline-tag">空欄【ト】</span></span> に書き換える。そして1パスが終わった直後（10行目）に「そのパスで1回も交換が起きなかった」ことが確認できたら、すでに全体が整列済みだと確定するから、外側ループを即座に打ち切れば無駄な比較を省けるよ！（<strong>プログラム1・図3B-1</strong>）</span></div>
+                        <div class="dlg-line"><span class="dlg-sp">おにぎりさん：</span><span>そこで思いついたんだ！各パスの開始時（03行目）に交換有無を記録するフラグ変数 <code>changed = 0</code> を用意しておき、隣接交換が起きたら <code>changed</code> を <span class="exam-uline"><span class="uline-tag">空欄【イ】</span></span> に書き換える。そして1パスが終わった直後（10行目）に「そのパスで1回も交換が起きなかった」ことが確認できたら、すでに全体が整列済みだと確定するから、外側ループを即座に打ち切れば無駄な比較を省けるよ！（<strong>プログラム1・図3B-1</strong>）</span></div>
                         <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>素晴らしい着眼だね！注意点として、04行目の内側ループ <code>j</code> の上限は、右端にすでに確定している <code>i</code> 個を除外し、かつ <code>Code[j + 1]</code> が配列範囲外に出ないように設定しよう。また、<strong>図3B-1</strong>をよく見てごらん。パス1では <code>25</code> と <code>18</code> の交換が起きたため <code>changed</code> が更新されてパス2へ進み、パス2で交換ゼロを確認して初めて早期終了するから、パス1だけで止まるわけではない点に気をつけて比較回数を数えてみよう。</span></div>
                     </div>
 
@@ -1232,16 +1376,16 @@ window.MOCK_EXAM_2027 = {
 <pre class="dncl-code"><span class="ln">01</span> n = 要素数(Code)
 <span class="ln">02</span> i を 0 から n - 2 まで 1 ずつ増やしながら繰り返す：
 <span class="ln">03</span>   changed = 0
-<span class="ln">04</span>   j を 0 から <span class="blank-chip">【 テ 】</span> まで 1 ずつ増やしながら繰り返す：
+<span class="ln">04</span>   j を 0 から <span class="blank-chip">【 ア 】</span> まで 1 ずつ増やしながら繰り返す：
 <span class="ln">05</span>     もし Code[j] &gt; Code[j + 1] ならば：
 <span class="ln">06</span>       tmp = Code[j]
 <span class="ln">07</span>       Code[j] = Code[j + 1]
 <span class="ln">08</span>       Code[j + 1] = tmp
-<span class="ln">09</span>       changed = <span class="blank-chip">【 ト 】</span>
-<span class="ln">10</span>   もし <span class="blank-chip">【 ナ 】</span> ならば：
+<span class="ln">09</span>       changed = <span class="blank-chip">【 イ 】</span>
+<span class="ln">10</span>   もし <span class="blank-chip">【 ウ 】</span> ならば：
 <span class="ln">11</span>     繰り返しを抜ける</pre>
                     </div>
-                    <p class="exam-q-ref">→ 右側の空欄 <strong>【テ】【ト】【ナ】【ニ】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ア】【イ】【ウ】【エ】【オ】</strong> に解答せよ。</p>
                 </div>
 
                 <div class="sub-block">
@@ -1249,7 +1393,7 @@ window.MOCK_EXAM_2027 = {
                     <p>続いて2人は、昇順に整列された8要素配列 <code>A = [12, 18, 25, 34, 49, 60, 72, 88]</code>（添字 <code>0〜7</code>）から、指定された景品ID <code>key</code> の格納位置を探し、見つかればその添字を、存在しなければ <code>-1</code> を <code>mitsukatta</code> へ残す<strong>二分探索</strong>（<strong>プログラム2・図3B-2</strong>）を実装した。</p>
 
                     <div class="exam-dialog">
-                        <div class="dlg-line"><span class="dlg-sp">おにぎりさん：</span><span>探索範囲の左端 <code>hidari = 0</code>、右端 <code>migi = 7</code> から始めて、毎回中央の添字 <code>mannaka = (hidari + migi) ÷ 2</code>（小数切り捨て）を <code>key</code> と比べるんだ。一致すれば発見！もし <code>A[mannaka] &lt; key</code> なら、配列は昇順だから <code>mannaka</code> より左には答えがない。すでに不一致と分かった <code>mannaka</code> 自身も捨てて、新しい左端 <code>hidari</code> を <span class="exam-uline"><span class="uline-tag">空欄【ヌ】</span></span> へ進めるよ。逆に <code>A[mannaka] &gt; key</code> なら右端 <code>migi</code> を <span class="exam-uline"><span class="uline-tag">空欄【ネ】</span></span> へ縮めるんだね。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp">おにぎりさん：</span><span>探索範囲の左端 <code>hidari = 0</code>、右端 <code>migi = 7</code> から始めて、毎回中央の添字 <code>mannaka = (hidari + migi) ÷ 2</code>（小数切り捨て）を <code>key</code> と比べるんだ。一致すれば発見！もし <code>A[mannaka] &lt; key</code> なら、配列は昇順だから <code>mannaka</code> より左には答えがない。すでに不一致と分かった <code>mannaka</code> 自身も捨てて、新しい左端 <code>hidari</code> を <span class="exam-uline"><span class="uline-tag">空欄【キ】</span></span> へ進めるよ。逆に <code>A[mannaka] &gt; key</code> なら右端 <code>migi</code> を <span class="exam-uline"><span class="uline-tag">空欄【ク】</span></span> へ縮めるんだね。</span></div>
                         <div class="dlg-line"><span class="dlg-sp">柴犬さん：</span><span>なるほど！<strong>図3B-2</strong>で <code>key = 72</code> を探すと、1回目は <code>(0 + 7) ÷ 2 = 3</code> で <code>A[3] = 34 &lt; 72</code> だから右半分へ絞られていくね。先頭から順に調べる線形探索だと <code>A[0]</code> から <code>A[6]</code> まで7回比較が必要だけど、二分探索ならずっと少なくて済むはずだ！</span></div>
                         <div class="dlg-line"><span class="dlg-sp">柴犬さん：</span><span>あ、先生！さっきテスト中に誤って10行目を <code>hidari = mannaka</code>（<code>+ 1</code> を書き忘れた状態）にしてしまい、しかも配列に登録されていない <code>key = 99</code> を入力したら、画面がフリーズして処理がまったく終わらなくなりました！なぜこんなことが起きたのですか？</span></div>
                         <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>とても重要なバグの体験だね！<code>hidari</code> と <code>migi</code> が隣り合った <code>hidari = 6, migi = 7</code> の場面を考えてごらん。<code>(6 + 7) ÷ 2</code> の整数商（切り捨て）はいくつになる？そう、<code>6</code> だよね！<code>A[6] = 72 &lt; 99</code> だから10行目が実行されるけれど、<code>+ 1</code> がないと <code>hidari</code> に再び <code>6</code> が代入されて範囲が1ミリも縮まらなくなるんだ。さらに将来、景品数が <code>1,000</code> 件に増えたときの最大比較回数も <code>2¹⁰ = 1,024</code> を手がかりに見積もっておこう。</span></div>
@@ -1291,20 +1435,20 @@ window.MOCK_EXAM_2027 = {
 <span class="ln">07</span>     mitsukatta = mannaka
 <span class="ln">08</span>     繰り返しを抜ける
 <span class="ln">09</span>   そうでなくもし A[mannaka] &lt; key ならば：
-<span class="ln">10</span>     hidari = <span class="blank-chip">【 ヌ 】</span>
+<span class="ln">10</span>     hidari = <span class="blank-chip">【 キ 】</span>
 <span class="ln">11</span>   そうでなければ：
-<span class="ln">12</span>     migi = <span class="blank-chip">【 ネ 】</span></pre>
+<span class="ln">12</span>     migi = <span class="blank-chip">【 ク 】</span></pre>
                     </div>
-                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ヌ】【ネ】【ノ】【ハ】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【カ】【キ】【ク】【ケ】【コ】【サ】</strong> に解答せよ。</p>
                 </div>
             `,
             questions: [
                 {
                     id: 'q3b_1',
-                    label: 'テ',
-                    points: 3,
+                    label: 'ア',
+                    points: 2,
                     unit: '第4章：バブルソート内側ループ上限',
-                    prompt: 'プログラム1の 04 行目【テ】に入る、確定済みの右端 i 個を除外する内側ループ j の上限式を選べ。',
+                    prompt: 'プログラム1の 04 行目【ア】に入る、確定済みの右端 i 個を除外する内側ループ j の上限式を選べ。',
                     opts: [
                         'n - 2 - i',
                         'n - 1 - i',
@@ -1317,10 +1461,10 @@ window.MOCK_EXAM_2027 = {
                 },
                 {
                     id: 'q3b_2',
-                    label: 'ト',
-                    points: 3,
+                    label: 'イ',
+                    points: 2,
                     unit: '第4章：交換有無フラグの記録',
-                    prompt: 'プログラム1の 09 行目【ト】に入る「このパスで交換が発生したことを示す値」を選べ。',
+                    prompt: 'プログラム1の 09 行目【イ】に入る「このパスで交換が発生したことを示す値」を選べ。',
                     opts: [
                         '1',
                         '0',
@@ -1333,10 +1477,10 @@ window.MOCK_EXAM_2027 = {
                 },
                 {
                     id: 'q3b_3',
-                    label: 'ナ',
-                    points: 3,
+                    label: 'ウ',
+                    points: 2,
                     unit: '第4章：早期終了条件（計算量削減）',
-                    prompt: 'プログラム1の 10 行目【ナ】に入る「整列完了と判定して外側ループを打ち切る条件式」を選べ。',
+                    prompt: 'プログラム1の 10 行目【ウ】に入る「整列完了と判定して外側ループを打ち切る条件式」を選べ。',
                     opts: [
                         'changed == 0',
                         'changed == 1',
@@ -1349,8 +1493,8 @@ window.MOCK_EXAM_2027 = {
                 },
                 {
                     id: 'q3b_4',
-                    label: 'ニ',
-                    points: 3,
+                    label: 'エ',
+                    points: 2,
                     unit: '第4章：改良版バブルソートの比較回数削減',
                     prompt: 'Code = [12, 25, 18, 34, 49] にプログラム1を実行した合計比較回数と、改良前（10回）から削減できた比較回数の組合せを選べ。',
                     opts: [
@@ -1364,11 +1508,43 @@ window.MOCK_EXAM_2027 = {
                     reviewApp: { title: '二分カラテ師範とバブル相撲部屋', url: `${GH_BASE}/joho1-ch4-karate-sumo/` }
                 },
                 {
-                    id: 'q3b_5',
-                    label: 'ヌ',
+                    id: 'q3b_4b',
+                    label: 'オ',
+                    points: 2,
+                    unit: '第4章：最良ケース vs 最悪ケース比較回数',
+                    prompt: '要素数 5 の配列が最初から完全昇順 [12, 18, 25, 34, 49] の場合と、完全降順 [49, 34, 25, 18, 12] の場合における、プログラム1（改良版）の比較回数の組合せを選べ。',
+                    opts: [
+                        '完全昇順は 4 回 ／ 完全降順は 10 回',
+                        '完全昇順は 0 回 ／ 完全降順は 10 回',
+                        '完全昇順は 4 回 ／ 完全降順は 16 回',
+                        '完全昇順は 5 回 ／ 完全降順は 20 回'
+                    ],
+                    ans: 0,
+                    explain: '完全昇順ならパス1の4回比較で交換ゼロ（changed==0）となり即終了！完全降順では全パスで交換が発生するため 4+3+2+1 = 10回比較となる。',
+                    reviewApp: { title: '二分カラテ師範とバブル相撲部屋', url: `${GH_BASE}/joho1-ch4-karate-sumo/` }
+                },
+                {
+                    id: 'q3b_4c',
+                    label: 'カ',
                     points: 3,
+                    unit: '第4章：二分探索のループ継続条件（<= vs <）',
+                    prompt: 'プログラム2の 04 行目で hidari < migi ではなく等号付きの hidari <= migi を使う理由として最も適切なものを選べ。',
+                    opts: [
+                        '探索範囲が最後の1要素（hidari == migi）になったときも比較して見落としを防ぐため。',
+                        '配列の要素数が偶数のときに中央の添字 mannaka が小数になるのを自動的に防ぐため。',
+                        '探索対象が配列に存在しない場合でも、必ず1回は先頭要素 A[0] を返す仕様にするため。',
+                        '昇順に整列されていない未整列配列に対しても、自動的に並べ替えを同時実行できるようにするため。'
+                    ],
+                    ans: 0,
+                    explain: 'hidari == migi になった最後の1要素がちょうど key と一致するケースがある。hidari < migi だとその1要素を調べずにループを抜けて見落としてしまうため、等号付き <= が必須！',
+                    reviewApp: { title: '二分カラテ師範とバブル相撲部屋', url: `${GH_BASE}/joho1-ch4-karate-sumo/` }
+                },
+                {
+                    id: 'q3b_5',
+                    label: 'キ',
+                    points: 2,
                     unit: '第4章：二分探索の左端更新',
-                    prompt: 'プログラム2の 10 行目【ヌ】に入る、A[mannaka] < key のとき右半分へ探索範囲を絞る更新式を選べ。',
+                    prompt: 'プログラム2の 10 行目【キ】に入る、A[mannaka] < key のとき右半分へ探索範囲を絞る更新式を選べ。',
                     opts: [
                         'mannaka + 1',
                         'mannaka - 1',
@@ -1381,10 +1557,10 @@ window.MOCK_EXAM_2027 = {
                 },
                 {
                     id: 'q3b_6',
-                    label: 'ネ',
-                    points: 3,
+                    label: 'ク',
+                    points: 2,
                     unit: '第4章：二分探索の右端更新',
-                    prompt: 'プログラム2の 12 行目【ネ】に入る、A[mannaka] > key のとき左半分へ探索範囲を絞る更新式を選べ。',
+                    prompt: 'プログラム2の 12 行目【ク】に入る、A[mannaka] > key のとき左半分へ探索範囲を絞る更新式を選べ。',
                     opts: [
                         'mannaka - 1',
                         'mannaka + 1',
@@ -1396,9 +1572,25 @@ window.MOCK_EXAM_2027 = {
                     reviewApp: { title: '二分カラテ師範とバブル相撲部屋', url: `${GH_BASE}/joho1-ch4-karate-sumo/` }
                 },
                 {
+                    id: 'q3b_6b',
+                    label: 'ケ',
+                    points: 2,
+                    unit: '第4章：二分探索（未登録キーの終了トレース）',
+                    prompt: '配列 A = [12, 18, 25, 34, 49, 60, 72, 88] から存在しない key = 50 を正常なプログラム2で探索したとき、終了時の mitsukatta の値と比較回数の組合せを選べ。',
+                    opts: [
+                        'mitsukatta = -1 ／ 比較回数は 3 回',
+                        'mitsukatta = 4 ／ 比較回数は 3 回',
+                        'mitsukatta = -1 ／ 比較回数は 8 回',
+                        'mitsukatta = 0 ／ 比較回数は 4 回'
+                    ],
+                    ans: 0,
+                    explain: '1回目 0..7(mid=3: 34<50 → hidari=4)、2回目 4..7(mid=5: 60>50 → migi=4)、3回目 4..4(mid=4: 49<50 → hidari=5)。hidari(5) <= migi(4) が偽となり終了！比較3回で mitsukatta = -1 のままとなる。',
+                    reviewApp: { title: '二分カラテ師範とバブル相撲部屋', url: `${GH_BASE}/joho1-ch4-karate-sumo/` }
+                },
+                {
                     id: 'q3b_7',
-                    label: 'ノ',
-                    points: 4,
+                    label: 'コ',
+                    points: 3,
                     unit: '第4章：二分探索のトレースと比較回数',
                     prompt: '図3B-2の昇順配列 A = [12, 18, 25, 34, 49, 60, 72, 88] から key = 72 を探すときの mannaka の推移と、線形探索と比べた比較回数の差を選べ。',
                     opts: [
@@ -1413,7 +1605,7 @@ window.MOCK_EXAM_2027 = {
                 },
                 {
                     id: 'q3b_8',
-                    label: 'ハ',
+                    label: 'サ',
                     points: 3,
                     unit: '第4章：+1忘れ無限ループバグ ＆ 計算量 O(log2 N)',
                     prompt: '10行目を誤って hidari = mannaka（+1 忘れ）としたまま配列に存在しない key = 99 を探索したときの挙動と、昇順1,000要素での二分探索の最大比較回数（目安）の組合せを選べ。',
@@ -1461,7 +1653,7 @@ window.MOCK_EXAM_2027 = {
         },
 
         // ====================================================================
-        // 第4問（25点・データの活用・8空欄）
+        // 第4問（25点・データの活用・11空欄）
         // ====================================================================
         {
             id: 'sec4',
@@ -1475,7 +1667,7 @@ window.MOCK_EXAM_2027 = {
             passageHtml: `
                 <div class="exam-lead-box">
                     <span class="exam-tag">第4問（配点 25点 / 目安15分）：売店の日別販売トレンドと学習・定期テスト得点データ分析</span>
-                    <p>次の文章を読み、後の問い（【ヒ】〜【メ】）に答えよ。探究活動のデータ分析班に所属する<strong>柴犬さん</strong>と<strong>ブロッコリーさん</strong>は、校内売店における新商品「冷やしちくわうどん」の7日間の販売数推移と、本校の2・3年生200名を対象に実施した平日学習時間・生活習慣・定期テスト得点データを分析し、課題の発見と検証を進めている。</p>
+                    <p>次の文章を読み、後の問い（【ア】〜【サ】）に答えよ。探究活動のデータ分析班に所属する<strong>柴犬さん</strong>と<strong>ブロッコリーさん</strong>は、校内売店における新商品「冷やしちくわうどん」の7日間の販売数推移と、本校の2・3年生200名を対象に実施した平日学習時間・生活習慣・定期テスト得点データを分析し、課題の発見と検証を進めている。</p>
                 </div>
 
                 <div class="sub-block">
@@ -1537,7 +1729,7 @@ window.MOCK_EXAM_2027 = {
                             <text x="363" y="21" fill="#F472B6" font-size="10" font-weight="900">5日移動平均(±2日)</text>
                         </svg>
                     </div>
-                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ヒ】【フ】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ア】【イ】【ウ】</strong> に解答せよ。</p>
                 </div>
 
                 <div class="sub-block">
@@ -1589,7 +1781,7 @@ window.MOCK_EXAM_2027 = {
                         </svg>
                     </div>
 
-                    <p style="margin-top:10px;">さらに2人は、平日学習時間 <code>x</code>（時間）から定期テスト得点 <code>y</code>（点）を予測するため、最小二乗法によって単回帰直線 <code>y = 10x + 45</code> を求めた。しかし、この直線が個々の生徒の得点をどの程度正確に当てられているかを詳しく調べるため、無作為抽出した15名について横軸に学習時間 <code>x</code>、縦軸に<strong>残差（<code>実測値 − 推定値</code>）</strong>をとった<strong>残差プロット（図4-2）</strong>を作成した。</p>
+                    <p style="margin-top:10px;">さらに2人は、平日学習時間 <code>x</code>（時間）から定期テスト得点 <code>y</code>（点）を予測するため、回帰分析によって単回帰直線 <code>y = 10x + 45</code> を求めた。しかし、この直線が個々の生徒の得点をどの程度正確に当てられているかを詳しく調べるため、無作為抽出した15名について横軸に学習時間 <code>x</code>、縦軸に<strong>残差（<code>実測値 − 推定値</code>）</strong>をとった<strong>残差プロット（図4-2）</strong>を作成した。</p>
                     <div class="exam-dialog">
                         <div class="dlg-line"><span class="dlg-sp">ブロッコリーさん：</span><span>残差は「実際のテスト得点（実測値）」から「回帰直線で計算した推定値」を引いた差だから、実測値が予測より高ければプラス、低ければマイナスになるんだね。例えば学習時間 <code>x = 3.0</code> 時間で実測得点が <code>93点</code> だった生徒は、回帰直線からの予測とどれだけズレているんだろう？</span></div>
                         <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>もし回帰直線の予測精度がとても高ければ、どの生徒も予測どおりの点数をとるから、残差プロットの点群は <code>0</code> の水平ライン付近に狭く集まるよ。逆に、残差の標準偏差 <code>σ = 5.0点</code> の3倍である <code>±3σ</code>（<code>±15点</code>）の赤い破線を大きく飛び出している生徒は「勉強時間の割に極端に高得点、あるいは極端に低得点だった外れ値候補」として個別に要因を調べる価値があるんだ。図4-2の赤破線の内側ギリギリにある点と、完全に外側にある点を正確に見分けよう。</span></div>
@@ -1644,7 +1836,7 @@ window.MOCK_EXAM_2027 = {
                             <text x="420" y="191" text-anchor="middle" fill="#FEF08A" font-size="10" font-weight="900">-19</text>
                         </svg>
                     </div>
-                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ヘ】【ホ】【マ】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【エ】【オ】【カ】【キ】【ク】</strong> に解答せよ。</p>
                 </div>
 
                 <div class="sub-block">
@@ -1682,14 +1874,14 @@ window.MOCK_EXAM_2027 = {
                             <text x="434" y="99" text-anchor="middle" fill="#CBD5E1" font-size="12" font-weight="800">2時間未満：40%</text>
                         </svg>
                     </div>
-                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ミ】【ム】【メ】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ケ】【コ】【サ】</strong> に解答せよ。</p>
                 </div>
             `,
             questions: [
                 {
                     id: 'q4_1',
-                    label: 'ヒ',
-                    points: 3,
+                    label: 'ア',
+                    points: 2,
                     unit: '第6章：時系列データの移動平均計算',
                     prompt: '表4-1の空欄に入る「4日目を中心とした3日移動平均（前後±1日）」の値と、移動平均を用いる主な目的の組合せとして正しいものを選べ。',
                     opts: [
@@ -1704,8 +1896,8 @@ window.MOCK_EXAM_2027 = {
                 },
                 {
                     id: 'q4_2',
-                    label: 'フ',
-                    points: 3,
+                    label: 'イ',
+                    points: 2,
                     unit: '第6章：移動平均の幅（±1日 vs ±2日）の比較',
                     prompt: '図4-0のように移動平均の幅を「前後±1日（3日分）」から「前後±2日（5日分）」へ広げたときに生じる変化として最も適切なものを選べ。',
                     opts: [
@@ -1719,9 +1911,25 @@ window.MOCK_EXAM_2027 = {
                     reviewApp: { title: 'データ分析刑事・一匹狼の事件簿', url: `${GH_BASE}/joho1-ch6-data-detective/` }
                 },
                 {
+                    id: 'q4_2b',
+                    label: 'ウ',
+                    points: 2,
+                    unit: '第6章：移動平均の有効日数・両端欠落計算',
+                    prompt: 'もし日別販売データが連続 30 日間あるとき、「前後 ±3日（計7日間）」の移動平均を算出できる有効日数と、両端で算出できない欠落日数の合計の組合せを選べ。',
+                    opts: [
+                        '算出できるのは 24 日間 ／ 両端の欠落は計 6 日間',
+                        '算出できるのは 27 日間 ／ 両端の欠落は計 3 日間',
+                        '算出できるのは 23 日間 ／ 両端の欠落は計 7 日間',
+                        '算出できるのは 26 日間 ／ 両端の欠落は計 4 日間'
+                    ],
+                    ans: 0,
+                    explain: '前後 ±3日 なので最初の3日間（1〜3日目）と最後の3日間（28〜30日目）の計 3×2 = 6日間は算出不可。有効日数は 30 − 6 = 24日間となる！',
+                    reviewApp: { title: 'データ分析刑事・一匹狼の事件簿', url: `${GH_BASE}/joho1-ch6-data-detective/` }
+                },
+                {
                     id: 'q4_3',
-                    label: 'ヘ',
-                    points: 3,
+                    label: 'エ',
+                    points: 2,
                     unit: '第6章：箱ひげ図・中央値・四分位範囲',
                     prompt: '図4-1の4クラスの箱ひげ図から読み取れる正しい記述を選べ。',
                     opts: [
@@ -1735,9 +1943,25 @@ window.MOCK_EXAM_2027 = {
                     reviewApp: { title: 'データ分析刑事・一匹狼の事件簿', url: `${GH_BASE}/joho1-ch6-data-detective/` }
                 },
                 {
+                    id: 'q4_3b',
+                    label: 'オ',
+                    points: 2,
+                    unit: '第6章：箱ひげ図の真偽判定（言えること・言えないこと）',
+                    prompt: '図4-1の箱ひげ図（各クラス人数は同一の40名とする）から「確実に正しいと言える記述」として最も適切なものを選べ。',
+                    opts: [
+                        'B組では、74点以上の生徒がクラス全体の半数（50%）以上いる。',
+                        'C組の平均点は70点ちょうどであり、D組の平均点より必ず8点高い。',
+                        'A組とD組を比べると、80点以上の生徒数はA組の方が確実に多い。',
+                        'B組とC組はいずれも得点が80点台の生徒が1人も存在しない。'
+                    ],
+                    ans: 0,
+                    explain: 'B組の中央値が74点であるため、中央値の定義より「74点以上の生徒が半数以上いる」ことは100%確実に言える！平均点は箱ひげ図から確定できず、D組はQ3=80なので80点以上が25%以上いる点にも注意。',
+                    reviewApp: { title: 'データ分析刑事・一匹狼の事件簿', url: `${GH_BASE}/joho1-ch6-data-detective/` }
+                },
+                {
                     id: 'q4_4',
-                    label: 'ホ',
-                    points: 3,
+                    label: 'カ',
+                    points: 2,
                     unit: '第6章：単回帰直線と残差の計算',
                     prompt: '単回帰直線 y = 10x + 45 において、平日学習時間 x = 3.0 時間、実測テスト得点が 93 点であった生徒の残差（実測値 − 推定値）として正しいものを選べ。',
                     opts: [
@@ -1752,7 +1976,7 @@ window.MOCK_EXAM_2027 = {
                 },
                 {
                     id: 'q4_5',
-                    label: 'マ',
+                    label: 'キ',
                     points: 3,
                     unit: '第6章：残差プロットと ±3σ 外れ値',
                     prompt: '残差プロット（図4-2）の一般的性質と、図4-2において ±3σ（±15点）を超える外れ値データ点の個数の組合せを選べ。',
@@ -1767,9 +1991,25 @@ window.MOCK_EXAM_2027 = {
                     reviewApp: { title: 'データ分析刑事・一匹狼の事件簿', url: `${GH_BASE}/joho1-ch6-data-detective/` }
                 },
                 {
+                    id: 'q4_5b',
+                    label: 'ク',
+                    points: 2,
+                    unit: '第6章：最小二乗法 ＆ 外挿（観測範囲外予測）の危険',
+                    prompt: '単回帰直線を求める標準手法の原理と、観測範囲（0〜5時間）を大きく超える x = 12時間 を代入して y = 165点 と強引に予測する危険な行為の名称の組合せを選べ。',
+                    opts: [
+                        '各点の残差の2乗和を最小にする最小二乗法 ／ 範囲外予測は外挿',
+                        '各点の残差の単純和を最大にする最大二乗法 ／ 範囲外予測は内挿',
+                        '各点から直線への垂線距離を足す線形補間法 ／ 範囲外予測は層別',
+                        '各点の絶対値の中央値を揃える移動平均法 ／ 範囲外予測は標本化'
+                    ],
+                    ans: 0,
+                    explain: '回帰直線は同じ x における縦方向の差（残差）の2乗和を最小にする「最小二乗法」で求める。観測データの範囲外へ直線を延ばして予測する「外挿」は100点超えのような非現実的予測を招く！',
+                    reviewApp: { title: 'データ分析刑事・一匹狼の事件簿', url: `${GH_BASE}/joho1-ch6-data-detective/` }
+                },
+                {
                     id: 'q4_6',
-                    label: 'ミ',
-                    points: 4,
+                    label: 'ケ',
+                    points: 3,
                     unit: '第6章：因果関係の3条件（逆因果 vs 第三の要因）',
                     prompt: '問3の相関①・相関②がそれぞれ「直接の因果関係がある」と断定できない理由の組合せとして正しいものを選べ。',
                     opts: [
@@ -1784,7 +2024,7 @@ window.MOCK_EXAM_2027 = {
                 },
                 {
                     id: 'q4_7',
-                    label: 'ム',
+                    label: 'コ',
                     points: 3,
                     unit: '第6章：帯グラフ（割合 vs 実数の罠）',
                     prompt: '図4-3の帯グラフ（2年生計120人・3年生計80人）について、「1日2時間以上学習する生徒」の割合と人数（実数）の比較として正しいものを選べ。',
@@ -1800,8 +2040,8 @@ window.MOCK_EXAM_2027 = {
                 },
                 {
                     id: 'q4_8',
-                    label: 'メ',
-                    points: 3,
+                    label: 'サ',
+                    points: 2,
                     unit: '第1章・第6章：オープンデータ比較・調査整合性',
                     prompt: '学校の調査結果と自治体の公開オープンデータを突き合わせて考察する際、分析者が確認すべき前提として最も適切なものを選べ。',
                     opts: [
