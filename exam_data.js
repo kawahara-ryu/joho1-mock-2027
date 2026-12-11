@@ -139,33 +139,46 @@ window.MOCK_EXAM_2027 = {
             passageHtml: `
                 <div class="exam-lead-box">
                     <span class="exam-tag">第1問（配点 20点 / 目安12分）</span>
-                    <p>次の問1〜問4に答えよ。文化祭実行委員会の脱力オールスターズが、告知サイト制作・スタンプ圧縮・ネットワーク障害対応・自動ドア制御のトラブルを解決している。</p>
+                    <p>次の問い（問1〜問4）に答えよ。ある高校の文化祭実行委員会に所属する脱力オールスターズ（柴犬さん・バナナさん・ペンギンさん・たこ焼きさん・おにぎりさん）は、情報科の先生と相談しながら、文化祭告知Webサイトの公開準備、オリジナルスタンプのデータ圧縮、校内ネットワーク障害の切り分け、および備品倉庫の自動ドア制御回路の点検を進めている。</p>
                 </div>
 
                 <div class="sub-block">
-                    <h4>問1　情報社会の法規・権利とセキュリティ初動</h4>
-                    <p>文化祭の告知サイトを担当する<strong>拒否柴</strong>のもとへ、部室の共有PCと公開原稿に関する4件の相談が寄せられた。</p>
+                    <h4>問1　情報社会の法規・権利とセキュリティインシデント初動対応</h4>
+                    <p>文化祭の広報班長を務める<strong>柴犬さん</strong>は、今年度の告知Webサイトを一般公開する直前に、部員や他クラスから寄せられた権利処理とパソコンのセキュリティに関する相談事項を整理し、情報科の先生に確認を求めた。表0は、相談された4件の事象（C-01〜C-04）を一覧にしたものである。</p>
                     <table class="exam-table">
                         <thead>
-                            <tr><th>相談ID</th><th>発生した事象・検討中の作業</th></tr>
+                            <tr><th>相談ID</th><th>発生した事象・検討中の作業内容</th></tr>
                         </thead>
                         <tbody>
-                            <tr><td>C-01</td><td>先行研究の記事の一部を告知サイトで紹介したい（引用の要件を確認中）</td></tr>
-                            <tr><td>C-02</td><td>生成AIで描いた画像や、校門前で通行人が鮮明に映った写真の掲載可否</td></tr>
-                            <tr><td>C-03</td><td>部室PCで偽警告画面の直後に怪しい添付ファイルを開いてしまいマルウェア感染の疑い</td></tr>
-                            <tr><td>C-04</td><td>「学校のシステム管理者を名乗る不審な電話」でログインIDとパスワードを聞かれた</td></tr>
+                            <tr><td>C-01</td><td>先行研究として公開された地域の歴史紹介記事の一部を、文化祭の企画趣旨を説明する文章の中で紹介したい（著作権法上の「引用」の要件を確認中）。</td></tr>
+                            <tr><td>C-02</td><td>生成AIで作成したイラストや、休日に校門前の公道で撮影し通行人の顔が鮮明に映り込んだ写真を、告知サイトや物販グッズの表紙へそのまま掲載してよいか迷っている。</td></tr>
+                            <tr><td>C-03</td><td>部室の共用PCで資料検索をしていたところ、突然「ウイルスに感染しました。今すぐ下記へ電話してください」という偽の警告画面が表示され、直後に受信していた不審な添付ファイルを誤って開いてしまい、マルウェア感染が強く疑われる状態になった。</td></tr>
+                            <tr><td>C-04</td><td>放課後、部室の電話に「学校のシステム管理室」を名乗る人物から連絡があり、「緊急メンテナンスのため、告知サイト管理画面のログインIDとパスワードを口頭で教えてほしい」と求められた。</td></tr>
                         </tbody>
                     </table>
-                    <p class="exam-q-ref">→ 右側の <strong>【ア】【イ】</strong> に解答せよ。</p>
+                    <div class="exam-dialog">
+                        <div class="dlg-line"><span class="dlg-sp">柴犬さん：</span><span>先生、C-01の引用やC-02の写真・AIイラストの扱いについて部員の間で意見が割れています。「学校の文化祭は非営利だから商業写真でも無断転載して大丈夫」「公道で撮った写真なら通行人の同意は不要」「生成AIが描いた絵は著作権が一切絡まない」という声も出ているのですが、本当でしょうか。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>どれもよくある誤解だね。<span class="exam-uline"><span class="uline-tag">(a)</span>著作権法上の引用の要件、非営利でのWeb公開（公衆送信）、生成AI画像の類似性・依拠性、そして肖像権</span>のそれぞれについて、法的な原則を正確に確認しよう。まず、他人の文章を適法に引用するには、自分の文章が「主」、引用部分が「従」となる主従関係を保ち、かぎ括弧などで範囲を明確に区別したうえで出所を明示する必要があるよ。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp">柴犬さん：</span><span>なるほど、Webサイトに載せる行為は不特定多数への「公衆送信」になるから、非営利であっても無断転載は許されないのですね。それから先生、もっと緊急なのがC-03とC-04です！不審な添付ファイルを開いてしまったPCは、まず画面のサポート番号に電話するか、証拠を消すために怪しいファイルだけ手動で削除して再起動すべきでしょうか？</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>待って、それは絶対にやってはいけないよ！偽の警告画面に書かれた番号は詐欺窓口だし、感染した端末が校内LANやインターネットに繋がったままだと、他のPCへ被害が拡大したり、保存データが外部の攻撃サーバへ送信されたりする恐れがある。まずは <span class="exam-uline"><span class="uline-tag">(b)</span>感染が疑われる端末に対して最優先で行うべき初動対応</span> を実行してから管理者に報告しよう。また、C-04のようにシステムの技術的な穴ではなく、人の信頼や焦りにつけ込んで機密情報を聞き出す手口には、特有の呼び方があることも覚えておこう。</span></div>
+                    </div>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ア】（下線部(a)）・【イ】（下線部(b)とC-04の手口）</strong> に解答せよ。</p>
                 </div>
 
                 <div class="sub-block">
-                    <h4>問2　ハフマン符号化とPCM音声のデータ量</h4>
-                    <p><strong>ボクバナナ</strong>は文化祭スタンプの5文字（A, B, C, D, E）からなる100文字のメッセージ（表1）を、出現回数の少ない文字から順に結合した<strong>ハフマン木（図1）</strong>を使って可逆圧縮しようとしている。木の左枝を <code>0</code>、右枝を <code>1</code> とする。</p>
+                    <h4>問2　ハフマン符号化によるデータ圧縮とPCM音声のデータ量計算</h4>
+                    <p>デジタル企画班の<strong>バナナさん</strong>と<strong>ペンギンさん</strong>は、文化祭の来場者アンケート端末から送信される5種類のスタンプ文字（<code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code>）の履歴データを、通信量を抑えて保存する方法を検討している。ある時間帯に記録された計100文字の出現回数は<strong>表1</strong>のとおりであった。</p>
+                    <div class="exam-dialog">
+                        <div class="dlg-line"><span class="dlg-sp">バナナさん：</span><span>5種類の文字を単純にすべて同じ長さのビット列（固定長符号）で表すと、1文字あたり最小何ビット必要になるかな？2ビットだと <code>2² = 4</code> 通りしか表せないから1文字足りないよね。だから1文字あたり3ビット必要で、100文字全部だと <code>3 × 100 = 300</code> ビットになる。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp alt">ペンギンさん：</span><span>でも表1を見ると、<code>A</code> が45回も出ているのに <code>E</code> は5回しか出ていないよ。出現回数が多い文字に短いビット列、少ない文字に長いビット列を割り当てる<strong>ハフマン符号化</strong>を使えば、元のデータを一切失わない可逆圧縮ができるはずだ。出現回数の小さい2つの節を毎回選び出して合体させると、<strong>図1</strong>のようなハフマン木が完成するね。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>その通り！図1では、まず最も少ない <code>E(5)</code> と <code>D(10)</code> を合体させて合計15の節を作り、次に <code>C(15)</code> と合体させて30、さらに <code>B(25)</code> と合体させて55、最後に <code>A(45)</code> と合体させて根の100になっている。木の左枝を <code>0</code>、右枝を <code>1</code> として根から葉までたどると、表1の右列の符号語が得られるよ。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp">バナナさん：</span><span>符号の長さが文字によって1ビットから4ビットまでバラバラなのに、区切り記号なしでつなげて書いても本当に1通りに元へ戻せるのですか？</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>いい質問だね。ハフマン木ではすべての文字が枝分かれの末端（葉）に配置されるから、どの文字の符号語も「別の文字の符号語の先頭部分」と一致しない（接頭語条件）。例えば <code>1011001110</code> を左から読めば、<code>10</code>(B) → <code>110</code>(C) → <code>0</code>(A) → <code>1110</code>(E) と迷わず一意に復号できるんだ。それでは、全100文字を図1の符号で表したときの総ビット数と、最小の固定長符号（3ビット）からどれだけ削減できたかを計算してみよう。</span></div>
+                    </div>
 
                     <div class="dual-visual-grid">
                         <div>
-                            <div class="fig-cap">表1：スタンプ5文字の出現回数（計100文字）</div>
+                            <div class="fig-cap">表1：スタンプ5文字の出現回数と符号（計100文字）</div>
                             <table class="exam-table compact">
                                 <thead>
                                     <tr><th>文字</th><th>出現回数</th><th>ハフマン符号</th></tr>
@@ -180,10 +193,9 @@ window.MOCK_EXAM_2027 = {
                             </table>
                         </div>
                         <div class="svg-frame">
-                            <div class="fig-cap">図1：スタンプ5文字のハフマン木（左=0, 右=1）</div>
+                            <div class="fig-cap">図1：スタンプ5文字のハフマン木（左枝=0, 右枝=1）</div>
                             <svg viewBox="0 0 360 225" class="exam-svg" aria-label="ハフマン木">
                                 <rect x="2" y="2" width="356" height="221" rx="10" fill="#0B132B" stroke="#334155" stroke-width="1.5"/>
-                                <!-- 枝 -->
                                 <line x1="150" y1="30" x2="72" y2="76" stroke="#38BDF8" stroke-width="2.5"/>
                                 <line x1="150" y1="30" x2="225" y2="76" stroke="#F472B6" stroke-width="2.5"/>
                                 <line x1="225" y1="76" x2="155" y2="124" stroke="#38BDF8" stroke-width="2.5"/>
@@ -192,7 +204,6 @@ window.MOCK_EXAM_2027 = {
                                 <line x1="275" y1="124" x2="312" y2="170" stroke="#F472B6" stroke-width="2.5"/>
                                 <line x1="312" y1="170" x2="278" y2="205" stroke="#38BDF8" stroke-width="2.5"/>
                                 <line x1="312" y1="170" x2="338" y2="205" stroke="#F472B6" stroke-width="2.5"/>
-                                <!-- 0/1 ラベル -->
                                 <text x="98" y="48" fill="#38BDF8" font-size="13" font-weight="900">0</text>
                                 <text x="195" y="48" fill="#F472B6" font-size="13" font-weight="900">1</text>
                                 <text x="178" y="98" fill="#38BDF8" font-size="13" font-weight="900">0</text>
@@ -201,7 +212,6 @@ window.MOCK_EXAM_2027 = {
                                 <text x="300" y="144" fill="#F472B6" font-size="13" font-weight="900">1</text>
                                 <text x="284" y="186" fill="#38BDF8" font-size="12" font-weight="900">0</text>
                                 <text x="332" y="186" fill="#F472B6" font-size="12" font-weight="900">1</text>
-                                <!-- 内部節 -->
                                 <circle cx="150" cy="30" r="16" fill="#1E293B" stroke="#FACC15" stroke-width="2"/>
                                 <text x="150" y="34" text-anchor="middle" fill="#FEF08A" font-size="11" font-weight="800">100</text>
                                 <circle cx="225" cy="76" r="15" fill="#1E293B" stroke="#94A3B8" stroke-width="1.8"/>
@@ -210,7 +220,6 @@ window.MOCK_EXAM_2027 = {
                                 <text x="275" y="128" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="800">30</text>
                                 <circle cx="312" cy="170" r="13" fill="#1E293B" stroke="#94A3B8" stroke-width="1.8"/>
                                 <text x="312" y="174" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="800">15</text>
-                                <!-- 葉（文字） -->
                                 <rect x="42" y="66" width="58" height="24" rx="6" fill="#0EA5E9"/>
                                 <text x="71" y="82" text-anchor="middle" fill="#0B132B" font-size="12" font-weight="900">A (45)</text>
                                 <rect x="125" y="114" width="58" height="24" rx="6" fill="#22C55E"/>
@@ -224,17 +233,24 @@ window.MOCK_EXAM_2027 = {
                             </svg>
                         </div>
                     </div>
-                    <p>また、<strong>チルペンギン</strong>は校内アナウンスを<strong>標本化周波数 20,000 Hz、量子化ビット数 16 bit、ステレオ（2チャネル）で 10 秒間</strong>、非圧縮（PCM形式）で録音した（ただし 1 KB = 1,000 B とする）。</p>
-                    <p class="exam-q-ref">→ 右側の <strong>【ウ】【エ】</strong> に解答せよ。</p>
+
+                    <div class="exam-cond-box">
+                        <div class="exam-cond-title">🎙️ 校内アナウンス音声のデジタル化（PCM非圧縮録音）条件</div>
+                        <ul>
+                            <li><strong>ペンギンさん</strong>は開会式用の校内アナウンスを、標本化周波数 <strong>20,000 Hz</strong>（1秒あたり20,000回測定）、量子化ビット数 <strong>16 bit</strong>、<strong>ステレオ（左右2チャネル）</strong> の設定でちょうど <strong>10秒間</strong> 非圧縮録音した。</li>
+                            <li>なお、ファイルに付加されるヘッダ情報の容量は無視し、<strong>1 B = 8 bit、1 KB = 1,000 B</strong> としてデータ量を計算するものとする。</li>
+                        </ul>
+                    </div>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ウ】【エ】</strong> に解答せよ。</p>
                 </div>
 
                 <div class="sub-block">
-                    <h4>問3　Webサーバアクセスログとルータ転送表の障害解析</h4>
-                    <p><strong>たこ焼き技師</strong>が文化祭Webサーバのアクセスログ（表2）と、校内ルータ3台（R1〜R3）の接続・転送表（図2）を点検したところ、複数の異常が見つかった。</p>
-                    <div class="fig-cap">表2：ブラウザが <code>/fes.html</code> を開いた際のWebサーバアクセスログ</div>
+                    <h4>問3　Webサーバアクセスログの読解とルータ転送表の障害切り分け</h4>
+                    <p>文化祭特設ページのリハーサル当日、来場者役の生徒から「ページを開いてもポスター画像が表示されず、企画への投票ボタンを押してもエラーになる」という報告が入った。ネットワーク担当の<strong>たこ焼きさん</strong>は、1台のブラウザが <code>https://school.example/fes.html</code> へアクセスした直後のWebサーバのアクセスログ（<strong>表2</strong>）を確認した。なお、ブラウザは最初にHTML文書を受信・解析し、その中に記述されているスタイルシート（CSS）や画像、APIのURLへ順次追加のHTTPリクエストを送信する仕組みである。</p>
+                    <div class="fig-cap">表2：ブラウザが <code>/fes.html</code> を開いた際のWebサーバアクセスログ（抜粋）</div>
                     <table class="exam-table compact">
                         <thead>
-                            <tr><th>時刻</th><th>リクエスト（メソッド・パス）</th><th>HTTPステータス</th><th>応答サイズ</th></tr>
+                            <tr><th>アクセス時刻</th><th>リクエスト（メソッド・パス）</th><th>HTTPステータスコード</th><th>応答サイズ</th></tr>
                         </thead>
                         <tbody>
                             <tr><td>10:00:01.10</td><td><code>GET /fes.html</code></td><td><code>200</code></td><td>3,200 B</td></tr>
@@ -244,38 +260,32 @@ window.MOCK_EXAM_2027 = {
                         </tbody>
                     </table>
 
+                    <p>さらに別の教室（LAN1）にある受付PCから、体育館側ネットワーク（LAN3：<code>192.168.30.0/24</code>）に設置した集計サーバ（IPアドレス <code>192.168.30.5</code>）へ通信しようとしたところ、いつまで経っても応答が返ってこない障害も発生した。たこ焼きさんが経路上のルータ3台（R1〜R3）の接続構成と転送表（ルーティングテーブル）を調査した結果が<strong>図2</strong>である。ルータは受信したIPパケットの宛先IPアドレスと転送表を照合し、該当する次ホップへパケットを転送する。</p>
+
                     <div class="svg-frame" style="margin-top:10px;">
-                        <div class="fig-cap">図2：ルータ3台の接続構成と宛先 <code>192.168.30.0/24</code> 向け転送表</div>
+                        <div class="fig-cap">図2：校内ルータ3台の接続構成と宛先 <code>192.168.30.0/24</code> 向け転送表</div>
                         <svg viewBox="0 0 560 175" class="exam-svg" aria-label="ルータ接続図と転送表">
                             <rect x="2" y="2" width="556" height="171" rx="10" fill="#0B132B" stroke="#334155" stroke-width="1.5"/>
-                            <!-- 接続線 -->
                             <line x1="78" y1="62" x2="150" y2="62" stroke="#94A3B8" stroke-width="3"/>
                             <line x1="210" y1="62" x2="290" y2="62" stroke="#F43F5E" stroke-width="3.5" stroke-dasharray="6,4"/>
                             <line x1="350" y1="62" x2="430" y2="62" stroke="#38BDF8" stroke-width="3"/>
                             <line x1="485" y1="62" x2="520" y2="62" stroke="#22C55E" stroke-width="3"/>
-                            <!-- ループ矢印 -->
                             <path d="M214,44 Q250,18 286,44" fill="none" stroke="#F43F5E" stroke-width="2.2"/>
                             <path d="M286,80 Q250,104 214,80" fill="none" stroke="#F43F5E" stroke-width="2.2"/>
                             <text x="250" y="25" text-anchor="middle" fill="#FDA4AF" font-size="11" font-weight="900">往復ループ!</text>
-                            <!-- LAN1 -->
                             <rect x="14" y="42" width="66" height="40" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
                             <text x="47" y="59" text-anchor="middle" fill="#E0F2FE" font-size="11" font-weight="900">LAN1</text>
                             <text x="47" y="73" text-anchor="middle" fill="#94A3B8" font-size="9">送信元PC</text>
-                            <!-- R1 -->
                             <rect x="150" y="40" width="60" height="44" rx="10" fill="#0EA5E9"/>
                             <text x="180" y="67" text-anchor="middle" fill="#0B132B" font-size="15" font-weight="900">R1</text>
-                            <!-- R2 -->
                             <rect x="290" y="40" width="60" height="44" rx="10" fill="#F43F5E"/>
                             <text x="320" y="67" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="900">R2</text>
-                            <!-- R3 -->
                             <rect x="430" y="40" width="56" height="44" rx="10" fill="#22C55E"/>
                             <text x="458" y="67" text-anchor="middle" fill="#0B132B" font-size="15" font-weight="900">R3</text>
-                            <!-- LAN3 -->
                             <rect x="498" y="34" width="54" height="56" rx="8" fill="#1E293B" stroke="#22C55E" stroke-width="2"/>
                             <text x="525" y="53" text-anchor="middle" fill="#DCFCE7" font-size="10" font-weight="900">LAN3</text>
                             <text x="525" y="67" text-anchor="middle" fill="#86EFAC" font-size="8.5">.30.0/24</text>
                             <text x="525" y="80" text-anchor="middle" fill="#FACC15" font-size="8.5">宛先.30.5</text>
-                            <!-- 転送表ボックス -->
                             <rect x="16" y="112" width="166" height="50" rx="6" fill="#111827" stroke="#38BDF8" stroke-width="1.5"/>
                             <text x="99" y="131" text-anchor="middle" fill="#38BDF8" font-size="11" font-weight="800">R1 転送表 (宛先 .30.0/24)</text>
                             <text x="99" y="150" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="800">次ホップ → R2</text>
@@ -289,43 +299,41 @@ window.MOCK_EXAM_2027 = {
                             <text x="461" y="150" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="800">次ホップ → 直接接続(LAN3)</text>
                         </svg>
                     </div>
-                    <p class="exam-q-ref">→ 右側の <strong>【オ】【カ】</strong> に解答せよ。</p>
+                    <p>図2の状態でLAN1のPCから <code>192.168.30.5</code> 宛てのパケットを送出すると、R1からR2へ渡されたパケットが再びR1へ送り返され、最終的にIPヘッダの生存時間（TTL）が 0 になって破棄されてしまう。たこ焼きさんは原因箇所を特定し、1台のルータの転送表を修正して通信を復旧させた。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【オ】【カ】</strong> に解答せよ。</p>
                 </div>
 
                 <div class="sub-block">
-                    <h4>問4　複合論理回路の解析とアクセシビリティ配慮UI</h4>
-                    <p><strong>おにぎり電気係</strong>は、倉庫の自動ドア開閉出力 <code>Y</code>（開=1, 閉=0）を、鍵ロック信号 <code>L</code>（施錠中=1）、内側センサー <code>A</code>（検知=1）、緊急解除ボタン <code>B</code>（押下=1）の3入力で制御する回路（図3）を組んだ。</p>
+                    <h4>問4　自動ドア制御の複合論理回路とアクセシビリティ配慮UI</h4>
+                    <p>電気・設備担当の<strong>おにぎりさん</strong>は、文化祭の貴重品倉庫に取り付ける自動ドア制御回路（<strong>図3</strong>）を設計した。この回路には3つの2進入力（<code>0</code> または <code>1</code>）があり、それぞれ <code>L</code> は鍵ロック信号（施錠中=<code>1</code>、解錠中=<code>0</code>）、<code>A</code> は倉庫内側の人感センサー（検知=<code>1</code>、未検知=<code>0</code>）、<code>B</code> は緊急解除ボタン（押下=<code>1</code>、未押下=<code>0</code>）を表す。出力 <code>Y</code> が <code>1</code> のときドアが開き、<code>0</code> のとき閉じたままとなる。</p>
+                    <div class="exam-dialog">
+                        <div class="dlg-line"><span class="dlg-sp">おにぎりさん：</span><span>夜間に防犯用の鍵ロックが掛かっている状態（<code>L = 1</code>）では、誤って人感センサーが反応したり誰かが緊急ボタンを押したりしても、絶対にドアが開かない安全設計にしたいんです。逆に解錠中（<code>L = 0</code>）であれば、人感センサーか緊急ボタンのどちらか一方でも <code>1</code> になれば開くように図3の3つの論理ゲートを組み合わせました。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>なるほど、入力 <code>(L, A, B)</code> の組合せは全部で <code>2³ = 8</code> 通りあるね。それぞれの入力に対してNOTゲート、ORゲート、ANDゲートの出力を順に追って、ドアが開く（<code>Y = 1</code> になる）組合せが何通りあるか真理値表で確かめてみよう。それから、文化祭のWeb予約フォームについても、画面を見ることが難しい利用者（スクリーンリーダと呼ばれる音声読み上げソフトを使う利用者）や色覚特性の多様な利用者にも迷わず操作できるユニバーサルデザインの観点で見直しておこう。</span></div>
+                    </div>
                     <div class="svg-frame">
                         <div class="fig-cap">図3：自動ドア制御の複合論理回路（出力 Y = 1 でドアが開く）</div>
                         <svg viewBox="0 0 500 160" class="exam-svg" aria-label="複合論理回路図">
                             <rect x="2" y="2" width="496" height="156" rx="10" fill="#0B132B" stroke="#334155" stroke-width="1.5"/>
-                            <!-- 入力ラベル -->
                             <text x="28" y="42" fill="#F472B6" font-size="15" font-weight="900">L (施錠)</text>
                             <text x="28" y="96" fill="#38BDF8" font-size="15" font-weight="900">A (検知)</text>
                             <text x="28" y="134" fill="#A3E635" font-size="15" font-weight="900">B (緊急)</text>
-                            <!-- 入力線 -->
                             <line x1="100" y1="37" x2="170" y2="37" stroke="#F472B6" stroke-width="3"/>
                             <line x1="100" y1="91" x2="175" y2="91" stroke="#38BDF8" stroke-width="3"/>
                             <line x1="100" y1="129" x2="175" y2="129" stroke="#A3E635" stroke-width="3"/>
-                            <!-- NOTゲート -->
                             <polygon points="170,21 170,53 206,37" fill="#1E293B" stroke="#F472B6" stroke-width="2.5"/>
                             <circle cx="212" cy="37" r="5" fill="#0B132B" stroke="#F472B6" stroke-width="2.5"/>
                             <text x="186" y="15" text-anchor="middle" fill="#F9A8D4" font-size="11" font-weight="800">NOT</text>
-                            <!-- ORゲート -->
                             <path d="M170,79 Q184,110 170,141 L202,141 Q232,141 244,110 Q232,79 202,79 Z" fill="#1E293B" stroke="#38BDF8" stroke-width="2.5"/>
                             <text x="205" y="114" text-anchor="middle" fill="#E0F2FE" font-size="12" font-weight="900">OR</text>
-                            <!-- 中間配線 -->
                             <polyline points="217,37 285,37 285,62 320,62" fill="none" stroke="#F472B6" stroke-width="3"/>
                             <polyline points="244,110 285,110 285,88 320,88" fill="none" stroke="#38BDF8" stroke-width="3"/>
-                            <!-- ANDゲート -->
                             <path d="M320,48 L356,48 A27,27 0 0,1 356,102 L320,102 Z" fill="#1E293B" stroke="#FACC15" stroke-width="2.5"/>
                             <text x="346" y="79" text-anchor="middle" fill="#FEF08A" font-size="12" font-weight="900">AND</text>
-                            <!-- 出力 -->
                             <line x1="383" y1="75" x2="435" y2="75" stroke="#FACC15" stroke-width="3.5"/>
                             <text x="444" y="80" fill="#FACC15" font-size="16" font-weight="900">Y</text>
                         </svg>
                     </div>
-                    <p class="exam-q-ref">→ 右側の <strong>【キ】【ク】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【キ】【ク】</strong> に解答せよ。</p>
                 </div>
             `,
             questions: [
@@ -474,12 +482,21 @@ window.MOCK_EXAM_2027 = {
             castQuote: '「Aはデータベース正規化＋UTF-8 3バイト復号、Bは乱数トレース＋対照実験だペン。配点30点の大黒柱！」',
             passageHtml: `
                 <div class="exam-lead-box">
-                    <span class="exam-tag">第2問 A（配点 15点）：学食モバイル注文システム（RDB・排他制御・UTF-8）</span>
-                    <p><strong>ちくわ店長</strong>の学食ではスマホ事前注文システムを刷新中である。当初はすべての情報を1枚の表（表A-1）で管理していたがトラブルが多発したため、図A-1の3テーブルへ正規化し、同時注文対策とUTF-8文字データの検証を行うことにした。</p>
+                    <span class="exam-tag">第2問 A（配点 15点）：学食モバイル注文システムのデータベース設計・排他制御・UTF-8復号</span>
+                    <p>次の文章を読み、後の問い（【ケ】〜【ス】）に答えよ。ある高校の食堂「コタツ食堂」では、昼休みの食券販売機の混雑を解消するため、生徒が自分のスマートフォンから事前に注文・決済し、受取口で二次元コードを提示して料理を受け取るモバイル注文システムを刷新している。店長の<strong>ちくわさん</strong>とシステム委員の<strong>バナナさん</strong>は、試作段階で見つかったデータ管理上の課題を先生と整理している。</p>
                 </div>
 
                 <div class="sub-block">
-                    <div class="fig-cap">表A-1：改善前の「注文一覧表」（1つの表にすべて混在）</div>
+                    <h4>問1　非正規表の課題とリレーショナルデータベースの正規化</h4>
+                    <p>試作システムでは最初、すべての注文履歴を<strong>表A-1</strong>のように1枚の「注文一覧表」へまとめて記録していた。しかし1週間ほど試験運用したところ、値上げやメニュー名称の変更を行うたびに金額の食い違いが多発し、新メニューを登録しようとしても誰かが1回注文するまで表に書き込めないなど、運用上の不都合が次々と表面化した。</p>
+                    <div class="exam-dialog">
+                        <div class="dlg-line"><span class="dlg-sp">バナナさん：</span><span>表A-1を見ると、「M01：虚無うどん（350円）」という商品情報が注文O01とO03の両方に重複して記録されていますし、生徒「S101：バナナ」の名前も何度も登場しています。もし来週から虚無うどんを380円へ改定することになったら、表A-1のままではどうなってしまうのでしょうか。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>まさにそこが<strong>非正規表</strong>のまま運用する最大の落とし穴だね。データの重複がある表で更新・追加・削除を行うと矛盾が生じやすい（更新時異常）。そこで、重複をなくして1つの事実を1箇所だけで管理できるように、関連する項目ごとに表を分割する<strong>正規化</strong>を行い、<strong>図A-1</strong>のような「生徒表」「注文表」「商品表」の3テーブル構成へ設計し直したんだ。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp alt">ちくわ店長：</span><span>表を3つに分けると、「注文O01を誰が何を頼んだか」を一覧で確認したいときはどうするんだい？</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>そこで重要になるのが、各表の行を一意に識別する<strong>主キー（PK）</strong>と、別の表の主キーを参照して紐づける<strong>外部キー（FK）</strong>だよ。例えば、1人の生徒は何度も注文できる（1対多）から、注文表の中に生徒表の主キーを持たせておけば、必要なときに表どうしを結合して生徒氏名や商品名・単価を正確に呼び出せるんだ。</span></div>
+                    </div>
+
+                    <div class="fig-cap">表A-1：改善前の「注文一覧表」（1つの表に生徒・商品・注文がすべて混在）</div>
                     <table class="exam-table compact">
                         <thead>
                             <tr><th>注文ID</th><th>生徒ID</th><th>生徒氏名</th><th>商品ID</th><th>商品名</th><th>単価</th><th>数量</th></tr>
@@ -492,16 +509,14 @@ window.MOCK_EXAM_2027 = {
                     </table>
 
                     <div class="svg-frame" style="margin-top:10px;">
-                        <div class="fig-cap">図A-1：正規化後のテーブル設計（ER関連図）</div>
+                        <div class="fig-cap">図A-1：正規化後のテーブル設計（ER関連図：PK=主キー、FK=外部キー）</div>
                         <svg viewBox="0 0 560 152" class="exam-svg" aria-label="正規化後の3テーブルER図">
                             <rect x="2" y="2" width="556" height="148" rx="10" fill="#0B132B" stroke="#334155" stroke-width="1.5"/>
-                            <!-- 生徒表 -->
                             <rect x="16" y="24" width="142" height="102" rx="8" fill="#111827" stroke="#38BDF8" stroke-width="2"/>
                             <rect x="16" y="24" width="142" height="28" rx="8" fill="#0284C7"/>
                             <text x="87" y="43" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">生徒表</text>
                             <text x="28" y="74" fill="#FACC15" font-size="12" font-weight="800">🔑 生徒ID (PK)</text>
                             <text x="28" y="98" fill="#E2E8F0" font-size="12">生徒氏名</text>
-                            <!-- 注文表 -->
                             <rect x="206" y="18" width="150" height="114" rx="8" fill="#111827" stroke="#F472B6" stroke-width="2"/>
                             <rect x="206" y="18" width="150" height="28" rx="8" fill="#DB2777"/>
                             <text x="281" y="37" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">注文表</text>
@@ -509,7 +524,6 @@ window.MOCK_EXAM_2027 = {
                             <text x="218" y="87" fill="#38BDF8" font-size="12" font-weight="800">🔗 生徒ID (FK)</text>
                             <text x="218" y="106" fill="#A3E635" font-size="12" font-weight="800">🔗 商品ID (FK)</text>
                             <text x="218" y="124" fill="#E2E8F0" font-size="12">数量</text>
-                            <!-- 商品表 -->
                             <rect x="404" y="18" width="142" height="114" rx="8" fill="#111827" stroke="#A3E635" stroke-width="2"/>
                             <rect x="404" y="18" width="142" height="28" rx="8" fill="#65A30D"/>
                             <text x="475" y="37" text-anchor="middle" fill="#0B132B" font-size="13" font-weight="900">商品表</text>
@@ -517,7 +531,6 @@ window.MOCK_EXAM_2027 = {
                             <text x="416" y="87" fill="#E2E8F0" font-size="12">商品名</text>
                             <text x="416" y="106" fill="#E2E8F0" font-size="12">単価</text>
                             <text x="416" y="124" fill="#E2E8F0" font-size="12">在庫数</text>
-                            <!-- 関連線 -->
                             <line x1="158" y1="74" x2="206" y2="82" stroke="#38BDF8" stroke-width="2.5"/>
                             <text x="172" y="68" fill="#38BDF8" font-size="11" font-weight="900">1 : 多</text>
                             <line x1="356" y1="100" x2="404" y2="66" stroke="#A3E635" stroke-width="2.5"/>
@@ -525,20 +538,24 @@ window.MOCK_EXAM_2027 = {
                         </svg>
                     </div>
 
-                    <div class="fig-cap" style="margin-top:10px;">表A-2：同時注文による在庫更新トラブル（残り在庫1個の商品）</div>
+                    <h4 style="margin-top:14px;">問2　同時注文の在庫不整合とUTF-8 3バイト文字の復号・二次元コード</h4>
+                    <p>正規化を終えてホッとした矢先、昼休みの12時ちょうどに限定メニュー「特大たこ焼き（残り在庫1個）」へ2人の生徒（端末A・端末B）がほぼ同時に注文ボタンを押したところ、<strong>表A-2</strong>の順序でデータベースへの読書きが割り込み、在庫が1個しかないのに2人分の注文が確定してしまう「二重販売事故」が発生した。データベースでは、一連の「在庫確認→減算→注文登録」のまとまりを<strong>トランザクション</strong>として扱い、同時実行による矛盾を防ぐ仕組みが不可欠である。</p>
+                    <div class="fig-cap" style="margin-top:8px;">表A-2：同時注文による在庫更新トラブルのタイムライン（残り在庫1個の限定商品）</div>
                     <table class="exam-table compact">
                         <thead>
                             <tr><th>時刻</th><th>端末A の処理</th><th>端末B の処理</th><th>DB上の在庫数</th></tr>
                         </thead>
                         <tbody>
-                            <tr><td>12:00.01</td><td>在庫数 <code>1</code> を読み込む</td><td>（待機）</td><td>1</td></tr>
-                            <tr><td>12:00.02</td><td>（計算中：1 − 1 = 0）</td><td>在庫数 <code>1</code> を読み込む</td><td>1</td></tr>
-                            <tr><td>12:00.04</td><td>在庫数 <code>0</code> を書き込む（注文確定）</td><td>（計算中：1 − 1 = 0）</td><td>0</td></tr>
+                            <tr><td>12:00.01</td><td>商品表から在庫数 <code>1</code> を読み込む</td><td>（待機）</td><td>1</td></tr>
+                            <tr><td>12:00.02</td><td>（在庫 1 &gt;= 1 を確認し 1 − 1 = 0 を計算中）</td><td>商品表から在庫数 <code>1</code> を読み込む</td><td>1</td></tr>
+                            <tr><td>12:00.04</td><td>在庫数 <code>0</code> を書き込む（注文確定）</td><td>（在庫 1 &gt;= 1 を確認し 1 − 1 = 0 を計算中）</td><td>0</td></tr>
                             <tr><td>12:00.05</td><td>完了</td><td>在庫数 <code>0</code> を書き込む（二重確定!）</td><td>0（実在庫不足）</td></tr>
                         </tbody>
                     </table>
 
-                    <div class="fig-cap" style="margin-top:10px;">表A-3：UTF-8 3バイト文字の復号規則と対象データ</div>
+                    <p style="margin-top:10px;">また、学食データベースに保存された日本語メニュー名の文字データを保守点検したところ、UTF-8形式で符号化された3バイトの16進バイト列 <code>E6 83 85</code> が記録されていた。UTF-8の3バイト文字は<strong>表A-3</strong>のテンプレート <code>1110xxxx 10xxxxxx 10xxxxxx</code> に従って符号化されており、各バイトの先頭にある制御ビット（1バイト目の上位4ビット <code>1110</code>、2・3バイト目の上位2ビット <code>10</code>）を取り除いた残りの <code>4 + 6 + 6 = 16</code> ビットを左から順に連結し、4ビットごとに16進数4桁へ直すと元のUnicodeコードポイント（<code>U+XXXX</code>）を復元できる。さらに受取口では、注文番号を1次元バーコードではなく二次元コード（QRコード）で提示する方式を採用することにした。</p>
+
+                    <div class="fig-cap" style="margin-top:8px;">表A-3：UTF-8 3バイト文字の復号規則と対象データ（16進数表記）</div>
                     <table class="exam-table compact">
                         <thead>
                             <tr><th>項目</th><th>1バイト目</th><th>2バイト目</th><th>3バイト目</th></tr>
@@ -548,22 +565,32 @@ window.MOCK_EXAM_2027 = {
                             <tr><td>格納データ（16進）</td><td><code>E6</code></td><td><code>83</code></td><td><code>85</code></td></tr>
                         </tbody>
                     </table>
-                    <p class="exam-q-ref">→ 右側の <strong>【ケ】【コ】【サ】【シ】【ス】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ケ】【コ】【サ】【シ】【ス】</strong> に解答せよ。</p>
                 </div>
 
                 <div class="exam-lead-box" style="margin-top:18px;">
-                    <span class="exam-tag">第2問 B（配点 15点）：キッチンカー在庫・補充シミュレーションと対照実験</span>
-                    <p><strong>ボクバナナ</strong>は学園祭のクレープ号で、1時間目〜5時間目の<strong>品切れ回数</strong>と終了後の<strong>廃棄数</strong>を調べる確率シミュレーションを作った。初期在庫は <strong>10個</strong> とし、各時間帯の動作規則を次の通り定める。</p>
+                    <span class="exam-tag">第2問 B（配点 15点）：学園祭キッチンカーの在庫・補充シミュレーションと対照実験</span>
+                    <p>次の文章を読み、後の問い（【セ】〜【ツ】）に答えよ。文化祭で「虚無バナナクレープ号」を出店する<strong>バナナさん</strong>は、昨年の出店で昼頃に材料切れ（品切れ）を起こした一方、夕方には生地を大量に余らせて廃棄してしまった反省から、<strong>ペンギンさん</strong>と一緒に1時間目〜5時間目（計5時間）の在庫推移を予測するコンピュータシミュレーションを作成することにした。</p>
                 </div>
 
                 <div class="sub-block">
-                    <ul class="rule-list">
-                        <li><strong>注文数 <code>D</code> の決定</strong>：0〜9の一様乱数 <code>r</code> を1つ生成し、<code>r</code> が 0〜2 なら <code>D=2</code>、3〜6 なら <code>D=4</code>、7〜9 なら <code>D=6</code> とする。</li>
-                        <li><strong>販売処理</strong>：開始時在庫が <code>D</code> 以上なら <code>在庫 − D</code>。不足なら在庫は <code>0</code> とし、不足数 <code>D − 在庫</code>（品切れ1回）を記録する。</li>
-                        <li><strong>終了時補充</strong>：1〜4時間目終了時の在庫が<strong>発注基準 <code>L</code> 以下</strong>なら、次時間開始前に<strong>補充量 <code>Q</code> 個</strong>を追加する（5時間目終了後は補充しない）。</li>
-                    </ul>
+                    <p>バナナさんたちは昨年の来客記録を分析し、1時間あたりの注文数 <code>D</code> は一定ではなく時間帯ごとに確率的に変動すると考えた。そこで、初期在庫を <strong>10個</strong> とし、各時間帯（1時間目〜5時間目）の処理手順を次の<strong>【シミュレーション規則】</strong>のとおりモデル化した。</p>
+                    <div class="exam-cond-box">
+                        <div class="exam-cond-title">📋 【シミュレーション規則】（1回＝5時間営業のモデル）</div>
+                        <ol>
+                            <li><strong>乱数による注文数 <code>D</code> の決定</strong>：各時間帯の開始時に、<code>0〜9</code> の整数が等確率（各0.1）で出る一様乱数 <code>r</code> を1つ生成する。<code>r</code> が <code>0〜2</code>（確率 0.3）なら <code>D = 2</code> 個、<code>3〜6</code>（確率 0.4）なら <code>D = 4</code> 個、<code>7〜9</code>（確率 0.3）なら <code>D = 6</code> 個の注文が発生する。</li>
+                            <li><strong>販売処理と品切れ記録</strong>：開始時在庫が <code>D</code> 以上であれば <code>販売後在庫 = 開始時在庫 − D</code>（不足数 0）とする。開始時在庫が <code>D</code> 未満であれば、在庫をすべて売り切って <code>販売後在庫 = 0</code> とし、不足数 <code>D − 開始時在庫</code> を記録するとともに「品切れ回数」を1増やす。</li>
+                            <li><strong>時間帯終了時の補充判定</strong>：1〜4時間目の販売後在庫が<strong>発注基準 <code>L</code> 以下</strong>であれば、次の時間帯の開始までに<strong>補充量 <code>Q</code> 個</strong>を追加する（<code>次時間開始在庫 = 販売後在庫 + Q</code>）。販売後在庫が <code>L</code> より大きければ補充は行わない。なお、5時間目の営業終了後は補充を行わず、残った在庫はすべて「最終廃棄数」とする。</li>
+                        </ol>
+                    </div>
 
-                    <div class="fig-cap">表B-1：基本案（<code>L = 3, Q = 6</code>）での5時間トレース（乱数列 <code>r = [8, 5, 1, 9, 4]</code>）</div>
+                    <div class="exam-dialog">
+                        <div class="dlg-line"><span class="dlg-sp">バナナさん：</span><span>まず基本案として <code>L = 3, Q = 6</code> に設定し、乱数列 <code>r = [8, 5, 1, 9, 4]</code> で手計算トレース（<strong>表B-1</strong>）をしてルールを確かめてみよう。1時間目は初期在庫10個に対して <code>r = 8</code>（注文6個）だから販売後在庫は4個。これは <code>L = 3</code> より大きいので補充なしだね。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp alt">ペンギンさん：</span><span>続く2時間目は開始在庫4個で <code>r = 5</code>（注文4個）だから、ちょうど売り切って販売後在庫は0個！品切れは起きていないけれど <code>0 &lt;= 3</code> を満たすから、3時間目の前に <code>Q = 6</code> 個補充されて開始在庫は6個になる。3時間目は <code>r = 1</code>（注文2個）で在庫4個（補充なし）だ。じゃあ、4時間目（<code>r = 9</code>）の不足数と、5時間目（<code>r = 4</code>）終了後の最終廃棄数はいくつになるかな？</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>手計算で確認できたら、今度はプログラムで100回ずつ試行を繰り返して平均をとってみよう（<strong>図B-1</strong>）。ここで大事なのが「<strong>どの条件変更がどの効果を生んだのか</strong>」を正しく切り分けることだよ。もし発注基準 <code>L</code> と補充量 <code>Q</code> の両方を同時に変えた結果だけを見ても、どちらのおかげで品切れが減ったのか判断できないからね。条件①（基準：<code>L=3, Q=6</code>）に対して、<code>L</code> だけを変えた条件②（<code>L=5, Q=6</code>）と、<code>Q</code> だけを変えた条件③（<code>L=3, Q=10</code>）を比べて考察してみよう。</span></div>
+                    </div>
+
+                    <div class="fig-cap">表B-1：基本案（<code>L = 3, Q = 6</code>）での5時間手計算トレース（乱数列 <code>r = [8, 5, 1, 9, 4]</code>）</div>
                     <table class="exam-table compact">
                         <thead>
                             <tr><th>時間帯</th><th>乱数 r</th><th>注文 D</th><th>開始在庫</th><th>販売後在庫</th><th>不足数</th><th>終了時補充(L&lt;=3)</th></tr>
@@ -581,58 +608,49 @@ window.MOCK_EXAM_2027 = {
                         <div class="fig-cap">図B-1：各条件での100回試行シミュレーション結果（平均品切れ回数 vs 平均廃棄数）</div>
                         <svg viewBox="0 0 560 198" class="exam-svg" aria-label="シミュレーション比較棒グラフ">
                             <rect x="2" y="2" width="556" height="194" rx="10" fill="#0B132B" stroke="#334155" stroke-width="1.5"/>
-                            <!-- 左パネル：平均品切れ回数 -->
                             <text x="140" y="24" text-anchor="middle" fill="#FDA4AF" font-size="12.5" font-weight="900">平均品切れ回数（低いほど良い）</text>
                             <line x1="36" y1="150" x2="255" y2="150" stroke="#64748B" stroke-width="1.5"/>
                             <line x1="36" y1="36" x2="36" y2="150" stroke="#64748B" stroke-width="1.5"/>
-                            <!-- 基準線 1.0回 -->
                             <line x1="36" y1="50" x2="255" y2="50" stroke="#334155" stroke-dasharray="4,4"/>
                             <text x="30" y="54" text-anchor="end" fill="#94A3B8" font-size="10">1.0</text>
                             <text x="30" y="104" text-anchor="end" fill="#94A3B8" font-size="10">0.5</text>
                             <text x="30" y="153" text-anchor="end" fill="#94A3B8" font-size="10">0</text>
-                            <!-- 条件1: 0.85 -->
                             <rect x="56" y="65" width="46" height="85" rx="4" fill="#F43F5E"/>
                             <text x="79" y="59" text-anchor="middle" fill="#FECDD3" font-size="11" font-weight="900">0.85回</text>
                             <text x="79" y="167" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="800">条件①</text>
                             <text x="79" y="181" text-anchor="middle" fill="#94A3B8" font-size="9">L=3,Q=6</text>
-                            <!-- 条件2: 0.22 -->
                             <rect x="124" y="128" width="46" height="22" rx="4" fill="#22C55E"/>
                             <text x="147" y="121" text-anchor="middle" fill="#BBF7D0" font-size="11" font-weight="900">0.22回</text>
                             <text x="147" y="167" text-anchor="middle" fill="#FACC15" font-size="10" font-weight="900">条件②</text>
                             <text x="147" y="181" text-anchor="middle" fill="#FEF08A" font-size="9">L=5,Q=6</text>
-                            <!-- 条件3: 0.48 -->
                             <rect x="192" y="102" width="46" height="48" rx="4" fill="#38BDF8"/>
                             <text x="215" y="95" text-anchor="middle" fill="#BAE6FD" font-size="11" font-weight="900">0.48回</text>
                             <text x="215" y="167" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="800">条件③</text>
                             <text x="215" y="181" text-anchor="middle" fill="#94A3B8" font-size="9">L=3,Q=10</text>
 
-                            <!-- 右パネル：平均廃棄数 -->
                             <text x="415" y="24" text-anchor="middle" fill="#FACC15" font-size="12.5" font-weight="900">平均廃棄数（目標：4.0個未満）</text>
                             <line x1="305" y1="150" x2="538" y2="150" stroke="#64748B" stroke-width="1.5"/>
                             <line x1="305" y1="36" x2="305" y2="150" stroke="#64748B" stroke-width="1.5"/>
-                            <!-- 目標ライン 4.0個 (1個=16px -> 150-64=86) -->
                             <line x1="305" y1="86" x2="538" y2="86" stroke="#FACC15" stroke-width="1.5" stroke-dasharray="5,4"/>
                             <text x="299" y="90" text-anchor="end" fill="#FACC15" font-size="10" font-weight="800">4.0</text>
                             <text x="299" y="58" text-anchor="end" fill="#94A3B8" font-size="10">6.0</text>
                             <text x="299" y="153" text-anchor="end" fill="#94A3B8" font-size="10">0</text>
-                            <!-- 条件1: 2.4 -->
                             <rect x="328" y="112" width="46" height="38" rx="4" fill="#94A3B8"/>
                             <text x="351" y="106" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="900">2.4個</text>
                             <text x="351" y="167" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="800">条件①</text>
                             <text x="351" y="181" text-anchor="middle" fill="#94A3B8" font-size="9">L=3,Q=6</text>
-                            <!-- 条件2: 3.6 -->
                             <rect x="398" y="92" width="46" height="58" rx="4" fill="#22C55E"/>
                             <text x="421" y="81" text-anchor="middle" fill="#BBF7D0" font-size="11" font-weight="900">3.6個</text>
                             <text x="421" y="167" text-anchor="middle" fill="#FACC15" font-size="10" font-weight="900">条件②</text>
                             <text x="421" y="181" text-anchor="middle" fill="#FEF08A" font-size="9">L=5,Q=6</text>
-                            <!-- 条件3: 5.8 -->
                             <rect x="468" y="57" width="46" height="93" rx="4" fill="#FB923C"/>
                             <text x="491" y="51" text-anchor="middle" fill="#FED7AA" font-size="11" font-weight="900">5.8個</text>
                             <text x="491" y="167" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="800">条件③</text>
                             <text x="491" y="181" text-anchor="middle" fill="#94A3B8" font-size="9">L=3,Q=10</text>
                         </svg>
                     </div>
-                    <p class="exam-q-ref">→ 右側の <strong>【セ】【ソ】【タ】【チ】【ツ】</strong> に解答せよ。</p>
+                    <p>なお、模擬店の運営方針として「1日あたりの平均廃棄数を <strong>4.0個未満</strong> に抑えること」を必須条件とし、その範囲内で平均品切れ回数をできる限り小さくする設定を採用したいと考えている。また、バナナさんたちは試行回数を10回から1,000回へ増やした場合の結果の安定性と、このモデルを現実の文化祭当日に適用する際の限界についても検討した。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【セ】【ソ】【タ】【チ】【ツ】</strong> に解答せよ。</p>
                 </div>
             `,
             questions: [
@@ -815,16 +833,25 @@ window.MOCK_EXAM_2027 = {
             castQuote: '「2027本試験ド本命の『配列引数関数＋break抜けバグ＋2次元配列3×3複製フィルタ』全部盛りだペン！採点後はステップトレース表で動きも完全可視化できるぞ！」',
             passageHtml: `
                 <div class="exam-lead-box">
-                    <span class="exam-tag">第3問（配点 25点 / 目安17分）：脱力ロボ自販機 ＆ ミニ液晶フィルタ</span>
-                    <p><strong>チルペンギン</strong>と<strong>たこ焼き</strong>は、学園祭用の自動販売機（FIFO商品レーン）と、正面に搭載した <code>5×5</code> モノクロ液晶パネルのぼかしフィルタをDNCLで開発している。配列の添字はすべて <code>0</code> から始まるものとする。</p>
+                    <span class="exam-tag">第3問A（配点 25点 / 目安17分）：脱力ロボ自販機レーン制御 ＆ 正面ミニ液晶フィルタ</span>
+                    <p>次の文章を読み、後の問い（【テ】〜【ハ】）に答えよ。プログラミング部の<strong>ペンギンさん</strong>と<strong>たこ焼きさん</strong>は、文化祭の展示企画として「脱力ロボ自動販売機」を製作している。この自動販売機は、内部の商品レーンを1次元配列で管理して先に入った商品から順に払い出す（先入れ先出し：FIFO）機能と、正面に取り付けた <code>5×5</code> のモノクロ液晶パネルへノイズを抑えた絵柄を表示する2次元配列画像処理機能を備えている。なお、以下のプログラムにおいて配列の添字はすべて <code>0</code> から始まり、<code>÷</code> は小数点以下を切り捨てた整数商を求める演算子とする。</p>
                 </div>
 
                 <div class="sub-block">
-                    <h4>問1・問2　配列を引数にとる関数（先頭取り出し・前詰めシフト・補充とバグ検証）</h4>
-                    <p>自販機の1レーンを長さ5の1次元配列 <code>Lane</code>（添字 <code>0〜4</code>）で表す。<code>Lane[0]</code> が最前列（次に排出される商品）、空き枠は <code>0</code> を格納する。初期状態は <code>Lane = [101, 102, 103, 0, 0]</code> とする。</p>
+                    <h4>問1・問2　配列を引数にとる関数（先頭取り出し・前詰めシフト・1本補充とバグ検証）</h4>
+                    <p>まず2人は、自販機の1つの商品レーンの在庫状態を、要素数 <code>5</code> の1次元配列 <code>Lane</code>（添字 <code>0〜4</code>）で表現することにした。配列の先頭 <code>Lane[0]</code> が取り出し口に最も近い「最前列（次に排出される商品）」を表し、後方へ向かって <code>Lane[1], Lane[2], ...</code> と商品が並ぶ。各要素には3桁の整数で表される商品番号を格納し、商品が置かれていない空きスロットには <code>0</code> を格納する。初期状態は <code>Lane = [101, 102, 103, 0, 0]</code>（商品番号101〜103が3本、後ろ2枠が空き）とする。</p>
+
+                    <div class="exam-dialog">
+                        <div class="dlg-line"><span class="dlg-sp">ペンギンさん：</span><span>購入ボタンが押されたときの処理を関数 <code>toridashi(L)</code> として独立させておけば、レーンが複数に増えても使い回せるね。手順としては、まず最前列の商品番号 <code>L[0]</code> を変数 <code>s</code> に退避しておき、残りの商品をすべて1つずつ前（先頭側）へ詰めて、最後に一番後ろの枠 <code>L[n - 1]</code> へ空きを表す <code>0</code> を入れればいいはずだ（<strong>図3-1</strong>）。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp alt">たこ焼きさん：</span><span>ちょっと待って、前へ1つ詰めるループで <code>L[i] = L[i + 1]</code> を実行するとき、変数 <code>i</code> はどこまで回せばいいのかな？配列の要素数 <code>n</code> は 5 だから、<code>0</code> から <code>n - 1</code>（つまり 4）まで回すとどうなる？</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>鋭い確認だね。もし <code>i = 4</code> のときに <code>L[4] = L[5]</code> を実行しようとすると、添字 <code>5</code> は配列の範囲外なのでエラーになってしまう。要素数 <code>n = 5</code> なら <code>L[0]←L[1]</code>, <code>L[1]←L[2]</code>, <code>L[2]←L[3]</code>, <code>L[3]←L[4]</code> の4回シフトすれば十分だから、上限は <span class="exam-uline"><span class="uline-tag">空欄【テ】</span></span> で止めなければならないよ。実際に初期配列 <code>[101, 102, 103, 0, 0]</code> へ <code>toridashi(Lane)</code> を1回実行すると、戻り値 <code>s = 101</code> が返され、配列 <code>Lane</code> の中身は <code>[102, 103, 0, 0, 0]</code> へ更新されるね。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp">ペンギンさん：</span><span>次は補充用の関数 <code>hoju(L, code)</code> です。仕様として、配列 <code>L</code> を先頭 <code>i = 0</code> から順に調べ、<strong>最初に見つかった空き枠（値が <code>0</code> の要素）1箇所だけ</strong>に新しい商品番号 <code>code</code> を入れて変数 <code>ireta</code> を <code>1</code> とし、空き枠が1つも見つからなければ <code>0</code> を返すようにしたいです（<strong>プログラム1</strong>）。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp alt">たこ焼きさん：</span><span>あ、さっき試運転で <code>Lane = [102, 103, 0, 0, 0]</code> の状態に対して、新商品 <code>205</code> を1本だけ補充しようと <code>hoju(Lane, 205)</code> を呼んだとき、誤って16行目の <span class="exam-uline"><span class="uline-tag">空欄【ニ】</span></span> を書き忘れて実行してしまいました！そうしたら、1本しか入れていないはずなのに配列の中身が予想外の状態に変わってしまったんです…。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>なるほど！16行目の処理を書き忘れると、最初の空き枠 <code>L[2]</code> に <code>205</code> を入れた後も繰り返しが止まらず、次の <code>i = 3</code> や <code>i = 4</code> でも <code>L[i] == 0</code> の条件判定が続いてしまうね。そのとき配列 <code>Lane</code> がどう変化するか、実際にトレースして確かめておこう。</span></div>
+                    </div>
 
                     <div class="svg-frame">
-                        <div class="fig-cap">図3-1：自販機レーン配列 <code>Lane</code> の前詰めシフト動作</div>
+                        <div class="fig-cap">図3-1：自販機レーン配列 <code>Lane</code> の前詰めシフト動作（<code>toridashi(Lane)</code> 1回実行時）</div>
                         <svg viewBox="0 0 540 132" class="exam-svg" aria-label="配列前詰めシフト図">
                             <rect x="2" y="2" width="536" height="128" rx="10" fill="#0B132B" stroke="#334155" stroke-width="1.5"/>
                             <text x="16" y="28" fill="#94A3B8" font-size="11" font-weight="800">実行前 Lane:</text>
@@ -835,7 +862,6 @@ window.MOCK_EXAM_2027 = {
                                 <rect x="246" y="0" width="76" height="32" rx="5" fill="#1E293B" stroke="#64748B"/><text x="284" y="21" text-anchor="middle" fill="#94A3B8" font-size="13" font-weight="800">[3] 0</text>
                                 <rect x="328" y="0" width="76" height="32" rx="5" fill="#1E293B" stroke="#64748B"/><text x="366" y="21" text-anchor="middle" fill="#94A3B8" font-size="13" font-weight="800">[4] 0</text>
                             </g>
-                            <!-- 左シフト矢印 -->
                             <text x="275" y="64" text-anchor="middle" fill="#FACC15" font-size="11.5" font-weight="900">▼ toridashi(Lane)：s = 101 を取り出し、全要素を左へ1つ詰めて末尾に 0</text>
                             <text x="16" y="100" fill="#A3E635" font-size="11" font-weight="800">実行後 Lane:</text>
                             <g transform="translate(115, 80)">
@@ -868,38 +894,46 @@ window.MOCK_EXAM_2027 = {
 <span class="ln">16</span>       <span class="blank-chip">【 ニ 】</span>
 <span class="ln">17</span>   ireta を返す</pre>
                     </div>
-                    <p>※ 関数 <code>hoju(L, code)</code> は配列 <code>L</code> の先頭から空き枠（<code>0</code>）を探し、<strong>最初に見つかった1枠だけに</strong>商品番号 <code>code</code> を入れて <code>1</code> を返す（空きがなければ <code>0</code> を返す）仕様である。</p>
-                    <p class="exam-q-ref">→ 右側の <strong>【テ】【ト】【ナ】【ニ】【ヌ】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【テ】【ト】【ナ】【ニ】【ヌ】</strong> に解答せよ。</p>
                 </div>
 
                 <div class="sub-block">
-                    <h4>問3　2次元配列 5×5 ミニ液晶の 3×3 ぼかしフィルタ</h4>
-                    <p>次に、正面の <code>5×5</code> 液晶（<code>tate = 5, yoko = 5</code>）の明るさデータ <code>G[i][j]</code> に対し、<strong>端の16画素を除いた内側9画素</strong>について、自分自身と周囲8画素（計9画素）の平均値（整数商：切り捨て）へ置き換えるぼかしフィルタを作成する。</p>
+                    <h4>問3　2次元配列 5×5 ミニ液晶パネルの 3×3 ぼかしフィルタ設計</h4>
+                    <p>レーン制御が完成した2人は、続いて自販機正面に搭載するモノクロ液晶パネル（縦 <code>tate = 5</code> 画素、横 <code>yoko = 5</code> 画素）の明るさデータ <code>G[i][j]</code>（行 <code>i = 0〜4</code>、列 <code>j = 0〜4</code>、明るさは 0〜99 の整数）に対し、輪郭のギザギザを和らげる<strong>3×3 ぼかしフィルタ（平滑化処理）</strong>を実装することにした。</p>
+                    <div class="exam-cond-box">
+                        <div class="exam-cond-title">🖼️ 【3×3 ぼかしフィルタの仕様】</div>
+                        <ul>
+                            <li>画像の外周（端の行 <code>i = 0</code>, <code>tate - 1</code> および端の列 <code>j = 0</code>, <code>yoko - 1</code> の計16画素）は周囲8方向の隣画素がそろわないため<strong>処理対象から除外し、元の明るさをそのまま残す</strong>。</li>
+                            <li>内側の9画素（<code>i = 1〜3, j = 1〜3</code>）のそれぞれについて、自分自身と上下左右・斜め4方向の<strong>計9画素（3×3領域）の明るさの合計 <code>wa</code></strong> を求め、<code>wa ÷ 9</code>（整数商：切り捨て）を新しい明るさとする。</li>
+                        </ul>
+                    </div>
+
+                    <div class="exam-dialog">
+                        <div class="dlg-line"><span class="dlg-sp">ペンギンさん：</span><span>端の画素を除外するには、行の繰り返し変数 <code>i</code> も列の繰り返し変数 <code>j</code> も、0 や末尾まで回さずに内側の範囲だけに絞ればいいんだね。列が <code>1 から yoko - 2</code> なら、行の <code>i</code> も対称に <span class="exam-uline"><span class="uline-tag">空欄【ネ】</span></span> まで回せば、配列外参照を起こさずに内側9画素だけ走査できるよ。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp alt">たこ焼きさん：</span><span>内側の各画素 <code>(i, j)</code> に対して、縦のずれ <code>dy</code> を <code>-1〜1</code>、横のずれ <code>dx</code> を <code>-1〜1</code> の二重ループで回せば3×3の9画素を全部足せるね！ところで先生、<strong>プログラム2</strong>の 01 行目でわざわざ元配列 <code>G</code> と同じ内容の別配列 <code>Copy</code> を用意して、計算結果を <code>Copy[i][j]</code> へ書き込んでいるのはなぜですか？直接 <code>G[i][j] = wa ÷ 9</code> と書いた方がメモリ節約になる気がするのですが…。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>試しに<strong>図3-2</strong>の配列で直接上書きした場合を想像してごらん。最初に処理する <code>(1, 1)</code> の周囲9画素は <code>0,0,0 / 0,18,9 / 0,9,36</code> で合計72だから、<code>G[1][1]</code> が元の <code>18</code> から <code>8</code> へ書き換わってしまうよね。すると次の <code>(1, 2)</code> や中心の <code>(2, 2)</code> を計算するとき、まだ使うはずだった元の <code>18</code> ではなく、すでにぼかした後の <code>8</code> を参照してしまい、正しい平均値からズレてしまうんだ！だからこそ、参照は常に元配列 <code>G</code>、書き込み先は複製配列 <code>Copy</code> へ分離し、最後に <code>G = Copy</code> と戻すのが画像処理の鉄則なんだよ。</span></div>
+                    </div>
 
                     <div class="svg-frame">
                         <div class="fig-cap">図3-2：5×5 液晶データ <code>G</code>（灰色＝端の除外16画素、青枠＝処理対象9画素、金枠＝中心 (2,2) の3×3）</div>
                         <svg viewBox="0 0 460 212" class="exam-svg" aria-label="5x5 2次元配列データ図">
                             <rect x="2" y="2" width="456" height="208" rx="10" fill="#0B132B" stroke="#334155" stroke-width="1.5"/>
-                            <!-- 列インデックス -->
                             <text x="95" y="24" text-anchor="middle" fill="#94A3B8" font-size="11" font-weight="800">j=0</text>
                             <text x="155" y="24" text-anchor="middle" fill="#38BDF8" font-size="11" font-weight="900">j=1</text>
                             <text x="215" y="24" text-anchor="middle" fill="#38BDF8" font-size="11" font-weight="900">j=2</text>
                             <text x="275" y="24" text-anchor="middle" fill="#38BDF8" font-size="11" font-weight="900">j=3</text>
                             <text x="335" y="24" text-anchor="middle" fill="#94A3B8" font-size="11" font-weight="800">j=4</text>
-                            <!-- 行インデックス -->
                             <text x="48" y="54" text-anchor="end" fill="#94A3B8" font-size="11" font-weight="800">i=0</text>
                             <text x="48" y="88" text-anchor="end" fill="#38BDF8" font-size="11" font-weight="900">i=1</text>
                             <text x="48" y="122" text-anchor="end" fill="#38BDF8" font-size="11" font-weight="900">i=2</text>
                             <text x="48" y="156" text-anchor="end" fill="#38BDF8" font-size="11" font-weight="900">i=3</text>
                             <text x="48" y="190" text-anchor="end" fill="#94A3B8" font-size="11" font-weight="800">i=4</text>
-                            <!-- Row 0 -->
                             <g fill="#1E293B" stroke="#475569">
                                 <rect x="68" y="34" width="54" height="30"/><rect x="128" y="34" width="54" height="30"/><rect x="188" y="34" width="54" height="30"/><rect x="248" y="34" width="54" height="30"/><rect x="308" y="34" width="54" height="30"/>
                             </g>
                             <g fill="#94A3B8" font-size="12" font-weight="800" text-anchor="middle">
                                 <text x="95" y="54">0</text><text x="155" y="54">0</text><text x="215" y="54">0</text><text x="275" y="54">0</text><text x="335" y="54">0</text>
                             </g>
-                            <!-- Row 1 -->
                             <rect x="68" y="68" width="54" height="30" fill="#1E293B" stroke="#475569"/>
                             <rect x="128" y="68" width="54" height="30" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.5"/>
                             <rect x="188" y="68" width="54" height="30" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.5"/>
@@ -908,7 +942,6 @@ window.MOCK_EXAM_2027 = {
                             <g font-size="13" font-weight="900" text-anchor="middle">
                                 <text x="95" y="88" fill="#94A3B8">0</text><text x="155" y="88" fill="#FEF08A">18</text><text x="215" y="88" fill="#E0F2FE">9</text><text x="275" y="88" fill="#E0F2FE">0</text><text x="335" y="88" fill="#94A3B8">0</text>
                             </g>
-                            <!-- Row 2 -->
                             <rect x="68" y="102" width="54" height="30" fill="#1E293B" stroke="#475569"/>
                             <rect x="128" y="102" width="54" height="30" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.5"/>
                             <rect x="188" y="102" width="54" height="30" fill="#92400E" stroke="#FACC15" stroke-width="2.5"/>
@@ -917,7 +950,6 @@ window.MOCK_EXAM_2027 = {
                             <g font-size="13" font-weight="900" text-anchor="middle">
                                 <text x="95" y="122" fill="#94A3B8">0</text><text x="155" y="122" fill="#E0F2FE">9</text><text x="215" y="122" fill="#FEF08A">36</text><text x="275" y="122" fill="#E0F2FE">9</text><text x="335" y="122" fill="#94A3B8">0</text>
                             </g>
-                            <!-- Row 3 -->
                             <rect x="68" y="136" width="54" height="30" fill="#1E293B" stroke="#475569"/>
                             <rect x="128" y="136" width="54" height="30" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.5"/>
                             <rect x="188" y="136" width="54" height="30" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.5"/>
@@ -926,14 +958,12 @@ window.MOCK_EXAM_2027 = {
                             <g font-size="13" font-weight="900" text-anchor="middle">
                                 <text x="95" y="156" fill="#94A3B8">0</text><text x="155" y="156" fill="#E0F2FE">0</text><text x="215" y="156" fill="#E0F2FE">9</text><text x="275" y="156" fill="#FEF08A">18</text><text x="335" y="156" fill="#94A3B8">0</text>
                             </g>
-                            <!-- Row 4 -->
                             <g fill="#1E293B" stroke="#475569">
                                 <rect x="68" y="170" width="54" height="30"/><rect x="128" y="170" width="54" height="30"/><rect x="188" y="170" width="54" height="30"/><rect x="248" y="170" width="54" height="30"/><rect x="308" y="170" width="54" height="30"/>
                             </g>
                             <g fill="#94A3B8" font-size="12" font-weight="800" text-anchor="middle">
                                 <text x="95" y="190">0</text><text x="155" y="190">0</text><text x="215" y="190">0</text><text x="275" y="190">0</text><text x="335" y="190">0</text>
                             </g>
-                            <!-- 凡例 -->
                             <text x="412" y="76" text-anchor="middle" fill="#38BDF8" font-size="11" font-weight="900">内側 3×3</text>
                             <text x="412" y="92" text-anchor="middle" fill="#94A3B8" font-size="10">1..tate-2</text>
                             <text x="412" y="122" text-anchor="middle" fill="#FACC15" font-size="11" font-weight="900">中心(2,2)</text>
@@ -953,7 +983,7 @@ window.MOCK_EXAM_2027 = {
 <span class="ln">08</span>     Copy[i][j] = wa ÷ 9   # 整数商（切り捨て）
 <span class="ln">09</span> G = Copy</pre>
                     </div>
-                    <p class="exam-q-ref">→ 右側の <strong>【ネ】【ノ】【ハ】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ネ】【ノ】【ハ】</strong> に解答せよ。</p>
                 </div>
             `,
             questions: [
@@ -1149,19 +1179,24 @@ window.MOCK_EXAM_2027 = {
             castQuote: '「教科書4章の超ど真ん中なのに本試験2年連続未出題の大穴『バブルソート改良×二分探索』だワン！+1忘れ無限ループの罠も見抜くぞ！」',
             passageHtml: `
                 <div class="exam-lead-box">
-                    <span class="exam-tag">第3問B（配点 25点 / 目安17分）：景品コード整列（バブル改良）＆ 高速二分探索</span>
-                    <p><strong>おにぎり師範</strong>と<strong>柴犬力士</strong>は、学園祭スタンプラリーの景品ID配列 <code>Code</code> を、まず<strong>早期終了フラグ付きバブルソート</strong>で昇順に整列し、その後<strong>二分探索</strong>で目的の景品IDを高速検索するDNCLプログラムを設計している。配列の添字は <code>0</code> 始まりとする。</p>
+                    <span class="exam-tag">第3問B（配点 25点 / 目安17分）：景品コード整列（バブルソート改良）＆ 高速二分探索</span>
+                    <p>次の文章を読み、後の問い（【テ】〜【ハ】）に答えよ。文化祭スタンプラリーの景品引換所を担当する<strong>おにぎりさん</strong>と<strong>柴犬さん</strong>は、来場者が提示する景品IDから該当する景品データを素早く検索するプログラムを作成している。昨年は未整列の配列を先頭から1件ずつ調べる「線形探索」を使っていたが、今年は景品数が大幅に増える見込みのため、あらかじめ配列を<strong>バブルソート（早期終了改良版）</strong>で昇順に整列しておき、引換時には<strong>二分探索</strong>で検索する方式へ刷新することにした。配列の添字は <code>0</code> から始まり、<code>÷</code> は小数点以下を切り捨てた整数商を表す。</p>
                 </div>
 
                 <div class="sub-block">
-                    <h4>問1・問2　バブルソートの交換有無フラグ改良（処理回数削減）</h4>
-                    <p>要素数 <code>n = 5</code> のほぼ整列済み配列 <code>Code = [12, 25, 18, 34, 49]</code> を昇順に並べ替える。標準のバブルソートでは比較回数が常に <code>4 + 3 + 2 + 1 = 10回</code> かかるが、プログラム1のように1パス中に1回も交換が起きなければ整列完了とみなして打ち切る改良を加えた（<strong>図3B-1</strong>）。</p>
+                    <h4>問1・問2　バブルソートの交換有無フラグ改良（無駄な比較の削減）</h4>
+                    <p>2人はまず、要素数 <code>n = 5</code> の配列 <code>Code = [12, 25, 18, 34, 49]</code>（1箇所だけ順序が逆転した「ほぼ整列済み」のデータ）を昇順に並べ替えるアルゴリズムを検証した。隣り合う要素 <code>Code[j]</code> と <code>Code[j + 1]</code> を比べて左が大きければ入れ替える標準のバブルソートでは、1パスごとに最大値が右端から1個ずつ確定するため、比較回数は <code>i = 0</code> で4回、<code>i = 1</code> で3回、<code>i = 2</code> で2回、<code>i = 3</code> で1回の計 <code>4 + 3 + 2 + 1 = 10回</code> となる。</p>
+
+                    <div class="exam-dialog">
+                        <div class="dlg-line"><span class="dlg-sp">柴犬さん：</span><span>配列 <code>[12, 25, 18, 34, 49]</code> を手で追ってみたら、最初のパス1（<code>i = 0</code>）で <code>25</code> と <code>18</code> を交換した時点で、もう <code>[12, 18, 25, 34, 49]</code> と完全に昇順になっているのに、標準のバブルソートだと残りのパス2・3・4も最後まで全部比較し続けてしまうんですね。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp">おにぎりさん：</span><span>そこで思いついたんだ！各パスの開始時（03行目）に交換有無を記録するフラグ変数 <code>changed = 0</code> を用意しておき、隣接交換が起きたら <code>changed</code> を <span class="exam-uline"><span class="uline-tag">空欄【ト】</span></span> に書き換える。そして1パスが終わった直後（10行目）に「そのパスで1回も交換が起きなかった」ことが確認できたら、すでに全体が整列済みだと確定するから、外側ループを即座に打ち切れば無駄な比較を省けるよ！（<strong>プログラム1・図3B-1</strong>）</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>素晴らしい着眼だね！注意点として、04行目の内側ループ <code>j</code> の上限は、右端にすでに確定している <code>i</code> 個を除外し、かつ <code>Code[j + 1]</code> が配列範囲外に出ないように設定しよう。また、<strong>図3B-1</strong>をよく見てごらん。パス1では <code>25</code> と <code>18</code> の交換が起きたため <code>changed</code> が更新されてパス2へ進み、パス2で交換ゼロを確認して初めて早期終了するから、パス1だけで止まるわけではない点に気をつけて比較回数を数えてみよう。</span></div>
+                    </div>
 
                     <div class="svg-frame">
                         <div class="fig-cap">図3B-1：<code>Code = [12, 25, 18, 34, 49]</code> に対する改良版バブルソートのパス推移</div>
                         <svg viewBox="0 0 540 132" class="exam-svg" aria-label="改良版バブルソートパス推移図">
                             <rect x="2" y="2" width="536" height="128" rx="10" fill="#0B132B" stroke="#334155" stroke-width="1.5"/>
-                            <!-- 初期 -->
                             <text x="14" y="26" fill="#94A3B8" font-size="11" font-weight="800">初期 (n=5):</text>
                             <g transform="translate(116, 10)">
                                 <rect x="0" y="0" width="58" height="24" rx="4" fill="#1E293B" stroke="#64748B"/><text x="29" y="16" text-anchor="middle" fill="#E2E8F0" font-size="12" font-weight="800">12</text>
@@ -1171,7 +1206,6 @@ window.MOCK_EXAM_2027 = {
                                 <rect x="256" y="0" width="58" height="24" rx="4" fill="#1E293B" stroke="#64748B"/><text x="285" y="16" text-anchor="middle" fill="#E2E8F0" font-size="12" font-weight="800">49</text>
                             </g>
                             <text x="434" y="26" fill="#FDA4AF" font-size="10" font-weight="800">25&gt;18 だけ逆転</text>
-                            <!-- パス1 -->
                             <text x="14" y="64" fill="#38BDF8" font-size="11" font-weight="900">パス1 (i=0):</text>
                             <g transform="translate(116, 48)">
                                 <rect x="0" y="0" width="58" height="24" rx="4" fill="#0C4A6E" stroke="#38BDF8"/><text x="29" y="16" text-anchor="middle" fill="#E0F2FE" font-size="12" font-weight="800">12</text>
@@ -1181,7 +1215,6 @@ window.MOCK_EXAM_2027 = {
                                 <rect x="256" y="0" width="58" height="24" rx="4" fill="#14532D" stroke="#22C55E"/><text x="285" y="16" text-anchor="middle" fill="#86EFAC" font-size="12" font-weight="900">49確</text>
                             </g>
                             <text x="434" y="64" fill="#FEF08A" font-size="10" font-weight="800">4回比較(交換あり)</text>
-                            <!-- パス2 -->
                             <text x="14" y="102" fill="#A3E635" font-size="11" font-weight="900">パス2 (i=1):</text>
                             <g transform="translate(116, 86)">
                                 <rect x="0" y="0" width="58" height="24" rx="4" fill="#14532D" stroke="#22C55E"/><text x="29" y="16" text-anchor="middle" fill="#DCFCE7" font-size="12" font-weight="900">12</text>
@@ -1208,18 +1241,24 @@ window.MOCK_EXAM_2027 = {
 <span class="ln">10</span>   もし <span class="blank-chip">【 ナ 】</span> ならば：
 <span class="ln">11</span>     繰り返しを抜ける</pre>
                     </div>
-                    <p class="exam-q-ref">→ 右側の <strong>【テ】【ト】【ナ】【ニ】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【テ】【ト】【ナ】【ニ】</strong> に解答せよ。</p>
                 </div>
 
                 <div class="sub-block">
-                    <h4>問3　昇順配列への二分探索 ＆ <code>+1</code> 忘れ無限ループバグ検証</h4>
-                    <p>次に、昇順に整列済みの8要素配列 <code>A = [12, 18, 25, 34, 49, 60, 72, 88]</code>（添字 <code>0〜7</code>）から目的の値 <code>key</code> の位置を探す<strong>二分探索</strong>（プログラム2）を実行する（<strong>図3B-2</strong>）。</p>
+                    <h4>問3　昇順配列への二分探索 ＆ 境界更新バグ検証・計算量比較</h4>
+                    <p>続いて2人は、昇順に整列された8要素配列 <code>A = [12, 18, 25, 34, 49, 60, 72, 88]</code>（添字 <code>0〜7</code>）から、指定された景品ID <code>key</code> の格納位置を探し、見つかればその添字を、存在しなければ <code>-1</code> を <code>mitsukatta</code> へ残す<strong>二分探索</strong>（<strong>プログラム2・図3B-2</strong>）を実装した。</p>
+
+                    <div class="exam-dialog">
+                        <div class="dlg-line"><span class="dlg-sp">おにぎりさん：</span><span>探索範囲の左端 <code>hidari = 0</code>、右端 <code>migi = 7</code> から始めて、毎回中央の添字 <code>mannaka = (hidari + migi) ÷ 2</code>（小数切り捨て）を <code>key</code> と比べるんだ。一致すれば発見！もし <code>A[mannaka] &lt; key</code> なら、配列は昇順だから <code>mannaka</code> より左には答えがない。すでに不一致と分かった <code>mannaka</code> 自身も捨てて、新しい左端 <code>hidari</code> を <span class="exam-uline"><span class="uline-tag">空欄【ヌ】</span></span> へ進めるよ。逆に <code>A[mannaka] &gt; key</code> なら右端 <code>migi</code> を <span class="exam-uline"><span class="uline-tag">空欄【ネ】</span></span> へ縮めるんだね。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp">柴犬さん：</span><span>なるほど！<strong>図3B-2</strong>で <code>key = 72</code> を探すと、1回目は <code>(0 + 7) ÷ 2 = 3</code> で <code>A[3] = 34 &lt; 72</code> だから右半分へ絞られていくね。先頭から順に調べる線形探索だと <code>A[0]</code> から <code>A[6]</code> まで7回比較が必要だけど、二分探索ならずっと少なくて済むはずだ！</span></div>
+                        <div class="dlg-line"><span class="dlg-sp">柴犬さん：</span><span>あ、先生！さっきテスト中に誤って10行目を <code>hidari = mannaka</code>（<code>+ 1</code> を書き忘れた状態）にしてしまい、しかも配列に登録されていない <code>key = 99</code> を入力したら、画面がフリーズして処理がまったく終わらなくなりました！なぜこんなことが起きたのですか？</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>とても重要なバグの体験だね！<code>hidari</code> と <code>migi</code> が隣り合った <code>hidari = 6, migi = 7</code> の場面を考えてごらん。<code>(6 + 7) ÷ 2</code> の整数商（切り捨て）はいくつになる？そう、<code>6</code> だよね！<code>A[6] = 72 &lt; 99</code> だから10行目が実行されるけれど、<code>+ 1</code> がないと <code>hidari</code> に再び <code>6</code> が代入されて範囲が1ミリも縮まらなくなるんだ。さらに将来、景品数が <code>1,000</code> 件に増えたときの最大比較回数も <code>2¹⁰ = 1,024</code> を手がかりに見積もっておこう。</span></div>
+                    </div>
 
                     <div class="svg-frame">
                         <div class="fig-cap">図3B-2：昇順配列 <code>A</code>（添字 0〜7）に対する <code>key = 72</code> の二分探索絞り込み</div>
                         <svg viewBox="0 0 540 124" class="exam-svg" aria-label="二分探索の絞り込み図">
                             <rect x="2" y="2" width="536" height="120" rx="10" fill="#0B132B" stroke="#334155" stroke-width="1.5"/>
-                            <!-- インデックスと値 -->
                             <g font-size="10" fill="#94A3B8" text-anchor="middle" font-weight="800">
                                 <text x="54" y="20">[0]</text><text x="116" y="20">[1]</text><text x="178" y="20">[2]</text><text x="240" y="20">[3]</text>
                                 <text x="302" y="20">[4]</text><text x="364" y="20">[5]</text><text x="426" y="20">[6]</text><text x="488" y="20">[7]</text>
@@ -1234,7 +1273,6 @@ window.MOCK_EXAM_2027 = {
                                 <rect x="372" y="0" width="56" height="28" rx="4" fill="#16A34A" stroke="#86EFAC" stroke-width="2.2"/><text x="400" y="18" text-anchor="middle" fill="#FFF" font-size="12" font-weight="900">72③★</text>
                                 <rect x="434" y="0" width="56" height="28" rx="4" fill="#1E293B" stroke="#64748B"/><text x="462" y="18" text-anchor="middle" fill="#E2E8F0" font-size="12" font-weight="800">88</text>
                             </g>
-                            <!-- 範囲バー -->
                             <line x1="26" y1="68" x2="516" y2="68" stroke="#38BDF8" stroke-width="2.5"/>
                             <text x="270" y="81" text-anchor="middle" fill="#7DD3FC" font-size="10" font-weight="800">1回目: 0..7 (mid=3: 34&lt;72 → hidari=4)</text>
                             <line x1="274" y1="90" x2="516" y2="90" stroke="#FACC15" stroke-width="2.5"/>
@@ -1257,7 +1295,7 @@ window.MOCK_EXAM_2027 = {
 <span class="ln">11</span>   そうでなければ：
 <span class="ln">12</span>     migi = <span class="blank-chip">【 ネ 】</span></pre>
                     </div>
-                    <p class="exam-q-ref">→ 右側の <strong>【ヌ】【ネ】【ノ】【ハ】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ヌ】【ネ】【ノ】【ハ】</strong> に解答せよ。</p>
                 </div>
             `,
             questions: [
@@ -1436,15 +1474,20 @@ window.MOCK_EXAM_2027 = {
             castQuote: '「第4問は2026追試初登場の『移動平均（平滑化＆幅比較）』＋『残差プロット ±3σ』＋『因果3条件』の最強フルコースだワン！」',
             passageHtml: `
                 <div class="exam-lead-box">
-                    <span class="exam-tag">第4問（配点 25点 / 目安15分）：売店の日別販売トレンドと学習・得点データ分析</span>
-                    <p><strong>柴犬刑事</strong>と<strong>ブロッコリー分析官</strong>は、高校売店における冷やしちくわうどんの日別販売数（7日間）と、2・3年生200名の学習・定期テスト得点データを分析している。</p>
+                    <span class="exam-tag">第4問（配点 25点 / 目安15分）：売店の日別販売トレンドと学習・定期テスト得点データ分析</span>
+                    <p>次の文章を読み、後の問い（【ヒ】〜【メ】）に答えよ。探究活動のデータ分析班に所属する<strong>柴犬さん</strong>と<strong>ブロッコリーさん</strong>は、校内売店における新商品「冷やしちくわうどん」の7日間の販売数推移と、本校の2・3年生200名を対象に実施した平日学習時間・生活習慣・定期テスト得点データを分析し、課題の発見と検証を進めている。</p>
                 </div>
 
                 <div class="sub-block">
                     <h4>問1　時系列データの移動平均（平滑化と幅の比較）</h4>
-                    <p>日別の販売数（生データ）は天気や曜日の影響で上下に激しく変動するため、ある日とその前後 <code>±k</code> 日分の平均をとる<strong>移動平均</strong>を用いて全体の傾向を調べることにした（<strong>表4-1・図4-0</strong>）。</p>
+                    <p>まず2人は、売店から提供された冷やしちくわうどんの日別販売数（1日目〜7日目）を折れ線グラフに描いてみた。ところが、天気や部活動の大会日程の影響で「18個 → 30個 → 12個 → 24個 → 36個 → 18個 → 30個」と1日ごとに激しく上下しており、売上が伸びているのか落ちているのか一目で判断できなかった。そこで2人は、各日とその前後 <code>±k</code> 日分の平均値をとる<strong>移動平均</strong>を用いることにした（<strong>表4-1・図4-0</strong>）。</p>
+                    <div class="exam-dialog">
+                        <div class="dlg-line"><span class="dlg-sp">ブロッコリーさん：</span><span>前後 <code>±1日</code>（つまり自分と前日・翌日の計3日分）の平均をとる「3日移動平均」を試しに計算してみよう。2日目の3日移動平均は、1〜3日目の平均だから <code>(18 + 30 + 12) ÷ 3 = 20.0個</code>、3日目は2〜4日目の平均だから <code>(30 + 12 + 24) ÷ 3 = 22.0個</code> になるよ！なお、1日目は前日がなく7日目は翌日がないから、両端の2日間は計算対象外（<code>—</code>）になるね。</span></div>
+                        <div class="dlg-line"><span class="dlg-sp">柴犬さん：</span><span>すごい！生データはあんなにギザギザしていたのに、3日移動平均を<strong>図4-0</strong>の青い実線で結んでみると <code>20.0 → 22.0 → [ ? ] → 26.0 → 28.0</code> と綺麗な上昇トレンドが浮かび上がっているじゃないか！それなら、もっと幅を広げて前後 <code>±2日</code>（計5日分）の「5日移動平均」（ピンク色の実線）にしたらどうなるんだろう？</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>表4-1の下の行と図4-0のピンク色の線をよく見比べてみよう。5日移動平均は前後2日ずつ必要だから、計算できるのは3日目〜5日目の3日間だけになり、値はすべて <code>24.0個</code> の水平な線になっているね。幅を広げたときに起きる「滑らかさ」「両端の計算できない日数」「急激な変化への反応」の3点に注目して整理しておこう。</span></div>
+                    </div>
 
-                    <div class="fig-cap">表4-1：冷やしちくわうどんの日別販売数と「前後±1日（3日分）移動平均」</div>
+                    <div class="fig-cap">表4-1：冷やしちくわうどんの日別販売数と移動平均（小数第1位まで表記）</div>
                     <table class="exam-table compact">
                         <thead>
                             <tr><th>日付</th><th>1日目</th><th>2日目</th><th>3日目</th><th>4日目</th><th>5日目</th><th>6日目</th><th>7日目</th></tr>
@@ -1460,10 +1503,8 @@ window.MOCK_EXAM_2027 = {
                         <div class="fig-cap">図4-0：日別販売数（生データ）vs 3日移動平均（±1日）vs 5日移動平均（±2日）</div>
                         <svg viewBox="0 0 540 180" class="exam-svg" aria-label="移動平均の比較折れ線グラフ">
                             <rect x="2" y="2" width="536" height="176" rx="10" fill="#0B132B" stroke="#334155" stroke-width="1.5"/>
-                            <!-- 軸: yは0→148, 40→28 (1個=3px) / xは1日目→76, 7日目→496 (1日=70px) -->
                             <line x1="56" y1="24" x2="56" y2="148" stroke="#64748B" stroke-width="1.5"/>
                             <line x1="56" y1="148" x2="516" y2="148" stroke="#64748B" stroke-width="1.5"/>
-                            <!-- 水平補助線 -->
                             <g stroke="#1E293B" stroke-width="1">
                                 <line x1="56" y1="118" x2="516" y2="118"/>
                                 <line x1="56" y1="88" x2="516" y2="88"/>
@@ -1476,22 +1517,18 @@ window.MOCK_EXAM_2027 = {
                             <g fill="#94A3B8" font-size="10" text-anchor="middle">
                                 <text x="76" y="164">1日目</text><text x="146" y="164">2日目</text><text x="216" y="164">3日目</text><text x="286" y="164">4日目</text><text x="356" y="164">5日目</text><text x="426" y="164">6日目</text><text x="496" y="164">7日目</text>
                             </g>
-                            <!-- 生データ折れ線: (76,94)(146,58)(216,112)(286,76)(356,40)(426,94)(496,58) -->
                             <polyline points="76,94 146,58 216,112 286,76 356,40 426,94 496,58" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5,3"/>
                             <g fill="#CBD5E1">
                                 <circle cx="76" cy="94" r="3.5"/><circle cx="146" cy="58" r="3.5"/><circle cx="216" cy="112" r="3.5"/><circle cx="286" cy="76" r="3.5"/><circle cx="356" cy="40" r="3.5"/><circle cx="426" cy="94" r="3.5"/><circle cx="496" cy="58" r="3.5"/>
                             </g>
-                            <!-- 3日移動平均(±1日): 2日目20(88)→3日目22(82)→4日目24(76)→5日目26(70)→6日目28(64) -->
                             <polyline points="146,88 216,82 286,76 356,70 426,64" fill="none" stroke="#38BDF8" stroke-width="3.2"/>
                             <g fill="#38BDF8">
                                 <circle cx="146" cy="88" r="4.5"/><circle cx="216" cy="82" r="4.5"/><circle cx="286" cy="76" r="5" fill="#FACC15"/><circle cx="356" cy="70" r="4.5"/><circle cx="426" cy="64" r="4.5"/>
                             </g>
-                            <!-- 5日移動平均(±2日): 3日目24(76)→4日目24(76)→5日目24(76) -->
                             <polyline points="216,76 286,76 356,76" fill="none" stroke="#F472B6" stroke-width="3.2"/>
                             <g fill="#F472B6">
                                 <circle cx="216" cy="76" r="4"/><circle cx="356" cy="76" r="4"/>
                             </g>
-                            <!-- 凡例 -->
                             <line x1="72" y1="18" x2="94" y2="18" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4,2"/>
                             <text x="99" y="21" fill="#CBD5E1" font-size="10" font-weight="800">日別生データ</text>
                             <line x1="184" y1="18" x2="206" y2="18" stroke="#38BDF8" stroke-width="3"/>
@@ -1500,16 +1537,16 @@ window.MOCK_EXAM_2027 = {
                             <text x="363" y="21" fill="#F472B6" font-size="10" font-weight="900">5日移動平均(±2日)</text>
                         </svg>
                     </div>
-                    <p class="exam-q-ref">→ 右側の <strong>【ヒ】【フ】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ヒ】【フ】</strong> に解答せよ。</p>
                 </div>
 
                 <div class="sub-block">
-                    <h4>問2　箱ひげ図と単回帰直線・残差プロット（±3σ外れ値）</h4>
+                    <h4>問2　箱ひげ図の比較と単回帰直線・残差プロット（±3σ 外れ値分析）</h4>
+                    <p>次に2人は、本校の定期テスト得点について4クラス（A〜D組、各クラス人数は同一）の分布を比較するため<strong>箱ひげ図（図4-1）</strong>を作成した。なお、図4-1では各クラスの箱の中央に引かれた黄色い縦線が中央値（第2四分位数）を表し、外れ値は含まれていないものとする。箱の横幅（第3四分位数 <code>Q3</code> − 第1四分位数 <code>Q1</code>）である<strong>四分位範囲（IQR）</strong>は、中央50%のデータの散らばりの大きさを示す重要な指標である。</p>
                     <div class="svg-frame">
-                        <div class="fig-cap">図4-1：4クラス（A〜D組）の定期テスト得点の箱ひげ図</div>
+                        <div class="fig-cap">図4-1：4クラス（A〜D組）の定期テスト得点の箱ひげ図（黄線＝中央値）</div>
                         <svg viewBox="0 0 540 185" class="exam-svg" aria-label="4クラスの箱ひげ図">
                             <rect x="2" y="2" width="536" height="181" rx="10" fill="#0B132B" stroke="#334155" stroke-width="1.5"/>
-                            <!-- 横目盛り 30〜100 (x = 70 + (val-30)*6.2) -->
                             <line x1="70" y1="154" x2="504" y2="154" stroke="#64748B" stroke-width="1.5"/>
                             <g fill="#94A3B8" font-size="10" text-anchor="middle">
                                 <line x1="70" y1="20" x2="70" y2="154" stroke="#1E293B"/><text x="70" y="170">30</text>
@@ -1521,7 +1558,6 @@ window.MOCK_EXAM_2027 = {
                                 <line x1="442" y1="20" x2="442" y2="154" stroke="#1E293B"/><text x="442" y="170">90</text>
                                 <line x1="504" y1="20" x2="504" y2="154" stroke="#1E293B"/><text x="504" y="170">100点</text>
                             </g>
-                            <!-- A組: 40, 55, 68, 78, 92 -->
                             <text x="56" y="39" text-anchor="end" fill="#E2E8F0" font-size="12" font-weight="900">A組</text>
                             <line x1="132" y1="35" x2="454" y2="35" stroke="#38BDF8" stroke-width="2"/>
                             <line x1="132" y1="27" x2="132" y2="43" stroke="#38BDF8" stroke-width="2"/>
@@ -1529,7 +1565,6 @@ window.MOCK_EXAM_2027 = {
                             <rect x="225" y="25" width="143" height="20" fill="#0284C7" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
                             <line x1="306" y1="25" x2="306" y2="45" stroke="#FACC15" stroke-width="3"/>
                             <text x="306" y="21" text-anchor="middle" fill="#FEF08A" font-size="9.5" font-weight="800">68</text>
-                            <!-- B組: 35, 52, 74, 82, 96 -->
                             <text x="56" y="73" text-anchor="end" fill="#FACC15" font-size="12" font-weight="900">B組</text>
                             <line x1="101" y1="69" x2="479" y2="69" stroke="#F472B6" stroke-width="2"/>
                             <line x1="101" y1="61" x2="101" y2="77" stroke="#F472B6" stroke-width="2"/>
@@ -1537,7 +1572,6 @@ window.MOCK_EXAM_2027 = {
                             <rect x="206" y="59" width="186" height="20" fill="#DB2777" fill-opacity="0.55" stroke="#F472B6" stroke-width="2"/>
                             <line x1="343" y1="59" x2="343" y2="79" stroke="#FACC15" stroke-width="3"/>
                             <text x="343" y="55" text-anchor="middle" fill="#FEF08A" font-size="9.5" font-weight="900">74</text>
-                            <!-- C組: 48, 64, 70, 76, 88 (IQR=12) -->
                             <text x="56" y="107" text-anchor="end" fill="#A3E635" font-size="12" font-weight="900">C組</text>
                             <line x1="182" y1="103" x2="430" y2="103" stroke="#A3E635" stroke-width="2"/>
                             <line x1="182" y1="95" x2="182" y2="111" stroke="#A3E635" stroke-width="2"/>
@@ -1545,7 +1579,6 @@ window.MOCK_EXAM_2027 = {
                             <rect x="281" y="93" width="74" height="20" fill="#65A30D" fill-opacity="0.6" stroke="#A3E635" stroke-width="2"/>
                             <line x1="318" y1="93" x2="318" y2="113" stroke="#FACC15" stroke-width="3"/>
                             <text x="318" y="89" text-anchor="middle" fill="#FEF08A" font-size="9.5" font-weight="800">70 (IQR=12)</text>
-                            <!-- D組: 30, 45, 62, 80, 98 -->
                             <text x="56" y="141" text-anchor="end" fill="#E2E8F0" font-size="12" font-weight="900">D組</text>
                             <line x1="70" y1="137" x2="492" y2="137" stroke="#FB923C" stroke-width="2"/>
                             <line x1="70" y1="129" x2="70" y2="145" stroke="#FB923C" stroke-width="2"/>
@@ -1556,22 +1589,22 @@ window.MOCK_EXAM_2027 = {
                         </svg>
                     </div>
 
-                    <p style="margin-top:8px;">次に、平日学習時間 <code>x</code>（時間）からテスト得点 <code>y</code>（点）を予測する単回帰直線 <code>y = 10x + 45</code> を求め、抽出15名について<strong>残差（<code>実測値 − 推定値</code>）</strong>をプロットしたものが図4-2である。残差の標準偏差は <code>σ = 5.0 点</code> であり、<code>±3σ</code>（<code>±15 点</code>）の破線を示している。</p>
+                    <p style="margin-top:10px;">さらに2人は、平日学習時間 <code>x</code>（時間）から定期テスト得点 <code>y</code>（点）を予測するため、最小二乗法によって単回帰直線 <code>y = 10x + 45</code> を求めた。しかし、この直線が個々の生徒の得点をどの程度正確に当てられているかを詳しく調べるため、無作為抽出した15名について横軸に学習時間 <code>x</code>、縦軸に<strong>残差（<code>実測値 − 推定値</code>）</strong>をとった<strong>残差プロット（図4-2）</strong>を作成した。</p>
+                    <div class="exam-dialog">
+                        <div class="dlg-line"><span class="dlg-sp">ブロッコリーさん：</span><span>残差は「実際のテスト得点（実測値）」から「回帰直線で計算した推定値」を引いた差だから、実測値が予測より高ければプラス、低ければマイナスになるんだね。例えば学習時間 <code>x = 3.0</code> 時間で実測得点が <code>93点</code> だった生徒は、回帰直線からの予測とどれだけズレているんだろう？</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>もし回帰直線の予測精度がとても高ければ、どの生徒も予測どおりの点数をとるから、残差プロットの点群は <code>0</code> の水平ライン付近に狭く集まるよ。逆に、残差の標準偏差 <code>σ = 5.0点</code> の3倍である <code>±3σ</code>（<code>±15点</code>）の赤い破線を大きく飛び出している生徒は「勉強時間の割に極端に高得点、あるいは極端に低得点だった外れ値候補」として個別に要因を調べる価値があるんだ。図4-2の赤破線の内側ギリギリにある点と、完全に外側にある点を正確に見分けよう。</span></div>
+                    </div>
 
                     <div class="svg-frame">
-                        <div class="fig-cap">図4-2：単回帰直線 <code>y = 10x + 45</code> に対する残差プロット（15名、±3σ = ±15点）</div>
+                        <div class="fig-cap">図4-2：単回帰直線 <code>y = 10x + 45</code> に対する残差プロット（抽出15名、±3σ = ±15点）</div>
                         <svg viewBox="0 0 540 218" class="exam-svg" aria-label="残差プロット図">
                             <rect x="2" y="2" width="536" height="214" rx="10" fill="#0B132B" stroke="#334155" stroke-width="1.5"/>
-                            <!-- 軸: y=0 は 106px。1点=3.6px (+20→34, +15→52, -15→160, -20→178) -->
-                            <!-- x: 0h→68px, 5h→508px (1h=88px) -->
                             <line x1="68" y1="24" x2="68" y2="188" stroke="#64748B" stroke-width="1.5"/>
                             <line x1="68" y1="106" x2="514" y2="106" stroke="#38BDF8" stroke-width="2"/>
-                            <!-- +3σ / -3σ 破線 -->
                             <line x1="68" y1="52" x2="514" y2="52" stroke="#F43F5E" stroke-width="1.8" stroke-dasharray="6,4"/>
                             <line x1="68" y1="160" x2="514" y2="160" stroke="#F43F5E" stroke-width="1.8" stroke-dasharray="6,4"/>
                             <text x="510" y="46" text-anchor="end" fill="#FDA4AF" font-size="10.5" font-weight="900">+3σ (+15点)</text>
                             <text x="510" y="174" text-anchor="end" fill="#FDA4AF" font-size="10.5" font-weight="900">-3σ (-15点)</text>
-                            <!-- 縦軸ラベル -->
                             <g fill="#94A3B8" font-size="10" text-anchor="end">
                                 <text x="61" y="38">+20</text>
                                 <text x="61" y="56" fill="#FDA4AF">+15</text>
@@ -1579,7 +1612,6 @@ window.MOCK_EXAM_2027 = {
                                 <text x="61" y="164" fill="#FDA4AF">-15</text>
                                 <text x="61" y="182">-20</text>
                             </g>
-                            <!-- 横軸ラベル -->
                             <g fill="#94A3B8" font-size="10" text-anchor="middle">
                                 <text x="68" y="203">0h</text>
                                 <text x="156" y="203">1h</text>
@@ -1588,22 +1620,20 @@ window.MOCK_EXAM_2027 = {
                                 <text x="420" y="203">4h</text>
                                 <text x="508" y="203">5h (学習時間 x)</text>
                             </g>
-                            <!-- 内側正常点（12点） -->
                             <g fill="#38BDF8">
                                 <circle cx="112" cy="95" r="4.5"/>
                                 <circle cx="156" cy="117" r="4.5"/>
                                 <circle cx="182" cy="99" r="4.5"/>
                                 <circle cx="226" cy="124" r="4.5"/>
                                 <circle cx="244" cy="92" r="4.5"/>
-                                <circle cx="288" cy="56" r="4.5"/><!-- +14 内側ギリギリ -->
+                                <circle cx="288" cy="56" r="4.5"/>
                                 <circle cx="305" cy="113" r="4.5"/>
                                 <circle cx="350" cy="88" r="4.5"/>
-                                <circle cx="376" cy="156" r="4.5"/><!-- -14 内側ギリギリ -->
+                                <circle cx="376" cy="156" r="4.5"/>
                                 <circle cx="402" cy="101" r="4.5"/>
                                 <circle cx="446" cy="120" r="4.5"/>
                                 <circle cx="480" cy="94" r="4.5"/>
                             </g>
-                            <!-- 外れ値3点（±3σ超え！） -->
                             <circle cx="200" cy="45" r="6" fill="#F43F5E" stroke="#FEF08A" stroke-width="2"/>
                             <text x="200" y="34" text-anchor="middle" fill="#FEF08A" font-size="10" font-weight="900">+17</text>
 
@@ -1614,27 +1644,36 @@ window.MOCK_EXAM_2027 = {
                             <text x="420" y="191" text-anchor="middle" fill="#FEF08A" font-size="10" font-weight="900">-19</text>
                         </svg>
                     </div>
-                    <p class="exam-q-ref">→ 右側の <strong>【ヘ】【ホ】【マ】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ヘ】【ホ】【マ】</strong> に解答せよ。</p>
                 </div>
 
                 <div class="sub-block">
-                    <h4>問3　因果関係3条件の検証と帯グラフ（割合 vs 実数）</h4>
-                    <p>追加調査で、次の2つの強い相関が見つかった：<br>
-                    ・<strong>相関①</strong>：「塾に通う生徒ほどテスト得点が高い」（実は『家庭の学習環境・学習意欲』が通塾と得点の両方を押し上げている）<br>
-                    ・<strong>相関②</strong>：「栄養ドリンクを飲む回数が多い生徒ほど深夜学習時間が長い」（実は『深夜まで勉強するから眠気覚ましに飲む』）</p>
+                    <h4>問3　因果関係3条件の検証・帯グラフ（割合 vs 実数）・オープンデータ比較</h4>
+                    <p>アンケート項目の相関行列を調べた結果、次の2つの強い正の相関が見つかった。発表スライドへ「因果関係がある」と結論づけてよいか、ゼミの議論で批判的に検証することになった。</p>
+                    <div class="exam-cond-box">
+                        <div class="exam-cond-title">🔎 追加調査で見つかった2つの強い相関</div>
+                        <ul>
+                            <li><strong>相関①</strong>：「学習塾に通っている生徒ほど定期テストの得点が高い」（追加聞き取りの結果、実は『家庭の学習環境や元々の学習意欲の高さ』が「通塾すること」と「高得点をとること」の双方を同時に押し上げていることが判明した）</li>
+                            <li><strong>相関②</strong>：「栄養ドリンクを飲む回数が多い生徒ほど深夜の学習時間が長い」（追加聞き取りの結果、栄養ドリンクを飲んだせいで勉強したくなったのではなく、実は『テスト前で深夜まで勉強するから眠気覚ましに飲んでいる』ことが判明した）</li>
+                        </ul>
+                    </div>
+
+                    <div class="exam-dialog">
+                        <div class="dlg-line"><span class="dlg-sp">柴犬さん：</span><span>なるほど、相関①と相関②はどちらも強い相関があるけれど、直接の因果関係と断定してはいけない理由の種類が違うんだね！次に、2年生（計120人）と3年生（計80人）で「1日2時間以上学習する生徒」をまとめた帯グラフ（<strong>図4-3</strong>）を見てみよう。3年生の方が赤い帯が長い（60%）から、2時間以上勉強している生徒の<strong>人数</strong>も3年生の方が多いって発表していいかな？</span></div>
+                        <div class="dlg-line"><span class="dlg-sp">ブロッコリーさん：</span><span>ちょっと待って柴犬さん！帯グラフは各学年を100%に揃えた「構成比（割合）」のグラフだよ。2年生と3年生は全体の人数（母数）が違うから、それぞれの割合に学年人数を掛け直して<strong>実数</strong>を比べないと大変な勘違いをしてしまうよ！</span></div>
+                        <div class="dlg-line"><span class="dlg-sp teacher">先生：</span><span>いい指摘だね。最後に、今回の本校の調査結果を、自治体が公開している外部のオープンデータ（他校や全国調査）と突き合わせて比較するときに、分析者として必ず確認すべきデータの前提条件（調査年や定義の整合性、抽出の偏りなど）もあわせて押さえておこう。</span></div>
+                    </div>
 
                     <div class="svg-frame" style="margin-top:8px;">
-                        <div class="fig-cap">図4-3：学年別「1日2時間以上学習する生徒の割合」帯グラフ（対象200名）</div>
+                        <div class="fig-cap">図4-3：学年別「1日2時間以上学習する生徒の割合」帯グラフ（対象計200名）</div>
                         <svg viewBox="0 0 540 132" class="exam-svg" aria-label="学年別帯グラフ">
                             <rect x="2" y="2" width="536" height="128" rx="10" fill="#0B132B" stroke="#334155" stroke-width="1.5"/>
-                            <!-- 2年生: 120人 (50% / 50%) -->
                             <text x="16" y="42" fill="#38BDF8" font-size="12" font-weight="900">2年生</text>
                             <text x="16" y="57" fill="#94A3B8" font-size="10">(計 120人)</text>
                             <rect x="96" y="24" width="210" height="36" rx="4" fill="#0284C7"/>
                             <text x="201" y="47" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="900">2時間以上：50%</text>
                             <rect x="308" y="24" width="210" height="36" rx="4" fill="#334155"/>
                             <text x="413" y="47" text-anchor="middle" fill="#CBD5E1" font-size="12" font-weight="800">2時間未満：50%</text>
-                            <!-- 3年生: 80人 (60% / 40%) -->
                             <text x="16" y="94" fill="#F472B6" font-size="12" font-weight="900">3年生</text>
                             <text x="16" y="109" fill="#94A3B8" font-size="10">(計 80人)</text>
                             <rect x="96" y="76" width="252" height="36" rx="4" fill="#DB2777"/>
@@ -1643,7 +1682,7 @@ window.MOCK_EXAM_2027 = {
                             <text x="434" y="99" text-anchor="middle" fill="#CBD5E1" font-size="12" font-weight="800">2時間未満：40%</text>
                         </svg>
                     </div>
-                    <p class="exam-q-ref">→ 右側の <strong>【ミ】【ム】【メ】</strong> に解答せよ。</p>
+                    <p class="exam-q-ref">→ 右側の空欄 <strong>【ミ】【ム】【メ】</strong> に解答せよ。</p>
                 </div>
             `,
             questions: [
