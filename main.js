@@ -197,6 +197,7 @@
         if (pauseBtn) {
             pauseBtn.textContent = state.timerPaused ? '▶' : '⏸';
         }
+        if (window.MockBoost) window.MockBoost.syncTimerLabel();
     }
 
     function startTimer(limitSec) {
@@ -407,10 +408,13 @@
             return true;
         });
 
+        const isGuide = Boolean(window.MockBoost && window.MockBoost.isGuideMode());
         if (titleEl) titleEl.textContent = `📝 ${sec.shortTitle} マークシート解答欄`;
         if (subEl) {
             if (state.mode === 'drill') {
                 subEl.innerHTML = '選んだ瞬間に正誤＆解説を表示！';
+            } else if (isGuide) {
+                subEl.innerHTML = '<span style="color:#86EFAC;font-weight:900;">🐣 ガイド中：1問ごとに即解説！</span>';
             } else if (isGraded) {
                 subEl.innerHTML = `<span style="color:#86EFAC;font-weight:900;">✅ 採点済 ${gInfo.score}/${gInfo.max}点</span>`;
             } else {
@@ -457,7 +461,7 @@
                 const chosenList = isMulti ? (Array.isArray(chosen) ? chosen : []) : (chosen !== undefined ? [chosen] : []);
                 const answered = isQuestionAnswered(q);
                 const isFlag = Boolean(state.flags[q.id]);
-                const revealJudge = isGraded || (state.mode === 'drill' && answered);
+                const revealJudge = isGraded || ((state.mode === 'drill' || isGuide) && answered);
 
                 const card = document.createElement('div');
                 card.className = 'q-card'
@@ -502,7 +506,7 @@
                 card.appendChild(pr);
 
                 if (window.MockBoost) {
-                    window.MockBoost.decorateQuestionCard({ card, head, flagBtn, promptEl: pr, q, isGraded });
+                    window.MockBoost.decorateQuestionCard({ card, head, flagBtn, promptEl: pr, q, sh, sec, isGraded, answered });
                 } else {
                     head.appendChild(flagBtn);
                 }
@@ -546,7 +550,7 @@
                             }
                             if (cur.length === 0) delete state.answers[q.id];
                             else state.answers[q.id] = cur;
-                            if (state.mode === 'drill' && cur.length === sh.multi) {
+                            if ((state.mode === 'drill' || isGuide) && cur.length === sh.multi) {
                                 if (isQuestionCorrect(q)) sound.playSuccess();
                                 else sound.playHarisen();
                             } else {
@@ -554,7 +558,7 @@
                             }
                         } else {
                             state.answers[q.id] = idx;
-                            if (state.mode === 'drill') {
+                            if (state.mode === 'drill' || isGuide) {
                                 if (idx === sh.ans) sound.playSuccess();
                                 else sound.playHarisen();
                             } else {
@@ -821,14 +825,15 @@
         }
 
         // Google Classroom あいことばBOX
+        const usedGuide = Boolean(window.MockBoost && window.MockBoost.wasGuideUsed());
         const earnedBadges = [];
-        if (res.rate >= 80) earnedBadges.push('★');
-        if (res.rate === 100 && state.mode === 'full') earnedBadges.push('👑');
+        if (!usedGuide && res.rate >= 80) earnedBadges.push('★');
+        if (!usedGuide && res.rate === 100 && state.mode === 'full') earnedBadges.push('👑');
         LegoUI.mountPasscodeBox('passcode-slot', DATA.meta.passcode, sound, {
             badges: earnedBadges,
             badgeDefs: [
-                { icon: '★', label: '正答率80%超え', earned: res.rate >= 80 },
-                { icon: '👑', label: 'フル模試100点満点', earned: res.rate === 100 && state.mode === 'full' }
+                { icon: '★', label: '正答率80%超え（自力）', earned: !usedGuide && res.rate >= 80 },
+                { icon: '👑', label: 'フル模試100点満点（自力）', earned: !usedGuide && res.rate === 100 && state.mode === 'full' }
             ],
             skipAutoStamp: true
         });
@@ -1139,7 +1144,13 @@
             startExam,
             getAllActiveQuestions,
             isQuestionAnswered,
-            isQuestionCorrect
+            isQuestionCorrect,
+            updateTimerUI,
+            rerenderQuestions: () => {
+                const s = DATA.sections.find((x) => x.id === state.currentSecId) || DATA.sections[0];
+                if (s) renderQuestionCards(s);
+            },
+            openTrace: () => openTraceModal(getDefaultTraceIdx())
         });
     }
 })();
