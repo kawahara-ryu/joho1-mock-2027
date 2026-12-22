@@ -646,6 +646,10 @@
                 navEl.appendChild(finBtn);
             }
         }
+
+        if (window.MockBoost && window.MockBoost.afterRenderQuestions) {
+            window.MockBoost.afterRenderQuestions(sec);
+        }
     }
 
     // ===== 採点＆弱点診断カルテ生成 =====
@@ -880,6 +884,10 @@
             `;
             listEl.appendChild(div);
         });
+
+        if (window.MockBoost && window.MockBoost.afterRenderDetailList) {
+            window.MockBoost.afterRenderDetailList(res, filterMode);
+        }
     }
 
     function escapeHtml(str) {
@@ -1150,7 +1158,8 @@
                 const s = DATA.sections.find((x) => x.id === state.currentSecId) || DATA.sections[0];
                 if (s) renderQuestionCards(s);
             },
-            openTrace: () => openTraceModal(getDefaultTraceIdx())
+            openTrace: () => openTraceModal(getDefaultTraceIdx()),
+            openTora: (tabIdx) => toraModal.open(tabIdx || 0)
         });
     }
 })();
